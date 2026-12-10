@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 470" role="img" aria-labelledby="slice-eligibility-gate-title slice-eligibility-gate-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="slice-eligibility-gate-title">The eligibility gate before slice scoring</title>
+  <desc id="slice-eligibility-gate-desc">The highest-risk assumptions define a required proof set. A candidate slice is eligible only if it covers that set, then it is compared on outcome value, uncertainty reduced, effort, consequence and reversibility. The smallest slice that changes the decision wins.</desc>
+  <defs><marker id="slice-eligibility-gate-head-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-ink, #1a1a1a)"/></marker></defs>
+  <text x="20" y="26" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">SMALLEST TESTABLE SLICE</text>
+  <text x="20" y="52" font-size="15" font-weight="700">Proof set first, score second</text>
+  <rect x="20" y="78" width="290" height="58" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="165" y="105" font-size="12.5" text-anchor="middle" font-weight="700">RISKIEST ASSUMPTIONS</text>
+  <text x="165" y="119" font-size="11" text-anchor="middle" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">from the assumption map</text>
+  <line x1="310" y1="107" x2="344" y2="107" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#slice-eligibility-gate-head-ink)"/>
+  <rect x="344" y="78" width="276" height="58" fill="var(--m-teal-fill, #e1efee)" stroke="var(--m-teal-ink, #18696a)"/>
+  <text x="482" y="105" font-size="12.5" text-anchor="middle" font-weight="700">REQUIRED PROOF SET</text>
+  <text x="482" y="119" font-size="11" text-anchor="middle" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">what the slice must show</text>
+  <line x1="320" y1="136" x2="320" y2="168" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#slice-eligibility-gate-head-ink)"/>
+  <rect x="20" y="174" width="600" height="44" fill="var(--m-amber-fill, #f5ecd9)" stroke="var(--m-amber-ink, #85590c)"/>
+  <text x="320" y="200.5" font-size="12.5" text-anchor="middle" font-weight="700">ELIGIBLE ONLY IF IT COVERS THE PROOF SET</text>
+  <rect x="20" y="246" width="192" height="66" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <text x="116" y="277" font-size="12.5" text-anchor="middle" font-weight="700">A · REPLAY</text>
+  <text x="116" y="291" font-size="11" text-anchor="middle" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">read-only, ten incidents</text>
+  <rect x="226" y="246" width="192" height="66" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="322" y="277" font-size="12.5" text-anchor="middle" font-weight="700">B · DASHBOARD</text>
+  <text x="322" y="291" font-size="11" text-anchor="middle" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">synthetic data, polished</text>
+  <rect x="432" y="246" width="192" height="66" fill="var(--m-rose-fill, #f7e4e7)" stroke="var(--m-rose-ink, #b0344d)"/>
+  <text x="528" y="277" font-size="12.5" text-anchor="middle" font-weight="700">C · AUTO-REMEDIATE</text>
+  <text x="528" y="291" font-size="11" text-anchor="middle" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">production write authority</text>
+  <text x="20" y="336" font-size="11" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">B fails the data-feasibility proof. C fails the consequence gate.</text>
+  <text x="20" y="372" font-size="11" fill="var(--m-ink-mute, #6f6f6a)">Then compare eligible slices:</text>
+  <text x="20" y="394" font-size="11">outcome value</text>
+  <text x="144" y="394" font-size="11">uncertainty cut</text>
+  <text x="268" y="394" font-size="11">effort</text>
+  <text x="392" y="394" font-size="11">consequence</text>
+  <text x="516" y="394" font-size="11">reversibility</text>
+  <line x1="320" y1="410" x2="320" y2="434" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#slice-eligibility-gate-head-ink)"/>
+  <text x="320" y="452" font-size="11.5" text-anchor="middle" font-weight="700">Choose the smallest slice that can change the decision.</text>
+</svg>

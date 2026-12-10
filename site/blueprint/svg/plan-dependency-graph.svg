@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 440" role="img" aria-labelledby="plan-dependency-graph-title plan-dependency-graph-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="plan-dependency-graph-title">A contract-first execution plan as a dependency graph</title>
+  <desc id="plan-dependency-graph-desc">The contract C1 defines the behavior first. Implementation I1 and documentation D1 depend only on C1, so they run in parallel. Integration gate G1 waits for both proofs. Each node carries evidence and proof.</desc>
+  <defs><marker id="plan-dependency-graph-head-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-ink, #1a1a1a)"/></marker></defs>
+  <text x="20" y="26" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">EXECUTION PLAN</text>
+  <text x="20" y="52" font-size="15" font-weight="700">Dependencies, not prose sequence</text>
+  <rect x="200" y="78" width="240" height="66" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="320" y="109" font-size="12.5" text-anchor="middle" font-weight="700">C1 CONTRACT</text>
+  <text x="320" y="123" font-size="11" text-anchor="middle" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">POST /accounts, 409 shape</text>
+  <rect x="40" y="210" width="220" height="66" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <text x="150" y="241" font-size="12.5" text-anchor="middle" font-weight="700">I1 IMPLEMENTATION</text>
+  <text x="150" y="255" font-size="11" text-anchor="middle" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">app/accounts.py</text>
+  <rect x="380" y="210" width="220" height="66" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="490" y="241" font-size="12.5" text-anchor="middle" font-weight="700">D1 DOCUMENTATION</text>
+  <text x="490" y="255" font-size="11" text-anchor="middle" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">docs/api.md</text>
+  <rect x="190" y="350" width="260" height="66" fill="var(--m-amber-fill, #f5ecd9)" stroke="var(--m-amber-ink, #85590c)"/>
+  <text x="320" y="381" font-size="12.5" text-anchor="middle" font-weight="700">G1 INTEGRATION GATE</text>
+  <text x="320" y="395" font-size="11" text-anchor="middle" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">runs both proofs</text>
+  <line x1="270" y1="144" x2="190" y2="210" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#plan-dependency-graph-head-ink)"/>
+  <rect class="m-knock" x="202.85" y="160.03" width="54.3" height="15.5" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="230" y="171" font-size="11.5" text-anchor="middle">defines</text>
+  <line x1="370" y1="144" x2="450" y2="210" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#plan-dependency-graph-head-ink)"/>
+  <rect class="m-knock" x="382.85" y="160.03" width="54.3" height="15.5" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="410" y="171" font-size="11.5" text-anchor="middle">defines</text>
+  <line x1="150" y1="276" x2="260" y2="350" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#plan-dependency-graph-head-ink)"/>
+  <rect class="m-knock" x="184.75" y="296.03" width="40.5" height="15.5" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="205" y="307" font-size="11.5" text-anchor="middle">proof</text>
+  <line x1="490" y1="276" x2="380" y2="350" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#plan-dependency-graph-head-ink)"/>
+  <rect class="m-knock" x="414.75" y="296.03" width="40.5" height="15.5" fill="var(--m-panel, #f3f1e8)"/>
+  <text x="435" y="307" font-size="11.5" text-anchor="middle">proof</text>
+  <text x="20" y="288" font-size="11" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">I1 and D1 run</text>
+  <text x="20" y="304" font-size="11" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">together after C1.</text>
+  <text x="468" y="300" font-size="11" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">G1 waits for</text>
+  <text x="468" y="316" font-size="11" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">both proofs.</text>
+  <text x="20" y="430" font-size="11" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">Each work item carries repository evidence and one proof command.</text>
+</svg>

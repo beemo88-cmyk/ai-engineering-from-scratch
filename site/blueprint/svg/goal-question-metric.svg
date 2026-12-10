@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 470" role="img" aria-labelledby="goal-question-metric-title goal-question-metric-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="goal-question-metric-title">From goal to question to metric to decision rule</title>
+  <desc id="goal-question-metric-desc">A goal produces an outcome question and a risk question. Each question gets one metric, an outcome metric and a guardrail metric, and both feed one decision rule. Every metric carries a threshold, window, source and direction.</desc>
+  <defs><marker id="goal-question-metric-head-ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-ink, #1a1a1a)"/></marker><marker id="goal-question-metric-head-teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-teal-ink, #18696a)"/></marker><marker id="goal-question-metric-head-amber" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" markerUnits="userSpaceOnUse" orient="auto-start-reverse"><path d="M0 1 L10 5 L0 9 z" fill="var(--m-amber-ink, #85590c)"/></marker></defs>
+  <text x="20" y="26" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">SUCCESS METRICS</text>
+  <text x="20" y="52" font-size="15" font-weight="700">Goal, question, metric, decision</text>
+  <rect x="190" y="78" width="260" height="54" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="320" y="103" font-size="12.5" text-anchor="middle" font-weight="700">GOAL</text>
+  <text x="320" y="117" font-size="11" text-anchor="middle" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">identify the service safely</text>
+  <rect x="40" y="170" width="250" height="58" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="165" y="197" font-size="12.5" text-anchor="middle" font-weight="700">OUTCOME QUESTION</text>
+  <text x="165" y="211" font-size="11" text-anchor="middle" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">how quickly and how correctly?</text>
+  <rect x="350" y="170" width="250" height="58" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="475" y="197" font-size="12.5" text-anchor="middle" font-weight="700">RISK QUESTION</text>
+  <text x="475" y="211" font-size="11" text-anchor="middle" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">does diagnosis stay read-only?</text>
+  <line x1="260" y1="132" x2="165" y2="170" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#goal-question-metric-head-ink)"/>
+  <line x1="380" y1="132" x2="475" y2="170" stroke="var(--m-ink, #1a1a1a)" stroke-width="1.2" marker-end="url(#goal-question-metric-head-ink)"/>
+  <rect x="40" y="262" width="250" height="58" fill="var(--m-teal-fill, #e1efee)" stroke="var(--m-teal-ink, #18696a)"/>
+  <text x="165" y="289" font-size="12.5" text-anchor="middle" font-weight="700">OUTCOME METRIC</text>
+  <text x="165" y="303" font-size="11" text-anchor="middle" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">time to correct service</text>
+  <rect x="350" y="262" width="250" height="58" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="475" y="289" font-size="12.5" text-anchor="middle" font-weight="700">GUARDRAIL METRIC</text>
+  <text x="475" y="303" font-size="11" text-anchor="middle" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">write attempts per incident</text>
+  <line x1="165" y1="228" x2="165" y2="262" stroke="var(--m-teal-ink, #18696a)" stroke-width="1.2" marker-end="url(#goal-question-metric-head-teal)"/>
+  <line x1="475" y1="228" x2="475" y2="262" stroke="var(--m-teal-ink, #18696a)" stroke-width="1.2" marker-end="url(#goal-question-metric-head-teal)"/>
+  <rect x="170" y="356" width="300" height="52" fill="var(--m-amber-fill, #f5ecd9)" stroke="var(--m-amber-ink, #85590c)"/>
+  <text x="320" y="380" font-size="12.5" text-anchor="middle" font-weight="700">DECISION RULE</text>
+  <text x="320" y="394" font-size="11" text-anchor="middle" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">ship only if both pass their thresholds</text>
+  <line x1="165" y1="320" x2="260" y2="356" stroke="var(--m-amber-ink, #85590c)" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#goal-question-metric-head-amber)"/>
+  <line x1="475" y1="320" x2="380" y2="356" stroke="var(--m-amber-ink, #85590c)" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#goal-question-metric-head-amber)"/>
+  <text x="20" y="440" font-size="11" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">Each metric carries: threshold · window · source · direction.</text>
+</svg>

@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="task-frame-fields-title task-frame-fields-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="task-frame-fields-title">The six fields of a task frame</title>
+  <desc id="task-frame-fields-desc">Six fields: goal, repository facts, allowed paths, forbidden paths, acceptance evidence and unknowns. Facts carry receipts, and unknowns are the only field allowed to stay open.</desc>
+  <text x="20" y="26" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">TASK FRAME</text>
+  <text x="20" y="52" font-size="15" font-weight="700">Six fields before the first edit</text>
+  <rect x="20" y="80" width="290" height="84" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="165" y="120" font-size="12.5" text-anchor="middle" font-weight="700">GOAL</text>
+  <text x="165" y="134" font-size="11" text-anchor="middle" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">observable behavior that must change</text>
+  <rect x="330" y="80" width="290" height="84" fill="var(--m-teal-fill, #e1efee)" stroke="var(--m-teal-ink, #18696a)"/>
+  <text x="475" y="120" font-size="12.5" text-anchor="middle" font-weight="700">REPOSITORY FACTS</text>
+  <text x="475" y="134" font-size="11" text-anchor="middle" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">file:line or command result</text>
+  <rect x="20" y="180" width="290" height="84" fill="var(--m-green-fill, #e5f0e4)" stroke="var(--m-green-ink, #336b40)"/>
+  <text x="165" y="220" font-size="12.5" text-anchor="middle" font-weight="700">ALLOWED PATHS</text>
+  <text x="165" y="234" font-size="11" text-anchor="middle" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">where the change may land</text>
+  <rect x="330" y="180" width="290" height="84" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="475" y="220" font-size="12.5" text-anchor="middle" font-weight="700">FORBIDDEN PATHS</text>
+  <text x="475" y="234" font-size="11" text-anchor="middle" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">what must stay untouched</text>
+  <rect x="20" y="280" width="290" height="84" fill="var(--m-amber-fill, #f5ecd9)" stroke="var(--m-amber-ink, #85590c)"/>
+  <text x="165" y="320" font-size="12.5" text-anchor="middle" font-weight="700">ACCEPTANCE EVIDENCE</text>
+  <text x="165" y="334" font-size="11" text-anchor="middle" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">exact check that closes it</text>
+  <rect x="330" y="280" width="290" height="84" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="475" y="320" font-size="12.5" text-anchor="middle" font-weight="700">UNKNOWNS</text>
+  <text x="475" y="334" font-size="11" text-anchor="middle" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">need evidence or human judgment</text>
+  <text x="20" y="396" font-size="11" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">A fact without a receipt is an assumption.</text>
+  <text x="20" y="412" font-size="11" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">Unknowns are the only field that may stay open.</text>
+</svg>

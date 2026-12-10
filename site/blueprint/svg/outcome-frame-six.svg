@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420" role="img" aria-labelledby="outcome-frame-six-title outcome-frame-six-desc" font-family="JetBrains Mono, ui-monospace, monospace" fill="var(--m-ink, #1a1a1a)">
+  <title id="outcome-frame-six-title">The six-part outcome frame</title>
+  <desc id="outcome-frame-six-desc">User, situation, current behavior, desired outcome, constraints and non-goals. The desired outcome names an observable state, not a solution, and the frame ends with an evidence question.</desc>
+  <text x="20" y="26" font-size="11" letter-spacing="1.2" fill="var(--m-ink-mute, #6f6f6a)">OUTCOME BEFORE OUTPUT</text>
+  <text x="20" y="52" font-size="15" font-weight="700">Six parts, no solution named</text>
+  <rect x="20" y="78" width="290" height="76" fill="var(--m-blue-fill, #e6edf6)" stroke="var(--m-blue-ink, #2f5d9a)"/>
+  <text x="165" y="114" font-size="12.5" text-anchor="middle" font-weight="700">USER</text>
+  <text x="165" y="128" font-size="11" text-anchor="middle" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">who experiences the problem</text>
+  <rect x="330" y="78" width="290" height="76" fill="var(--m-violet-fill, #ebe8f5)" stroke="var(--m-violet-ink, #5b4fa3)"/>
+  <text x="475" y="114" font-size="12.5" text-anchor="middle" font-weight="700">SITUATION</text>
+  <text x="475" y="128" font-size="11" text-anchor="middle" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">when and where it occurs</text>
+  <rect x="20" y="170" width="290" height="76" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="165" y="206" font-size="12.5" text-anchor="middle" font-weight="700">CURRENT BEHAVIOR</text>
+  <text x="165" y="220" font-size="11" text-anchor="middle" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">what happens today, including workarounds</text>
+  <rect x="330" y="170" width="290" height="76" fill="var(--m-teal-fill, #e1efee)" stroke="var(--m-teal-ink, #18696a)"/>
+  <text x="475" y="206" font-size="12.5" text-anchor="middle" font-weight="700">DESIRED OUTCOME</text>
+  <text x="475" y="220" font-size="11" text-anchor="middle" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">observable state that improves</text>
+  <rect x="20" y="262" width="290" height="76" fill="var(--m-amber-fill, #f5ecd9)" stroke="var(--m-amber-ink, #85590c)"/>
+  <text x="165" y="298" font-size="12.5" text-anchor="middle" font-weight="700">CONSTRAINTS</text>
+  <text x="165" y="312" font-size="11" text-anchor="middle" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">safety, policy, cost, compatibility</text>
+  <rect x="330" y="262" width="290" height="76" fill="var(--m-rose-fill, #f7e4e7)" stroke="var(--m-rose-ink, #b0344d)"/>
+  <text x="475" y="298" font-size="12.5" text-anchor="middle" font-weight="700">NON-GOALS</text>
+  <text x="475" y="312" font-size="11" text-anchor="middle" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">tempting adjacent work excluded</text>
+  <rect x="20" y="366" width="600" height="40" fill="var(--m-grey-fill, #ecebe3)" stroke="var(--m-grey-ink, #5e5e59)"/>
+  <text x="320" y="384" font-size="12.5" text-anchor="middle" font-weight="700">EVIDENCE QUESTION</text>
+  <text x="320" y="398" font-size="11" text-anchor="middle" class="m-serif" font-family="Source Serif 4, Georgia, serif" fill="var(--m-ink-soft, #4a4a4a)">what would prove the outcome changed?</text>
+</svg>

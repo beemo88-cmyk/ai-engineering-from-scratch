@@ -511,6 +511,22 @@
       'pixels → tokens → predict → image', 'Pixels are tokenized into the same vocabulary as text, the model predicts the next visual token, and the sequence decodes back to an image. Blue is one generation.'],
     ['masked-diffusion-unmask', ['MASK', 'UNMASK', 'VERIFY', 'IMAGE'], 'MASKED DIFFUSION', 'unmask in confidence order',
       'mask → unmask → verify → image', 'Tokens start masked, the model unmasks the most confident positions first, and the result is verified before it becomes an image. Blue is one unmasking pass.'],
+    ['cv3-latent-compression', ['PIXELS', 'VAE', 'LATENT', 'DENOISE', 'IMAGE'], 'LATENT DIFFUSION', 'pixels to latent and back',
+      'pixels → VAE → latent → denoise → image', 'The VAE compresses pixels into a latent, diffusion denoises in that smaller space, and the decoder turns the latent back into an image. Blue is one generation.'],
+    ['v4-world-rollout', ['FRAME', 'ACTION', 'PREDICT', 'FRAME'], 'WORLD ROLLOUT', 'predict the next frame',
+      'frame → action → predict → frame', 'A world model takes the current frame and an action, predicts the next frame, and feeds that frame back in. The loop is the rollout. Blue is one step.'],
+    ['sp-asr-attention', ['AUDIO', 'MEL', 'ENCODER', 'DECODER', 'TEXT'], 'WHISPER', 'audio to text',
+      'audio → mel → encoder → decoder → text', 'Audio becomes a mel spectrogram, the encoder reads it, and the decoder emits text tokens with timestamps. Blue is one utterance.'],
+    ['sp-tts-stack', ['TEXT', 'ACOUSTIC', 'VOCODER', 'AUDIO'], 'TTS STACK', 'text to waveform',
+      'text → acoustic model → vocoder → audio', 'Text is normalized, the acoustic model predicts frames, and the vocoder turns frames into a waveform. Blue is one sentence.'],
+    ['multi-token-predict', ['TOKEN', 'MTP HEADS', 'TOKENS', 'LOSS'], 'MULTI-TOKEN', 'predict more than one',
+      'token → MTP heads → tokens → loss', 'The main head predicts the next token and the MTP heads predict several future tokens, each contributing to the loss. Blue is one position.'],
+    ['activation-recompute', ['FORWARD', 'DROP', 'RECOMPUTE', 'GRAD'], 'ACTIVATION RECOMPUTE', 'trade compute for memory',
+      'forward → drop activations → recompute → gradient', 'The forward pass keeps only checkpoints, drops the rest of the activations, and recomputes them during the backward pass. Blue is one training step.'],
+    ['mx-tool-call-loop', ['MODEL', 'CALL', 'TOOL', 'RESULT'], 'TOOL LOOP', 'call, run, read',
+      'model → call → tool → result', 'The model emits a tool call, the runtime validates and executes it, and the result returns to the model for the next turn. Blue is one call.'],
+    ['al-pair-loop', ['TARGET', 'ATTACKER', 'JUDGE', 'REFINE'], 'PAIR LOOP', 'attack, judge, refine',
+      'target → attacker → judge → refine', 'An attacker model proposes a prompt, the target answers, a judge scores the response, and the attacker refines the next attempt. Blue is one attempt.'],
   ];
   function flowFor(key, stages, kicker, hint, note, caption, dur) {
     return function (host) {

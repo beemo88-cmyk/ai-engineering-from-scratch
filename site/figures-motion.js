@@ -360,6 +360,155 @@
     state._render();
   }
 
+
+  // Shared stage pipeline: N named boxes, a growing underline and one dot.
+  function flowFigure(host, o) {
+    var W = 520, H = 204, X0 = 20, SPAN = 480, n = o.stages.length;
+    var bw = Math.min(112, SPAN / n - 10);
+    var gap = n > 1 ? (SPAN - bw * n) / (n - 1) : 0;
+    var y = 78, h = 56, lineY = 146;
+    var titleId = LF.uid('lf-flow-title'), descId = LF.uid('lf-flow-desc');
+    var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-labelledby': titleId + ' ' + descId });
+    svg.appendChild(svgEl('title', { id: titleId }, [document.createTextNode(o.title)]));
+    svg.appendChild(svgEl('desc', { id: descId }, [document.createTextNode(o.desc)]));
+    var centres = [];
+    for (var i = 0; i < n; i++) {
+      var cx = X0 + bw / 2 + i * (bw + gap);
+      centres.push(cx);
+      svg.appendChild(svgEl('rect', { x: cx - bw / 2, y: y, width: bw, height: h, rx: 4, fill: SURF, stroke: RULE, 'stroke-width': 1.3 }));
+      svg.appendChild(txt(cx, y + h / 2 + 4, o.stages[i], INK, 11.5));
+    }
+    var x1 = centres[0], x2 = centres[n - 1];
+    svg.appendChild(svgEl('line', { x1: x1, y1: lineY, x2: x2, y2: lineY, stroke: RULE, 'stroke-width': 2 }));
+    var track = svgEl('path', { d: 'M' + x1 + ' ' + lineY + ' H' + x2, stroke: BP, 'stroke-width': 2, fill: 'none' });
+    track.appendChild(svgEl('animate', { attributeName: 'stroke-dasharray', values: '0 ' + (x2 - x1) + ';' + (x2 - x1) + ' 0', keyTimes: '0;1', dur: o.dur || '4s', repeatCount: 'indefinite' }));
+    svg.appendChild(track);
+    var dot = svgEl('circle', { r: 5, fill: BP, opacity: '0' });
+    dot.appendChild(svgEl('animateMotion', { path: 'M' + x1 + ' ' + lineY + ' H' + x2, dur: o.dur || '4s', repeatCount: 'indefinite', calcMode: 'linear' }));
+    dot.appendChild(svgEl('animate', { attributeName: 'opacity', values: '0;1;1;1;0', keyTimes: '0;0.05;0.9;0.95;1', dur: o.dur || '4s', repeatCount: 'indefinite' }));
+    svg.appendChild(dot);
+    svg.appendChild(txt(260, 180, o.note, MUTE, 12));
+    card(host, o.kicker, o.hint, svg, o.caption);
+  }
+
+  var FLOWS = [
+    ['tp-schema-routing', ['SCHEMA', 'VALIDATE', 'ROUTE', 'TOOL'], 'TOOL SCHEMA', 'one schema, one route',
+      'schema → validate → route → tool', 'The schema names the tool and its parameters. Validation rejects a call before it reaches routing, and the route picks the handler. Blue is the call moving through the four stages.'],
+    ['t3-sampling-flip', ['REQUEST', 'SAMPLE', 'HOST', 'RESULT'], 'SAMPLING', 'model input moves to the host',
+      'request → sample → host → result', 'A sampling request is created by the server, answered by the host model, and returned as a result. The flip moves model input from the server to the host. Blue is one sampling round.'],
+    ['skill-invocation-stages', ['DISCOVER', 'MATCH', 'LOAD', 'RUN'], 'SKILL INVOCATION', 'discover to run',
+      'discover → match → load → run', 'Discovery reads names and descriptions, matching chooses one skill, loading spends context on its body, and running executes its instructions. Blue is the invocation.'],
+    ['skill-routing-abstention', ['CANDIDATES', 'SCORE', 'ABSTAIN', 'RUN'], 'SKILL ROUTING', 'when not to route',
+      'candidates → score → abstain or run', 'Candidates are scored against the task. When no candidate clears the threshold the router abstains instead of forcing a skill, and the run stage stays closed. Blue is the routing decision.'],
+    ['skill-argument-boundaries', ['ARGS', 'VALIDATE', 'BOUND', 'CALL'], 'ARGUMENT BOUNDS', 'arguments have limits',
+      'args → validate → bound → call', 'Arguments are validated against the declared schema, bounded to the allowed range, and only then passed to the call. Blue is one argument set.'],
+    ['skill-host-adapter', ['HOST', 'ADAPT', 'SKILL', 'EVENT'], 'HOST ADAPTER', 'one skill, many hosts',
+      'host → adapt → skill → event', 'The host supplies its own event shape. The adapter translates it into the skill contract, and the skill returns one event the host can render. Blue is one host event.'],
+    ['skill-authoring-loop', ['AUTHOR', 'EVAL', 'PACKAGE', 'RELEASE'], 'AUTHORING LOOP', 'write, test, ship',
+      'author → eval → package → release', 'A skill is authored, evaluated against its fixtures, packaged with its companion files, and released. A failed eval sends the author back before packaging. Blue is one release cycle.'],
+    ['mcp-contract-pipeline', ['DESCRIBE', 'SCHEMA', 'RESULT', 'VERIFY'], 'MCP CONTRACT', 'describe to verify',
+      'describe → schema → result → verify', 'A tool is described, its schema validates the call, the result is shaped as content, and the verifier checks the whole exchange. Blue is one tool call.'],
+    ['mcp-registry-admission', ['SUBMIT', 'SCAN', 'ADMIT', 'PIN', 'ROLLBACK'], 'REGISTRY ADMISSION', 'admit, pin, roll back',
+      'submit → scan → admit → pin → rollback', 'A release is submitted, scanned for supply-chain evidence, admitted, pinned to a version, and rolled back if drift appears. Blue is one release.'],
+    ['re-33-sweep-vs-descent', ['BYTES', 'DISASM', 'CFG', 'SWEEP'], 'SWEEP VS DESCENT', 'linear sweep or recursive',
+      'bytes → disasm → cfg → sweep', 'A linear sweep walks every byte; a recursive descent follows control flow. Both produce a graph you can check against the binary. Blue is one pass over the code.'],
+    ['re-36-prove-equal', ['REBUILD', 'MASK', 'COMPARE', 'GRID'], 'PROVE EQUAL', 'rebuild and compare',
+      'rebuild → mask → compare → grid', 'The emitted C is rebuilt, relocation fields are masked, bytes are compared, and a differential input grid proves behavior. Blue is one proof run.'],
+    ['ce-finetune-stages', ['DATA', 'SFT', 'DPO', 'SERVE'], 'FINE-TUNE STAGES', 'data to served model',
+      'data → SFT → DPO → serve', 'Cleaned data feeds supervised fine-tuning, then preference tuning, then a served checkpoint. Each stage has its own eval gate before the next. Blue is one model build.'],
+    ['cf-scene-index', ['SCENES', 'EMBED', 'INDEX', 'ANSWER'], 'VIDEO INDEX', 'scenes to answers',
+      'scenes → embed → index → answer', 'A long video is cut into scenes, each scene is embedded, the vectors are indexed, and a question retrieves timestamped evidence. Blue is one query.'],
+    ['cf-tutor-loop', ['ASSESS', 'TEACH', 'QUIZ', 'ADAPT'], 'TUTOR LOOP', 'assess, teach, quiz, adapt',
+      'assess → teach → quiz → adapt', 'The tutor estimates mastery, teaches the next concept, quizzes it, and adapts the plan from the result. The four stages repeat for the next concept. Blue is one cycle.'],
+    ['cf-loop-contract', ['PLAN', 'ACT', 'CHECK', 'STOP'], 'LOOP CONTRACT', 'every turn has a stop',
+      'plan → act → check → stop', 'Each turn plans one action, acts through an allowlisted tool, checks the evidence, and stops on success, failure or budget. Blue is one turn.'],
+    ['cg-gate-chain', ['SCOPE', 'RULE', 'FEEDBACK', 'VERDICT'], 'GATE CHAIN', 'four gates, one verdict',
+      'scope → rule → feedback → verdict', 'Scope checks the diff, rule checks the policy, feedback checks the commands, and the verdict aggregates every block. Blue is one candidate change.'],
+    ['cc-sft-loss-mask', ['PROMPT', 'MASK', 'LOSS', 'UPDATE'], 'SFT LOSS MASK', 'score the answer only',
+      'prompt → mask → loss → update', 'The prompt tokens are masked out of the loss, so only the answer tokens produce gradients. Blue is one training example.'],
+    ['cg-eval-quadrant', ['RUN', 'SCORE', 'CLASSIFY', 'DECIDE'], 'EVAL QUADRANT', 'score then decide',
+      'run → score → classify → decide', 'A run is scored, each case is classified into the quadrant, and the decision follows the quadrant rather than the average. Blue is one evaluation batch.'],
+  ];
+  function flowFor(key, stages, kicker, hint, note, caption, dur) {
+    return function (host) {
+      flowFigure(host, { stages: stages, kicker: kicker, hint: hint, note: note, caption: caption, dur: dur,
+        title: kicker + ': ' + note, desc: 'Stages: ' + stages.join(', ') + '. ' + caption });
+    };
+  }
+  var flows = {};
+  for (var fi = 0; fi < FLOWS.length; fi++) {
+    var f = FLOWS[fi];
+    flows[f[0]] = flowFor(f[0], f[1], f[2], f[3], f[4], f[5], f[6]);
+  }
+
+  // Attention head count changes the per-head dimension.
+  function multiheadSplit(host) {
+    var W = 520, H = 140, X0 = 30, BAR = 460, Y = 64;
+    var titleId = LF.uid('lf-mha-title'), descId = LF.uid('lf-mha-desc');
+    var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-labelledby': titleId + ' ' + descId });
+    svg.appendChild(svgEl('title', { id: titleId }, [document.createTextNode('Attention heads split the model dimension')]));
+    svg.appendChild(svgEl('desc', { id: descId }, [document.createTextNode('A model dimension of 512 is split across the chosen number of heads. Each head gets an equal slice of the dimension.')]));
+    var state = { heads: 8 };
+    var num = el('span', { class: 'lf-num' });
+    var meta = el('div', { class: 'lf-meta' });
+    state._render = function () {
+      var heads = state.heads, dim = 512 / heads;
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      svg.appendChild(svgEl('title', { id: titleId }, [document.createTextNode('Attention heads split the model dimension')]));
+      svg.appendChild(svgEl('desc', { id: descId }, [document.createTextNode(heads + ' heads of ' + dim + ' dimensions each cover the 512-dim model.')]));
+      var bw = BAR / heads;
+      for (var i = 0; i < heads; i++) {
+        svg.appendChild(svgEl('rect', { x: X0 + i * bw, y: Y, width: Math.max(1, bw - 2), height: 28, fill: i % 2 ? '#5b4fa3' : '#0f4bd8', 'fill-opacity': '0.75' }));
+      }
+      svg.appendChild(txt(X0, 24, '512 model dimensions', MUTE, 12, 'start'));
+      svg.appendChild(txt(X0 + BAR, 24, heads + ' heads', INK, 13, 'end'));
+      svg.appendChild(txt(X0, Y + 50, 'each head: 512 / ' + heads + ' = ' + dim + ' dimensions', MUTE, 12, 'start'));
+      num.innerHTML = dim + ' <small>dims per head</small>';
+      meta.textContent = 'total parameters per head scale with d_model × d_head';
+    };
+    var grid = el('div', { class: 'lf-grid' }, [slider(state, 'heads', 'attention heads', 1, 16, 1)]);
+    host.appendChild(el('div', { class: 'lf' }, [
+      el('div', { class: 'lf-head' }, [el('span', { class: 'lf-label' }, ['MULTI-HEAD']), el('span', {}, ['drag the head count'])]),
+      el('div', { class: 'lf-body' }, [grid, el('div', { class: 'lf-out' }, [svg, el('div', { style: 'margin-top:10px' }, [num]), meta])]),
+      el('div', { class: 'lf-cap' }, ['The 512-dim model is split evenly across the heads. More heads means a smaller slice per head; the total width stays 512. Blue and violet alternate only to make the slices countable.'])
+    ]));
+    state._render();
+  }
+
+  // Gradient accumulation: micro-batches form one effective batch.
+  function gradAccumulation(host) {
+    var W = 520, H = 140, X0 = 30, BAR = 460, Y = 64;
+    var titleId = LF.uid('lf-ga-title'), descId = LF.uid('lf-ga-desc');
+    var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-labelledby': titleId + ' ' + descId });
+    svg.appendChild(svgEl('title', { id: titleId }, [document.createTextNode('Gradient accumulation builds one effective batch')]));
+    svg.appendChild(svgEl('desc', { id: descId }, [document.createTextNode('Each micro-batch of eight contributes a scaled gradient. The optimizer steps once per window, so the effective batch is micro-batches times eight.')]));
+    var state = { micro: 4 };
+    var num = el('span', { class: 'lf-num' });
+    var meta = el('div', { class: 'lf-meta' });
+    state._render = function () {
+      var micro = state.micro, effective = micro * 8;
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      svg.appendChild(svgEl('title', { id: titleId }, [document.createTextNode('Gradient accumulation builds one effective batch')]));
+      svg.appendChild(svgEl('desc', { id: descId }, [document.createTextNode(micro + ' micro-batches of 8 give an effective batch of ' + effective + '.')]));
+      var bw = BAR / micro;
+      for (var i = 0; i < micro; i++) {
+        svg.appendChild(svgEl('rect', { x: X0 + i * bw, y: Y, width: Math.max(1, bw - 2), height: 28, fill: '#0f4bd8', 'fill-opacity': '0.7' }));
+      }
+      svg.appendChild(txt(X0, 24, 'micro-batches of 8', MUTE, 12, 'start'));
+      svg.appendChild(txt(X0 + BAR, 24, 'batch ' + effective, INK, 13, 'end'));
+      svg.appendChild(txt(X0, Y + 50, 'one optimizer step per window · loss ÷ ' + micro, MUTE, 12, 'start'));
+      num.innerHTML = effective + ' <small>effective batch</small>';
+      meta.textContent = 'memory stays at one micro-batch; the step sees all ' + effective;
+    };
+    var grid = el('div', { class: 'lf-grid' }, [slider(state, 'micro', 'micro-batches', 1, 16, 1)]);
+    host.appendChild(el('div', { class: 'lf' }, [
+      el('div', { class: 'lf-head' }, [el('span', { class: 'lf-label' }, ['GRAD ACCUMULATION']), el('span', {}, ['drag the micro-batches'])]),
+      el('div', { class: 'lf-body' }, [grid, el('div', { class: 'lf-out' }, [svg, el('div', { style: 'margin-top:10px' }, [num]), meta])]),
+      el('div', { class: 'lf-cap' }, ['Each blue block is one micro-batch of eight samples. The loss is divided by the number of micro-batches, and the optimizer steps once per window. Memory holds one micro-batch, but the step sees the full effective batch.'])
+    ]));
+    state._render();
+  }
+
   LF.register({
     'cap-sliding-window': slidingWindow,
     'semantic-cache-hit': semanticCacheHit,
@@ -369,6 +518,9 @@
     'mcp-reliability-race': reliabilityRace,
     'ce-voice-latency': voiceLatency,
     'cg-plan-replan': planReplan,
-    'ci-chunk-boundaries': chunkBoundaries
+    'ci-chunk-boundaries': chunkBoundaries,
+    'cap-multihead-attention': multiheadSplit,
+    'cc-grad-accumulation': gradAccumulation
   });
+  LF.register(flows);
 })();

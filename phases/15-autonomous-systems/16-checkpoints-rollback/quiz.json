@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What happens when a worker crashes mid-run?",
+      "options": [
+        "The workflow restarts from scratch",
+        "The checkpoint store is wiped",
+        "Its lease expires and another resumes",
+        "The approval is silently revoked"
+      ],
+      "correct": 2,
+      "explanation": "Lease recovery lets another worker resume at the latest checkpoint."
+    },
+    {
+      "stage": "pre",
+      "question": "Why is idempotency alone insufficient?",
+      "options": [
+        "Preconditions are never checked",
+        "Retries always skip the action",
+        "Keys cannot be hashed reliably",
+        "State may change before the resume"
+      ],
+      "correct": 3,
+      "explanation": "A balance can drop below the approved precondition while the run is down, so both checks are needed."
+    },
+    {
+      "stage": "post",
+      "question": "What does post-action verification mean?",
+      "options": [
+        "Trusting the tool's 200 response",
+        "Logging that the commit was attempted",
+        "Re-running the action a second time",
+        "Re-reading the target to confirm the effect"
+      ],
+      "correct": 3,
+      "explanation": "Verification re-reads the target state rather than trusting the call's return code."
+    },
+    {
+      "stage": "post",
+      "question": "The sharp double-execute occurs when what happens?",
+      "options": [
+        "The verify step runs before commit",
+        "The lease is renewed on time",
+        "The idempotency key is stored first",
+        "A crash precedes the committed status write"
+      ],
+      "correct": 3,
+      "explanation": "The workflow resumes, sees approved-but-not-committed, and fires the side effect again."
+    },
+    {
+      "stage": "post",
+      "question": "What does Article 14 require operationally?",
+      "options": [
+        "Removing human oversight for speed",
+        "Queryable checkpoints and rehearsed rollbacks",
+        "A formal proof of model safety",
+        "Automatic rollback that skips writing any audit logs"
+      ],
+      "correct": 1,
+      "explanation": "Implementers read it as auditable state, tested rollback paths, and alerted verification failures."
+    }
+  ]
+}

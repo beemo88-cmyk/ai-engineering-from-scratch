@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is LLaVA's visual connector?",
+      "options": [
+        "A 2-layer MLP with GELU activation",
+        "A 32-query Q-Former with cross-attention",
+        "A VQ-VAE codebook shared with text",
+        "A Perceiver resampler with 64 latents"
+      ],
+      "correct": 0,
+      "explanation": "LLaVA projects every ViT patch through a two-layer MLP with GELU into the LLM's embedding dimension."
+    },
+    {
+      "stage": "pre",
+      "question": "Where does LLaVA-Instruct's training data come from?",
+      "options": [
+        "Web pages paired with their alt text",
+        "GPT-4 generating turns from COCO captions and boxes",
+        "Human annotators writing dialogues from scratch",
+        "Robot trajectories collected across many embodiments"
+      ],
+      "correct": 1,
+      "explanation": "GPT-4 receives only the text description and boxes for a COCO image and synthesizes conversations, descriptions, and reasoning questions."
+    },
+    {
+      "stage": "post",
+      "question": "During LLaVA stage 1 projector alignment, which modules are trained?",
+      "options": [
+        "The full model, including the ViT and LLM",
+        "The LLM and the projector, with the ViT frozen",
+        "Only the MLP projector, with ViT and LLM frozen",
+        "The ViT encoder and the projector, with the LLM frozen"
+      ],
+      "correct": 2,
+      "explanation": "Stage 1 freezes both backbones and trains only the projector with language-modeling loss on captions."
+    },
+    {
+      "stage": "post",
+      "question": "Why did the community move from the Q-Former to the MLP projector?",
+      "options": [
+        "The MLP compresses each image to fewer tokens",
+        "The Q-Former required no stage-1 training loss",
+        "The MLP removed the need for an image encoder",
+        "Simplicity and token flexibility won as contexts grew"
+      ],
+      "correct": 3,
+      "explanation": "Once LLM contexts reached 32k to 128k tokens, the Q-Former's token-budget advantage mattered less, and the MLP was simpler and easier to swap across LLMs."
+    },
+    {
+      "stage": "post",
+      "question": "With 576 visual tokens in a 2048-token context, how many tokens remain for text?",
+      "options": [
+        "1472",
+        "576",
+        "2560",
+        "2048"
+      ],
+      "correct": 0,
+      "explanation": "2048 minus 576 leaves 1472 tokens for the prompt and response."
+    }
+  ]
+}

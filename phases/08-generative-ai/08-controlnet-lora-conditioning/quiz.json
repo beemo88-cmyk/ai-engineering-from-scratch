@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does ControlNet add to a pretrained diffusion model?",
+      "options": [
+        "A cloned encoder trained to read an extra spatial condition",
+        "A brand-new diffusion model trained from scratch",
+        "A text encoder that replaces the original CLIP model",
+        "A discriminator that scores realism during training"
+      ],
+      "correct": 0,
+      "explanation": "ControlNet clones the U-Net encoder and trains the clone to read a condition such as depth or pose. Zero-conv skips connect it back to the frozen decoder."
+    },
+    {
+      "stage": "pre",
+      "question": "How does LoRA adapt a frozen weight matrix W?",
+      "options": [
+        "It freezes W and trains an entirely new encoder",
+        "It multiplies W by a scalar learned per layer",
+        "It replaces W with a smaller matrix of lower rank",
+        "It adds a low-rank product B times A to W"
+      ],
+      "correct": 2,
+      "explanation": "LoRA freezes W and adds a low-rank product BA, with A of shape r x d and B of d x r. Only those factors are trained."
+    },
+    {
+      "stage": "post",
+      "question": "Why are ControlNet's zero convolutions initialized to zero?",
+      "options": [
+        "So gradients cannot flow into the side network",
+        "So the base model's weights stay frozen forever",
+        "So the ControlNet starts as a no-op before training",
+        "So the condition image is ignored at inference"
+      ],
+      "correct": 2,
+      "explanation": "Zero-init makes the side network start as an identity, so the base output is unchanged before training. The gate then learns a delta."
+    },
+    {
+      "stage": "post",
+      "question": "What happens if you load an SDXL LoRA on an SD 1.5 base?",
+      "options": [
+        "It trains successfully but converges slowly",
+        "It automatically converts the weights to the right shape",
+        "It silently does nothing because dimensions mismatch",
+        "It doubles the base model's parameter count"
+      ],
+      "correct": 0,
+      "explanation": "SDXL and SD 1.5 attention dimensions differ, so an SDXL LoRA has nothing to attach to on SD 1.5. Diffusers warns about this in newer versions."
+    },
+    {
+      "stage": "post",
+      "question": "Why keep LoRAs as separate hot-swappable deltas instead of merging?",
+      "options": [
+        "Merged weights cannot be served at all",
+        "Hot deltas keep alpha adjustable per request",
+        "Merging makes each inference step slower",
+        "Merging deletes the base model checkpoint"
+      ],
+      "correct": 2,
+      "explanation": "Keeping LoRAs as deltas lets the server set alpha per request and swap adapters. Merging bakes them in and freezes the scaling."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does Llama Guard classify?",
+      "options": [
+        "Only the system prompt",
+        "Both model inputs and outputs",
+        "Only retrieved documents",
+        "Only the model's training weights"
+      ],
+      "correct": 1,
+      "explanation": "It is fine-tuned for content safety on both the input and output turns."
+    },
+    {
+      "stage": "pre",
+      "question": "What is S14 in Llama Guard 4?",
+      "options": [
+        "Self-harm content",
+        "Violent crimes",
+        "Election interference",
+        "Code Interpreter Abuse"
+      ],
+      "correct": 3,
+      "explanation": "The expanded taxonomy adds S14, which matters for coding agents running generated code."
+    },
+    {
+      "stage": "post",
+      "question": "Why does Emoji Smuggling evade classifiers?",
+      "options": [
+        "Emoji are always blocked by content filters",
+        "Tokenization differs from classifier expectations",
+        "Classifiers ignore all Unicode",
+        "The request is translated first"
+      ],
+      "correct": 1,
+      "explanation": "Inserted characters coalesce differently at tokenization, and the attack hit 100% ASR on six guard systems."
+    },
+    {
+      "stage": "post",
+      "question": "What is the main value of category routing?",
+      "options": [
+        "Guaranteeing zero attack success",
+        "A single block for all content",
+        "Removing the need for runtime controls",
+        "Different actions per hazard class"
+      ],
+      "correct": 3,
+      "explanation": "Category-specific handling lets you block some classes and flag others for review."
+    },
+    {
+      "stage": "post",
+      "question": "What best describes a classifier layer?",
+      "options": [
+        "A guarantee against jailbreaks",
+        "One layer in a defense stack",
+        "A runtime kill switch",
+        "A complete replacement for alignment"
+      ],
+      "correct": 1,
+      "explanation": "Weights, classifiers, runtime controls, and HITL each cover different attack classes."
+    }
+  ]
+}

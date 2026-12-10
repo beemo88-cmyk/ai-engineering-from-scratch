@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does the decoder add in an encoder-decoder transformer?",
+      "options": [
+        "Cross-attention from decoder queries to encoder keys",
+        "A second bidirectional encoder stacked on top of the first one",
+        "A copy of the encoder's feed-forward block, applied to target tokens",
+        "A router that selects which encoder layer each token reads from"
+      ],
+      "correct": 0,
+      "explanation": "The decoder's middle sublayer takes queries from the decoder and keys and values from the encoder output. That is the only path by which source information reaches the target."
+    },
+    {
+      "stage": "pre",
+      "question": "How does T5 pretraining corrupt its input?",
+      "options": [
+        "It deletes random tokens and asks the decoder to reinsert them",
+        "It shuffles sentence order and asks the decoder to restore it",
+        "It rotates the document and asks for the original starting point",
+        "It replaces random spans with sentinel tokens for the decoder"
+      ],
+      "correct": 3,
+      "explanation": "T5 picks spans, swaps each for a unique sentinel like <extra_id_0>, and has the decoder emit only those spans. Predicting just the corrupted pieces is cheaper than reconstructing everything."
+    },
+    {
+      "stage": "post",
+      "question": "Why is BART's pretraining compute higher than T5's?",
+      "options": [
+        "Because BART uses a larger vocabulary than T5's sentencepiece model",
+        "Because BART applies its noise functions at inference as well",
+        "Because BART runs five separate encoders in parallel during training",
+        "Because BART's decoder reconstructs the full sequence, not just spans"
+      ],
+      "correct": 3,
+      "explanation": "BART is a denoising autoencoder whose decoder reproduces the entire clean sequence. T5's decoder only emits the corrupted spans, so it does less work per example."
+    },
+    {
+      "stage": "post",
+      "question": "Why is caching the encoder output described as a free speedup?",
+      "options": [
+        "The cache removes the need for teacher forcing during inference",
+        "The encoder output is smaller than the KV cache, so it loads faster",
+        "The encoder runs once per input and every decode step reuses it",
+        "The decoder can skip cross-attention once the cache is warm"
+      ],
+      "correct": 2,
+      "explanation": "The encoder sees the source once. Every autoregressive decode step cross-attends to the same output, so storing it avoids re-encoding the source each step."
+    },
+    {
+      "stage": "post",
+      "question": "Which task does the lesson say still fits encoder-decoder in 2026?",
+      "options": [
+        "Open-ended chat where the conversation itself is the sequence",
+        "Code completion with very long context windows",
+        "Few-shot reasoning driven entirely by a prompt",
+        "Speech-to-text, where the input modality differs from the output"
+      ],
+      "correct": 3,
+      "explanation": "Speech-to-text has a clear source sequence in a different modality, which is exactly the shape encoder-decoder handles well. Chat and code completion have moved to decoder-only models."
+    }
+  ]
+}

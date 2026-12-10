@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why does multi-agent RL break the Markov assumption?",
+      "options": [
+        "Rewards are always sparse and delayed",
+        "Other agents keep changing their policies",
+        "The state space is too small to explore",
+        "The discount factor is set to zero"
+      ],
+      "correct": 1,
+      "explanation": "Each agent is part of the others' environment, so transition dynamics shift as opponents learn and change behavior."
+    },
+    {
+      "stage": "pre",
+      "question": "What does centralized training with decentralized execution mean?",
+      "options": [
+        "Shared policy in training, joint actions at execution",
+        "Joint critic in training, local policies at execution",
+        "Independent critics with shared rewards",
+        "Central replay buffer with local gradients"
+      ],
+      "correct": 1,
+      "explanation": "CTDE trains with a centralized critic that sees global state and joint actions, while each agent acts on its local observation."
+    },
+    {
+      "stage": "post",
+      "question": "What is the main weakness of independent Q-learning in MARL?",
+      "options": [
+        "It cannot handle any shared reward",
+        "It always diverges on dense rewards",
+        "It requires a centralized critic",
+        "It breaks on tightly coupled tasks"
+      ],
+      "correct": 3,
+      "explanation": "Treating other agents as part of the environment works when coupling is loose, but fails when agents must coordinate closely."
+    },
+    {
+      "stage": "post",
+      "question": "What structural constraint does QMIX put on value decomposition?",
+      "options": [
+        "A separate critic per agent",
+        "A monotonic mixing function over agent Qs",
+        "A shared replay buffer only",
+        "A counterfactual baseline per agent"
+      ],
+      "correct": 1,
+      "explanation": "QMIX mixes per-agent Q-values with a monotonic function so the global argmax can be assembled from local greedy actions."
+    },
+    {
+      "stage": "post",
+      "question": "What problem is league play designed to handle?",
+      "options": [
+        "Single-agent reward shaping",
+        "Reducing the joint action space",
+        "Strategy cycles like rock-paper-scissors",
+        "Making the state fully observable"
+      ],
+      "correct": 2,
+      "explanation": "A league keeps a population of past and current opponents so agents do not get trapped exploiting one strategy in a cycle."
+    }
+  ]
+}

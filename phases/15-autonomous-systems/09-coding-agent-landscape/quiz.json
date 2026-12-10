@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does the lesson say is really the product?",
+      "options": [
+        "The scaffold around the base model",
+        "The base model's parameter count",
+        "The benchmark's total task count",
+        "The license of the editor plugin"
+      ],
+      "correct": 0,
+      "explanation": "The same model scored 43.2% and 59.8% under different scaffolds, a 16.6 point gap."
+    },
+    {
+      "stage": "pre",
+      "question": "What is CodeAct?",
+      "options": [
+        "Emitting Python that runs in a sandbox",
+        "Emitting JSON calls validated per turn",
+        "A license for open agent platforms",
+        "A benchmark of short bug fixes"
+      ],
+      "correct": 0,
+      "explanation": "CodeAct lets one action be a whole program executed by a Jupyter-style kernel."
+    },
+    {
+      "stage": "post",
+      "question": "Why do SWE-bench Verified scores overstate real ability?",
+      "options": [
+        "The test suites never pass",
+        "An easy tail of one-to-two-line tasks",
+        "The tasks are all multi-file changes",
+        "The benchmark excludes real GitHub issues"
+      ],
+      "correct": 1,
+      "explanation": "161 of 500 tasks need only a 1-2 line change, and scores are pulled up by that tail."
+    },
+    {
+      "stage": "post",
+      "question": "What is CodeAct's main added risk?",
+      "options": [
+        "No audit trail of any action",
+        "A lower score on complex tasks",
+        "Inability to chain multiple tools",
+        "A larger per-action blast radius"
+      ],
+      "correct": 3,
+      "explanation": "One action can be a whole program, so it needs a hardened sandbox."
+    },
+    {
+      "stage": "post",
+      "question": "Which scaffolding gain matters most for reliability?",
+      "options": [
+        "The size of the repo-map cache",
+        "The verifier loop that runs tests",
+        "The editor's syntax highlighting",
+        "The number of installed plugins"
+      ],
+      "correct": 1,
+      "explanation": "Running tests, reading stack traces, and retrying is a large non-model reliability delta."
+    }
+  ]
+}

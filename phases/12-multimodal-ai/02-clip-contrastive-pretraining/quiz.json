@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What training data does CLIP use to align its two towers?",
+      "options": [
+        "Manually annotated bounding boxes per object",
+        "Noisy web image-caption pairs",
+        "Synthetic renderings with exact depth maps",
+        "ImageNet images with human-verified class labels"
+      ],
+      "correct": 1,
+      "explanation": "CLIP learns from hundreds of millions of web image-caption pairs and needs no supervised class labels."
+    },
+    {
+      "stage": "pre",
+      "question": "What role does the temperature parameter play in the contrastive loss?",
+      "options": [
+        "It decides how many negatives enter the batch",
+        "It normalizes each embedding to unit length",
+        "It scales the logits to set distribution sharpness",
+        "It sets the learning rate for the text encoder"
+      ],
+      "correct": 2,
+      "explanation": "Temperature scales the similarity logits before softmax. Low values sharpen the distribution; high values soften it."
+    },
+    {
+      "stage": "post",
+      "question": "Why does the sigmoid pairwise loss in SigLIP scale better than softmax InfoNCE?",
+      "options": [
+        "Each pair's loss is independent, so no all-gather is needed",
+        "It trains on labels instead of image-caption pairs",
+        "It uses a larger codebook than the CLIP vocabulary",
+        "It removes the need for a text encoder entirely"
+      ],
+      "correct": 0,
+      "explanation": "Sigmoid loss treats every pair as an independent binary classification, so each GPU can compute its local block without gathering all embeddings."
+    },
+    {
+      "stage": "post",
+      "question": "How does zero-shot classification with CLIP work?",
+      "options": [
+        "Cluster image embeddings and assign labels afterward",
+        "Fine-tune a linear head on the target classes first",
+        "Embed class-name prompts then pick the top cosine score",
+        "Generate captions for each candidate class and rerank"
+      ],
+      "correct": 2,
+      "explanation": "Class names are placed in prompts, embedded by the text tower, and compared with the image embedding; the highest cosine score wins."
+    },
+    {
+      "stage": "post",
+      "question": "What does a linear probe measure in the CLIP setting?",
+      "options": [
+        "The number of prompt templates needed for zero-shot use",
+        "The reconstruction fidelity of the image tokenizer",
+        "The quality of frozen features under a single trained linear layer",
+        "The communication cost of distributed contrastive training"
+      ],
+      "correct": 2,
+      "explanation": "A linear probe trains only a classifier on top of frozen CLIP features, so it measures how separable those features already are."
+    }
+  ]
+}

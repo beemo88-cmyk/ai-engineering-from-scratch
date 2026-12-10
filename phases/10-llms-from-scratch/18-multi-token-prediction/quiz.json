@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What extra prediction target does multi-token prediction add?",
+      "options": [
+        "A separate classification label for each prompt",
+        "Tokens further ahead than one step",
+        "The previous token in the sequence",
+        "The verifier's hidden state at each layer"
+      ],
+      "correct": 1,
+      "explanation": "Standard training supervises only the next token. MTP modules add losses for tokens two or more positions ahead, giving each hidden state more supervision."
+    },
+    {
+      "stage": "pre",
+      "question": "Which components does DeepSeek-V3's MTP module share with the main model?",
+      "options": [
+        "The optimizer state and learning rate",
+        "The embedding table and output head",
+        "The KV cache and position indices",
+        "Its attention and MLP weights"
+      ],
+      "correct": 1,
+      "explanation": "MTP reuses the main model's embedding table and LM head, so neither adds parameters. Each module adds its own projection and transformer block."
+    },
+    {
+      "stage": "post",
+      "question": "Why does DeepSeek's sequential MTP work as a speculative drafter while parallel MTP does not?",
+      "options": [
+        "Each depth conditions on the prior one",
+        "It removes the need for a loss function",
+        "It trains each head on separate data",
+        "It uses fewer output heads than parallel MTP"
+      ],
+      "correct": 0,
+      "explanation": "Sequential modules build each depth's hidden state from the previous depth plus the next token's embedding. That preserves the causal chain, matching how an autoregressive draft consumes its own output."
+    },
+    {
+      "stage": "post",
+      "question": "What lambda schedule does DeepSeek-V3 use for the MTP loss?",
+      "options": [
+        "Constant 0.5 throughout training",
+        "0.1 early, then 0.3 for stability",
+        "Zero for the first half of training",
+        "0.3 early, then 0.1"
+      ],
+      "correct": 3,
+      "explanation": "The MTP loss is weighted by 0.3 for the first 10% of training and 0.1 afterward. The total loss is the main next-token loss plus this weighted MTP term."
+    },
+    {
+      "stage": "post",
+      "question": "What inference payoff do trained MTP modules provide?",
+      "options": [
+        "It requires a second verifier model",
+        "It doubles the KV cache at inference time",
+        "Trained heads serve as speculative drafters",
+        "MTP modules must be deleted before serving"
+      ],
+      "correct": 2,
+      "explanation": "The trained module already predicts the next few tokens, so it can be reused as a draft network. DeepSeek-V3 reports 80%+ acceptance on the first module and roughly 1.8x speedup."
+    }
+  ]
+}

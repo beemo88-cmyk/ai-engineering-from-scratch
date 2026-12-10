@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why does softmax attention have a noise floor?",
+      "options": [
+        "Every token gets positive probability mass",
+        "Softmax weights are rounded to zero below a threshold",
+        "The value cache grows linearly with context",
+        "Attention heads share the same projection weights"
+      ],
+      "correct": 0,
+      "explanation": "Softmax can never output exact zeros, so every unrelated token receives some positive weight. Across a long context those small weights sum to a non-trivial share of the output."
+    },
+    {
+      "stage": "pre",
+      "question": "In differential attention, what is subtracted from the first attention map?",
+      "options": [
+        "A learned bias from the key matrix",
+        "The previous layer's attention output",
+        "A second scaled softmax map",
+        "The mean of all value vectors"
+      ],
+      "correct": 2,
+      "explanation": "Q and K are split into two halves, producing two softmax maps. The second map, scaled by a learnable lambda, is subtracted from the first before multiplying by V."
+    },
+    {
+      "stage": "post",
+      "question": "What change did DIFF V2 make to recover baseline decode speed?",
+      "options": [
+        "Halve the head dimension to keep params equal",
+        "Load the value cache twice per decode step",
+        "Add a per-head RMSNorm after the subtraction",
+        "Double Q heads, keep KV heads the same"
+      ],
+      "correct": 3,
+      "explanation": "V1 halved the head dimension, which forced the value cache to be loaded twice per decode step. V2 doubles query heads while keeping KV heads unchanged, so the cache is loaded once and FlashAttention runs unmodified."
+    },
+    {
+      "stage": "post",
+      "question": "Where does differential attention offer the least benefit?",
+      "options": [
+        "Needle-in-haystack past 32k tokens",
+        "Short chat under 4k tokens",
+        "Long-context RAG at 64k and above",
+        "Multi-document QA with many sources"
+      ],
+      "correct": 1,
+      "explanation": "The noise floor grows with context length, so at 4k tokens standard attention is already fine. The benefit shows up at 64k and beyond, especially on retrieval-heavy tasks."
+    },
+    {
+      "stage": "post",
+      "question": "The differential attention output weights can be negative. Is that a problem?",
+      "options": [
+        "Only during training, never at inference",
+        "Yes, the later projection absorbs the sign",
+        "No, softmax subtraction is always positive",
+        "Only when lambda is negative at init"
+      ],
+      "correct": 1,
+      "explanation": "Subtracting one softmax from another can produce negative weights, and the value cache handles signed contributions. The subsequent output projection absorbs the sign."
+    }
+  ]
+}

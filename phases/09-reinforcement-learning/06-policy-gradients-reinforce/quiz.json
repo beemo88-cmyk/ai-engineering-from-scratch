@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "In policy gradient methods, what is parameterized directly?",
+      "options": [
+        "The transition model of the environment",
+        "The value function only",
+        "The reward function of the task",
+        "The policy distribution over actions"
+      ],
+      "correct": 3,
+      "explanation": "Policy gradients parameterize pi_theta(a | s) and step uphill on expected return, with no argmax over Q."
+    },
+    {
+      "stage": "pre",
+      "question": "What does the log-derivative trick make tractable?",
+      "options": [
+        "Removal of all gradient variance",
+        "Guaranteed monotonic improvement",
+        "Gradients of trajectory expectations",
+        "Exact integration over all states"
+      ],
+      "correct": 2,
+      "explanation": "It rewrites grad P(tau) as P(tau) * grad log P(tau), so the gradient of an expectation becomes a computable expectation."
+    },
+    {
+      "stage": "post",
+      "question": "Why does subtracting a baseline leave the policy gradient unbiased?",
+      "options": [
+        "Its expected log-policy gradient is zero",
+        "It makes the policy deterministic over time",
+        "It reduces the return to a smaller value",
+        "It removes the need for reward-to-go"
+      ],
+      "correct": 0,
+      "explanation": "A baseline b(s) does not depend on the action, so its expected product with grad log pi is zero."
+    },
+    {
+      "stage": "post",
+      "question": "Why is reward-to-go lower variance than using the full return?",
+      "options": [
+        "Past rewards add zero-mean noise for this action",
+        "Future rewards are always smaller than past",
+        "The discount factor must equal one",
+        "It removes the need for a baseline"
+      ],
+      "correct": 0,
+      "explanation": "An action cannot affect rewards already received, so including them only adds noise. Reward-to-go keeps just the future return."
+    },
+    {
+      "stage": "post",
+      "question": "What is the standard fix for entropy collapse in REINFORCE?",
+      "options": [
+        "Increase the discount factor to one",
+        "Raise the learning rate every update",
+        "Remove the baseline from the returns",
+        "Add an entropy bonus to the objective"
+      ],
+      "correct": 3,
+      "explanation": "An entropy bonus keeps the policy from becoming near-deterministic too early, preserving exploration."
+    }
+  ]
+}

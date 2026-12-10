@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does the DDPM forward process do to the data?",
+      "options": [
+        "Maps a label to an image with a single network pass",
+        "Compresses the image into a small latent code",
+        "Removes noise from a clean image to train a classifier",
+        "Gradually adds Gaussian noise over many small steps"
+      ],
+      "correct": 3,
+      "explanation": "The forward process is a fixed Markov chain that adds Gaussian noise over T steps. At the end, x_T is approximately standard normal."
+    },
+    {
+      "stage": "pre",
+      "question": "In the simplified DDPM loss, what does the network predict?",
+      "options": [
+        "The timestep index as a continuous value",
+        "A class label for the noisy sample",
+        "The noise that was added to the input",
+        "The clean image x0 directly from the noisy input"
+      ],
+      "correct": 3,
+      "explanation": "DDPM trains a network epsilon_theta(x_t, t) to predict the noise that was added. The simplified loss is MSE between that prediction and the true noise."
+    },
+    {
+      "stage": "post",
+      "question": "Why can x_t be sampled from x_0 in a single shot?",
+      "options": [
+        "Because beta is held constant across all timesteps",
+        "Because the network is trained to invert the schedule",
+        "Because the data manifold is low dimensional",
+        "Because the cumulative noising step is also Gaussian"
+      ],
+      "correct": 3,
+      "explanation": "The cumulative noising step is Gaussian with mean sqrt(alpha_bar) x0 and variance 1 - alpha_bar. That closed form lets training sample any t directly."
+    },
+    {
+      "stage": "post",
+      "question": "What is the difference between epsilon-prediction and v-prediction?",
+      "options": [
+        "v-prediction predicts a velocity mixing noise and data",
+        "epsilon-prediction only works for 1-D toy problems",
+        "v-prediction removes the need for a noise schedule",
+        "epsilon-prediction predicts the clean image directly"
+      ],
+      "correct": 0,
+      "explanation": "V-prediction targets v = alpha * epsilon - sigma * x rather than the noise. It is more stable at extreme timesteps and is used by SDXL, SD3 and Flux."
+    },
+    {
+      "stage": "post",
+      "question": "Why do production systems replace 1000-step DDPM sampling?",
+      "options": [
+        "The noise schedule must restart at every request",
+        "Fewer sampling steps cut latency without losing quality",
+        "Sampling more steps reduces image resolution",
+        "The model weights are invalid after 1000 steps"
+      ],
+      "correct": 1,
+      "explanation": "DDPM's 1000 reverse steps are too slow for production. DDIM, DPM-Solver and distillation cut the step count while keeping quality."
+    }
+  ]
+}

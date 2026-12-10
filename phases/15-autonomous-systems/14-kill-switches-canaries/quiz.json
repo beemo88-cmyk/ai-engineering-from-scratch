@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What property must a kill switch have?",
+      "options": [
+        "The agent cannot turn it off",
+        "It lives inside the agent's repo",
+        "It is writable by the agent's key",
+        "It resets automatically after an hour"
+      ],
+      "correct": 0,
+      "explanation": "It must live in a system the agent's credentials cannot write."
+    },
+    {
+      "stage": "pre",
+      "question": "What does a canary token detect?",
+      "options": [
+        "Access to bait the agent should avoid",
+        "A rise in per-request token cost",
+        "A missing checkpoint in the log",
+        "Slow drift in a moving average"
+      ],
+      "correct": 0,
+      "explanation": "A fake credential or record with no legitimate use fires an alert when touched."
+    },
+    {
+      "stage": "post",
+      "question": "Why layer hard limits with statistical detectors?",
+      "options": [
+        "Detectors adapt and can accept drift",
+        "Detectors cannot read tool calls",
+        "Hard limits are cheaper to compute",
+        "Hard limits replace all canaries"
+      ],
+      "correct": 0,
+      "explanation": "A patient attacker can shift a baseline slowly enough to avoid EWMA or CUSUM alarms."
+    },
+    {
+      "stage": "post",
+      "question": "What does the circuit breaker half-open state allow?",
+      "options": [
+        "Automatic escalation to production",
+        "A few probe attempts after cool-down",
+        "Unlimited traffic until it fails",
+        "No traffic under any condition"
+      ],
+      "correct": 1,
+      "explanation": "One to three probes test recovery; any failure re-opens the breaker."
+    },
+    {
+      "stage": "post",
+      "question": "What escapes all three detectors?",
+      "options": [
+        "A shell command outside scope",
+        "Semantic attacks composed from safe actions",
+        "Five identical tool calls in a row",
+        "A read of a fake credential"
+      ],
+      "correct": 1,
+      "explanation": "Each action passes every check while the composition is the harm."
+    }
+  ]
+}

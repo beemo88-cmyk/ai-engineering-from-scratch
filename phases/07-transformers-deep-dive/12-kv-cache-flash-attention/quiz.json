@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does the KV cache store?",
+      "options": [
+        "The key and value vectors of every prefix token",
+        "The hidden states of the prefix at every layer",
+        "The final logits of every token generated so far",
+        "The attention weights of the previous decoding step"
+      ],
+      "correct": 0,
+      "explanation": "Each new token's query attends to cached keys and values instead of recomputing them. That turns the per-step work from a full prefix pass into one query against the cache."
+    },
+    {
+      "stage": "pre",
+      "question": "What does Flash Attention avoid doing?",
+      "options": [
+        "Recomputing values during the backward pass",
+        "Splitting the computation into tiles of Q",
+        "Computing the softmax normalization exactly",
+        "Materializing the full N x N score matrix in HBM"
+      ],
+      "correct": 3,
+      "explanation": "Standard attention writes the score matrix, softmax output and final output to HBM. Flash Attention tiles the work so the N x N matrix never lands in HBM in full."
+    },
+    {
+      "stage": "post",
+      "question": "Why is grouped-query attention a big KV-cache win?",
+      "options": [
+        "It shares one cache across all layers of the model",
+        "Fewer KV heads mean fewer vectors cached per layer",
+        "It drops the value vectors and reconstructs them later",
+        "It stores keys in fp8 while values stay in fp16"
+      ],
+      "correct": 1,
+      "explanation": "The cache holds K and V per KV head. Going from 64 KV heads to 8 cuts the cached bytes by roughly 8x at the same context length."
+    },
+    {
+      "stage": "post",
+      "question": "Is Flash Attention an approximation of standard attention?",
+      "options": [
+        "Yes, it drops small scores below a threshold per tile",
+        "Yes, it uses a fixed running max instead of the true max",
+        "No, running max and sum keep the normalization exact",
+        "No, but it only matches within a few percent of the output"
+      ],
+      "correct": 2,
+      "explanation": "The running max and running sum make the tiled softmax exact. The output is bit-identical to standard attention apart from fp16 non-associativity."
+    },
+    {
+      "stage": "post",
+      "question": "What does continuous batching change about inference?",
+      "options": [
+        "The KV cache is shared between every request in the batch",
+        "Requests are sorted by length before the batch is formed",
+        "Each request runs on its own dedicated GPU stream",
+        "Finished sequences leave and new requests join without draining"
+      ],
+      "correct": 3,
+      "explanation": "Classic batching waits for the slowest sequence before starting a new batch. Continuous batching swaps requests in and out as they finish, which is a large throughput gain for chat."
+    }
+  ]
+}

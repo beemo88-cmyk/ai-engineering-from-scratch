@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What are the three root categories of the MAST taxonomy?",
+      "options": [
+        "Prompt injection, data poisoning, and model drift",
+        "Monoculture, conformity, and cascading reliability failures",
+        "Latency, cost, and context-window overflow",
+        "Specification problems, coordination failures, and verification gaps"
+      ],
+      "correct": 3,
+      "explanation": "MAST groups failures into specification problems (41.77%), coordination failures (36.94%), and verification gaps (21.30%), derived from 1642 execution traces."
+    },
+    {
+      "stage": "pre",
+      "question": "What is monoculture collapse in a multi-agent system?",
+      "options": [
+        "The shared message pool grows until it exceeds every agent's context window",
+        "All agents refuse to act because the task specification is ambiguous",
+        "One agent takes over every turn because the selector favors its specialty",
+        "Agents share a base model or training data, so they share the same hallucinations"
+      ],
+      "correct": 0,
+      "explanation": "When several agents run the same model, their errors correlate. The group appears to agree, but the agreement reflects a shared failure rather than independent confirmation."
+    },
+    {
+      "stage": "post",
+      "question": "What breaks a retry storm in the payment and inventory example?",
+      "options": [
+        "Removing exponential backoff so every retry happens immediately",
+        "Adding more inventory workers so the queue drains faster under load",
+        "Letting each agent retry without a budget until the downstream service recovers",
+        "Circuit breakers that short-circuit calls when the downstream error rate exceeds a threshold"
+      ],
+      "correct": 3,
+      "explanation": "Retries amplify load: a failing payment triggers order retries, which multiply inventory checks. Circuit breakers plus capped retry budgets stop the amplification."
+    },
+    {
+      "stage": "post",
+      "question": "Why are verification gaps the most expensive category per failure despite being 21.3% by count?",
+      "options": [
+        "They require a human reviewer for every single agent call in production",
+        "They produce plausible-but-wrong outputs that exception logs and alerts cannot catch",
+        "They only occur in medical domains, where errors carry the highest liability",
+        "They always cause an immediate crash, which takes the longest to restart"
+      ],
+      "correct": 0,
+      "explanation": "Silent correctness failures cannot be detected by exception logs. A system that fails loudly is monitorable; one that ships a confident wrong answer is not."
+    },
+    {
+      "stage": "post",
+      "question": "What trio does STRATUS deploy, and what improvement does it report?",
+      "options": [
+        "Planner, executor, and critic agents, with a 7x accuracy gain",
+        "Buyer, seller, and mediator agents, with an 89% deal rate",
+        "Router, worker, and queue agents, with a 4.7x speedup",
+        "Detection, diagnosis, and validation agents, with 1.5x mitigation success"
+      ],
+      "correct": 3,
+      "explanation": "Detection watches symptom patterns, diagnosis maps them to MAST causes, and validation confirms the mitigation cleared them. STRATUS reports 1.5x mitigation success."
+    }
+  ]
+}

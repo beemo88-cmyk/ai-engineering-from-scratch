@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the Thinker's job in Qwen2.5-Omni?",
+      "options": [
+        "Decode speech tokens into a waveform",
+        "Detect when the user has stopped speaking",
+        "Route the request to a separate image model",
+        "Produce the text that says what to answer"
+      ],
+      "correct": 3,
+      "explanation": "The Thinker is the large text-generating transformer that consumes interleaved inputs and decides what to say."
+    },
+    {
+      "stage": "pre",
+      "question": "What is the Talker's job?",
+      "options": [
+        "Run the language-model prefill",
+        "Turn Thinker text into speech tokens",
+        "Encode the camera frames",
+        "Perform voice activity detection"
+      ],
+      "correct": 1,
+      "explanation": "The Talker is a smaller transformer that converts the Thinker's text stream into speech tokens for the waveform decoder."
+    },
+    {
+      "stage": "post",
+      "question": "Why is the Talker kept much smaller than the Thinker?",
+      "options": [
+        "A small Talker produces more expressive speech",
+        "A large Talker would need its own vision encoder",
+        "The Talker must emit tokens fast enough to keep up with speech",
+        "The Thinker cannot share a vocabulary with a large Talker"
+      ],
+      "correct": 2,
+      "explanation": "Speech needs roughly 50 tokens per second, so a small fast Talker keeps up where a 7B model would fall behind."
+    },
+    {
+      "stage": "post",
+      "question": "What does TMRoPE add to the Thinker's input?",
+      "options": [
+        "A learned table of fixed frame indices",
+        "A compression step before tokenization",
+        "A separate vocabulary for each modality",
+        "Absolute timestamps across all input modalities"
+      ],
+      "correct": 3,
+      "explanation": "TMRoPE rotates attention by absolute timestamps, so a gesture and the speech at the same moment are seen as concurrent."
+    },
+    {
+      "stage": "post",
+      "question": "How does half-duplex turn-taking detect that the user finished speaking?",
+      "options": [
+        "The camera detects that the user left",
+        "The Talker stops producing speech tokens",
+        "A voice-activity-detection silence threshold",
+        "The Thinker emits a special done token"
+      ],
+      "correct": 2,
+      "explanation": "Half-duplex alternates speakers and uses VAD silence detection, about 200ms, to decide when the user's turn ends."
+    }
+  ]
+}

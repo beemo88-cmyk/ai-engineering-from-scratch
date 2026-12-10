@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What input feature do Whisper-class audio encoders start from?",
+      "options": [
+        "A set of discrete phoneme labels",
+        "Raw waveform samples at 16 kHz",
+        "A log-Mel spectrogram",
+        "A text transcript from a prior ASR pass"
+      ],
+      "correct": 2,
+      "explanation": "The waveform is windowed, transformed, passed through Mel filter banks, and log-compressed into a time-by-frequency spectrogram."
+    },
+    {
+      "stage": "pre",
+      "question": "What is a cascaded audio pipeline?",
+      "options": [
+        "An audio encoder feeding tokens straight into an LLM",
+        "Whisper transcribing, then a text LLM reasoning",
+        "A single model that tokenizes and reasons jointly",
+        "A diffusion model that generates speech tokens"
+      ],
+      "correct": 1,
+      "explanation": "Cascaded systems transcribe first and reason over the transcript, which loses acoustic cues such as emotion and environment."
+    },
+    {
+      "stage": "post",
+      "question": "Why does Whisper underperform on music and environmental sound?",
+      "options": [
+        "It was trained mostly on speech data",
+        "It only accepts 48 kHz input",
+        "Its spectrogram has too many Mel bins",
+        "It lacks a text decoder entirely"
+      ],
+      "correct": 0,
+      "explanation": "Whisper's training is speech-dominant, so it captures linguistic content better than music or environmental audio."
+    },
+    {
+      "stage": "post",
+      "question": "What does an audio Q-former do?",
+      "options": [
+        "Lets learnable queries cross-attend to encoder frames",
+        "Compresses the LLM's text output into audio",
+        "Transcribes the audio into text before the LLM",
+        "Classifies the audio into one of eighty Mel bins"
+      ],
+      "correct": 0,
+      "explanation": "A fixed set of learnable queries cross-attends over the audio encoder's output frames, producing a fixed number of audio tokens for the LLM."
+    },
+    {
+      "stage": "post",
+      "question": "What does an end-to-end audio-LLM preserve that a cascade loses?",
+      "options": [
+        "The exact spelling of transcribed words",
+        "The tokenizer's compression ratio",
+        "The language model's parameter count",
+        "Acoustic cues like emotion and speaker identity"
+      ],
+      "correct": 3,
+      "explanation": "Passing audio features directly to the LLM keeps prosody, speaker, and environment information that a text transcript discards."
+    }
+  ]
+}

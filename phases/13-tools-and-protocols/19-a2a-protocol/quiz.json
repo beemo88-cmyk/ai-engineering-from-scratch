@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does A2A add that MCP does not cover?",
+      "options": [
+        "A replacement for the OAuth 2.1 flow",
+        "Delegation between agents that keep internals hidden",
+        "A faster wire transport for calling local tools",
+        "A JSON schema dialect for tool arguments"
+      ],
+      "correct": 1,
+      "explanation": "A2A models one agent delegating a whole task to another while its internal reasoning stays opaque. MCP is for calling tools, where the calls are transparent."
+    },
+    {
+      "stage": "pre",
+      "question": "Where does an A2A agent publish its Agent Card?",
+      "options": [
+        "/a2a/card.json",
+        "/v1/agents",
+        "/healthz",
+        "/.well-known/agent-card.json"
+      ],
+      "correct": 3,
+      "explanation": "The card lives at the well-known path, and discovery is URL-based. A client fetches it, picks a supported interface, and enumerates skills."
+    },
+    {
+      "stage": "post",
+      "question": "What version does a server assume when the A2A-Version header is missing?",
+      "options": [
+        "Version 1.0",
+        "It rejects the request",
+        "Version 0.3",
+        "The latest version"
+      ],
+      "correct": 2,
+      "explanation": "A server reads a request without A2A-Version as version 0.3. Clients must send A2A-Version 1.0 on every request."
+    },
+    {
+      "stage": "post",
+      "question": "How is a Part's content type determined in A2A 1.0?",
+      "options": [
+        "By the mediaType header only",
+        "By the message role",
+        "By which content field is present",
+        "By a separate kind field"
+      ],
+      "correct": 2,
+      "explanation": "Each Part holds exactly one of text, raw, url, or data, and the field name is the type. There is no kind field."
+    },
+    {
+      "stage": "post",
+      "question": "Why does A2A keep the called agent's reasoning hidden from the caller?",
+      "options": [
+        "To reduce the token cost of every delegated task",
+        "So competitors collaborate without revealing internals",
+        "So the task needs no lifecycle at all",
+        "To make distributed tracing simpler to operate"
+      ],
+      "correct": 1,
+      "explanation": "Opacity is a core design principle: the caller sees task state and artifacts only. That lets competitors collaborate without exposing how each agent works."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What replaces most human preference labels in Constitutional AI?",
+      "options": [
+        "A hand-written rule that checks final answer correctness",
+        "A larger reward model trained on public leaderboard data",
+        "Model self-judgments against written principles",
+        "Human annotators rating a much smaller sample of responses"
+      ],
+      "correct": 2,
+      "explanation": "The constitution is a list of written principles, and the model critiques and judges its own responses against them. Those critiques become the training signal, replacing most human labels."
+    },
+    {
+      "stage": "pre",
+      "question": "What does GRPO remove compared with PPO?",
+      "options": [
+        "The separate value network",
+        "The KL penalty against the reference model",
+        "The clipped surrogate objective entirely",
+        "The need to sample more than one response"
+      ],
+      "correct": 0,
+      "explanation": "GRPO drops PPO's learned value function and uses the z-scored rewards of a sampled group as the baseline. The KL penalty and the clipped ratio both remain."
+    },
+    {
+      "stage": "post",
+      "question": "A prompt draws a group of 16 responses, and all 16 receive the same rule-based reward. What follows?",
+      "options": [
+        "Advantages become one for every response in the group",
+        "Advantage is zero and no gradient flows",
+        "Rewards are rescaled to a uniform distribution",
+        "The KL term is disabled for that prompt"
+      ],
+      "correct": 1,
+      "explanation": "Group-relative advantage is the z-score of each reward against its siblings. If the standard deviation is near zero, every advantage is zero, which signals the prompt is trivial or impossible for the current policy."
+    },
+    {
+      "stage": "post",
+      "question": "How do outcome reward models and process reward models differ?",
+      "options": [
+        "PRMs use one scalar per trace and are cheaper to train",
+        "ORMs need step-level labels that are expensive to collect",
+        "PRMs give denser credit but risk reward hacking",
+        "ORMs reward each intermediate step separately"
+      ],
+      "correct": 2,
+      "explanation": "An ORM scores only the final answer, while a PRM scores each intermediate step. The denser PRM signal costs more to supervise and is easier for the model to game."
+    },
+    {
+      "stage": "post",
+      "question": "What health signal warns that repeated self-improvement rounds are collapsing?",
+      "options": [
+        "Falling reward std and narrower diversity",
+        "The model gains capabilities it never had before",
+        "Reward std rises without bound across rounds",
+        "KL divergence to the reference goes to zero"
+      ],
+      "correct": 0,
+      "explanation": "Self-generated data is narrower than the training corpus, so several rounds can concentrate the policy and reduce diversity. A reward standard deviation that falls toward zero is the documented warning sign."
+    }
+  ]
+}

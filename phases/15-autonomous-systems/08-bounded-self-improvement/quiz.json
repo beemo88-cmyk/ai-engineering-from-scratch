@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is an alignment anchor?",
+      "options": [
+        "A retry policy applied to every failed tool call",
+        "A prompt the agent rewrites freely",
+        "An immutable objective outside the edit surface",
+        "A benchmark that changes each cycle"
+      ],
+      "correct": 2,
+      "explanation": "The loop may change how it pursues the objective but cannot edit what the objective is."
+    },
+    {
+      "stage": "pre",
+      "question": "Why layer all four primitives together?",
+      "options": [
+        "They replace the evaluator entirely",
+        "Any one of them proves safety",
+        "They remove the need for audits",
+        "Each catches a different failure class"
+      ],
+      "correct": 3,
+      "explanation": "Removing any one primitive lets its specific failure class through."
+    },
+    {
+      "stage": "post",
+      "question": "What does regression detection catch?",
+      "options": [
+        "Anchors that stay byte-identical",
+        "Silent capability loss between cycles",
+        "Agents that improve on every axis",
+        "Evaluators that are too strict"
+      ],
+      "correct": 1,
+      "explanation": "Per-task deltas below tolerance pause the loop instead of being absorbed into an average."
+    },
+    {
+      "stage": "post",
+      "question": "What do Kolmogorov and Lob results imply here?",
+      "options": [
+        "No system can prove safety of successors",
+        "Regression detection is provably complete",
+        "Formal proofs are easy for any agent",
+        "Invariants are unnecessary in practice"
+      ],
+      "correct": 0,
+      "explanation": "These limits mean the primitives raise the cost of silent failure rather than close the problem."
+    },
+    {
+      "stage": "post",
+      "question": "When does a multi-objective constraint reject an edit?",
+      "options": [
+        "When any required axis fails its bound",
+        "When the performance axis improves",
+        "When the anchor matches byte-for-byte",
+        "When the edit passes the invariant check"
+      ],
+      "correct": 0,
+      "explanation": "Performance, safety, fairness, and robustness must all hold for the edit to land."
+    }
+  ]
+}

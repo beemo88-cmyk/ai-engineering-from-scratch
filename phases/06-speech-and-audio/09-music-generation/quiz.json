@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "How does MusicGen generate audio?",
+      "options": [
+        "Autoregressive prediction of EnCodec tokens",
+        "Latent diffusion over compressed mel spectrograms",
+        "A retrieval system over a licensed music catalog",
+        "A GAN that generates raw waveform samples"
+      ],
+      "correct": 0,
+      "explanation": "MusicGen conditions on text or melody embeddings and predicts EnCodec tokens autoregressively. EnCodec then decodes those tokens back to audio."
+    },
+    {
+      "stage": "pre",
+      "question": "What does Frechet Audio Distance compare?",
+      "options": [
+        "Embedding distributions of real and generated audio",
+        "Two transcripts for word-level accuracy",
+        "Speaker identity between reference and output",
+        "Tempo drift across generated bars"
+      ],
+      "correct": 0,
+      "explanation": "FAD measures the distance between VGGish or PANNs embedding distributions for real and generated audio. Lower is better."
+    },
+    {
+      "stage": "post",
+      "question": "What is Stable Audio Open best at, according to the lesson?",
+      "options": [
+        "Loops, sound design, and ambient textures",
+        "Real-time adaptive game music",
+        "Full songs with intelligible lead vocals",
+        "Stem separation with inpainting"
+      ],
+      "correct": 0,
+      "explanation": "Stable Audio Open is latent diffusion on compressed audio and excels at loops, sound design, and ambient textures. It is not great at structured full songs."
+    },
+    {
+      "stage": "post",
+      "question": "Why do autoregressive music models struggle past 30 seconds?",
+      "options": [
+        "The text encoder truncates prompts at 30 s",
+        "Autoregressive models loop and drift",
+        "FAD scores become undefined after 30 s",
+        "The EnCodec decoder runs out of codebooks"
+      ],
+      "correct": 1,
+      "explanation": "The pitfalls section says AR models repeat and lose structure past 30 seconds. Crossfading multiple generations or using ACE-Step helps."
+    },
+    {
+      "stage": "post",
+      "question": "Which pattern is described as safe to ship?",
+      "options": [
+        "Train only on scraped chart hits without disclosure",
+        "Strip metadata from generated tracks before release",
+        "Prompt the model in the style of a famous artist",
+        "Generate instrumentals or use licensed commercial APIs"
+      ],
+      "correct": 3,
+      "explanation": "The lesson's safe patterns include instrumental-only generation and commercial APIs with per-generation licenses. It also recommends watermarks and disclosure metadata."
+    }
+  ]
+}

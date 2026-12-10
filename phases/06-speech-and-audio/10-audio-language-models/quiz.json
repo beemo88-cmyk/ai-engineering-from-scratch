@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What distinguishes an audio-language model from a pure ASR system?",
+      "options": [
+        "It compresses audio into discrete codec tokens",
+        "It answers free-form questions about audio",
+        "It only transcribes speech to text",
+        "It converts mel spectrograms into waveforms"
+      ],
+      "correct": 1,
+      "explanation": "An LALM produces free-form natural-language answers, not just transcripts. It can reason about speech, environmental sound, and music together."
+    },
+    {
+      "stage": "pre",
+      "question": "What three components make up the 2026 LALM template?",
+      "options": [
+        "Encoder, RVQ, depth transformer",
+        "Tokenizer, vocoder, speaker encoder",
+        "VAD, ASR, TTS cascade",
+        "Audio encoder, projector, LLM decoder"
+      ],
+      "correct": 3,
+      "explanation": "Every 2026 LALM has an audio encoder, a projector into the LLM embedding space, and an LLM decoder. The projector is usually just a few linear layers."
+    },
+    {
+      "stage": "post",
+      "question": "What happens in Stage 1 LALM training?",
+      "options": [
+        "Fine-tune every parameter on instruction data",
+        "Train only the LLM on text corpora",
+        "Train the audio encoder from random weights",
+        "Freeze encoder and LLM, train the projector"
+      ],
+      "correct": 3,
+      "explanation": "Stage 1 freezes the audio encoder and the LLM and trains only the projector on ASR or captioning pairs. Stage 2 then does full or LoRA instruction tuning."
+    },
+    {
+      "stage": "post",
+      "question": "What does the MMAU-Pro multi-audio subset reveal?",
+      "options": [
+        "All models exceed 80% on multi-audio",
+        "The subset was removed from MMAU-Pro",
+        "Most models score near random chance",
+        "Open models clearly beat closed models"
+      ],
+      "correct": 2,
+      "explanation": "Random chance on four options is 25%, and the lesson reports most models around 20-26%. Comparing two clips is still a weak spot for LALMs."
+    },
+    {
+      "stage": "post",
+      "question": "What does the lesson recommend for reasoning over long conversations?",
+      "options": [
+        "Diarize first, then summarize past 10 minutes",
+        "Feed the full recording in one pass without chunking",
+        "Replace the projector with a larger MLP",
+        "Increase the audio sample rate to fix attribution"
+      ],
+      "correct": 0,
+      "explanation": "Speaker attribution degrades past about 10 minutes for most models. The recommended fix is to diarize first and then summarize."
+    }
+  ]
+}

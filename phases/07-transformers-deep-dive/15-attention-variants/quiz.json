@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does sliding window attention restrict?",
+      "options": [
+        "It limits attention to every k-th token across the whole prefix",
+        "It removes attention heads whose weights fall below a threshold",
+        "Each query attends only to the last W positions up to itself",
+        "It forces all heads in a layer to share one window size"
+      ],
+      "correct": 2,
+      "explanation": "A query at position i sees only positions in [i-W, i] in the causal case. Tokens outside the window get -infinity in the score matrix, so memory and compute drop to O(N*W)."
+    },
+    {
+      "stage": "pre",
+      "question": "What is the attention sink problem?",
+      "options": [
+        "Heads collapse onto identical attention patterns during training",
+        "The KV cache grows without bound as the context lengthens",
+        "Attention weights decay to zero for tokens far from the query",
+        "Softmax rows sum to one, so unneeded weight lands on early tokens"
+      ],
+      "correct": 3,
+      "explanation": "Every attention row must sum to one. A token with nothing relevant to attend to dumps the leftover weight on the first token, stealing capacity from real content."
+    },
+    {
+      "stage": "post",
+      "question": "What layer mix does Gemma 3 use according to the lesson?",
+      "options": [
+        "Five sliding-window layers per global attention layer",
+        "Only sliding-window layers, with a 128K window",
+        "One sliding-window layer followed by one global layer",
+        "Alternating local and strided-sparse layers"
+      ],
+      "correct": 0,
+      "explanation": "Gemma 3 uses a 5:1 SWA-to-global ratio with a window of 1024. Interleaving global layers recovers the long-range retrieval that pure SWA loses."
+    },
+    {
+      "stage": "post",
+      "question": "How does differential attention cancel the sink?",
+      "options": [
+        "It rescales each attention row so the first token keeps zero weight",
+        "It replaces softmax with a normalization that allows negative weights",
+        "It subtracts a scaled second attention map from the first",
+        "It adds a learned bias to the first token's score before softmax"
+      ],
+      "correct": 2,
+      "explanation": "Two attention maps are computed with separate Q/K projections, and the second is subtracted with a learned lambda. The subtraction cancels the shared sink component."
+    },
+    {
+      "stage": "post",
+      "question": "How does sliding window attention affect the KV cache?",
+      "options": [
+        "It only needs the last W tokens, shrinking the cache to O(W)",
+        "It stores keys but drops values, halving the cache",
+        "It doubles the cache because both maps are stored",
+        "It keeps the full prefix, so the cache size is unchanged"
+      ],
+      "correct": 0,
+      "explanation": "Only the last W keys and values can ever be read, so that is all you keep per layer. For a 1024 window over a 128K context that is a large cache reduction."
+    }
+  ]
+}

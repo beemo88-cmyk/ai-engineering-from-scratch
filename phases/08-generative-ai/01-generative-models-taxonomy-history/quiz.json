@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the core job of a generative model?",
+      "options": [
+        "To compress the training set into the smallest possible archive",
+        "To sort training samples by how typical they are",
+        "To label each training example with the class it belongs to",
+        "To learn a sampler for the training data distribution"
+      ],
+      "correct": 3,
+      "explanation": "A generative model learns a sampler for the unknown data distribution p_data(x), so that new samples resemble the training data. Labelling and compression are different tasks."
+    },
+    {
+      "stage": "pre",
+      "question": "Which question separates explicit-density models from implicit ones?",
+      "options": [
+        "Whether sampling happens in one pass or many steps",
+        "Whether the model uses a neural network during training",
+        "Whether the training data was paired or unpaired",
+        "Whether a likelihood can be evaluated for a given point"
+      ],
+      "correct": 3,
+      "explanation": "Explicit-density models provide a tractable log p(x) you can evaluate for a point. Implicit models such as GANs only provide a sampler, so no likelihood is available."
+    },
+    {
+      "stage": "post",
+      "question": "Which family is the only one offering an exact log p(x)?",
+      "options": [
+        "Diffusion models trained to predict added noise",
+        "Generative adversarial networks with a learned critic",
+        "Normalizing flows built from invertible transforms",
+        "Token autoregressive models over VQ codes"
+      ],
+      "correct": 1,
+      "explanation": "Normalizing flows build p(x) from invertible transforms, so the likelihood is exact. GANs bypass the density and diffusion optimizes a bound instead."
+    },
+    {
+      "stage": "post",
+      "question": "A paper claims 100x faster sampling than diffusion. What should you check first?",
+      "options": [
+        "Whether the authors released a public demo of the model",
+        "Whether the model uses attention or convolutions internally",
+        "Whether the FID number used at least 10k generated images",
+        "Whether the speedup holds with conditioning and high resolution"
+      ],
+      "correct": 0,
+      "explanation": "The lesson's production note translates faster sampling into fewer steps or cheaper steps. It warns to verify the gain survives conditioning and high resolution rather than take the headline at face value."
+    },
+    {
+      "stage": "post",
+      "question": "Why do GANs remain attractive for narrow-domain face products?",
+      "options": [
+        "They need no discriminator network during training",
+        "Their adversarial loss yields an exact likelihood per face",
+        "They scale better than diffusion when datasets grow larger",
+        "One generator forward pass keeps inference latency very low"
+      ],
+      "correct": 1,
+      "explanation": "A GAN needs a single generator forward pass, so time to first token equals total latency. That low cost keeps it competitive for fixed domains such as faces."
+    }
+  ]
+}

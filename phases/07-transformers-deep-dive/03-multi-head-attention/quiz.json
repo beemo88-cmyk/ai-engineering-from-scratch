@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does a single self-attention head produce?",
+      "options": [
+        "A set of independent attention matrices, one per projection head",
+        "One attention matrix and one weighted mix of the value vectors",
+        "One shared value vector that every query in the layer reads from",
+        "A fixed positional code added to each token embedding before attention"
+      ],
+      "correct": 1,
+      "explanation": "A head computes one softmax distribution and uses it to mix the value vectors. That single matrix tends to capture one kind of relation, which is the limitation multi-head attention addresses."
+    },
+    {
+      "stage": "pre",
+      "question": "In multi-head attention, how is d_head defined?",
+      "options": [
+        "It is d_model divided by the number of heads, n_heads",
+        "It is d_model multiplied by the number of heads in the layer",
+        "It is a free hyperparameter unrelated to d_model and head count",
+        "It equals the feed-forward expansion ratio divided by head count"
+      ],
+      "correct": 0,
+      "explanation": "Each head works in a subspace of width d_model / n_heads. Splitting this way keeps the total parameter count and compute roughly the same as one head at full width."
+    },
+    {
+      "stage": "post",
+      "question": "With d_model=512 and 8 heads, what is the width of each head?",
+      "options": [
+        "8, one dimension assigned to each head",
+        "512, because each head keeps the full model width",
+        "4096, because each head expands the projection",
+        "64, since 512 is split evenly across the eight heads"
+      ],
+      "correct": 3,
+      "explanation": "512 / 8 = 64. Total cost matches single-head attention at full dimension because the heads partition the width rather than each using all of it."
+    },
+    {
+      "stage": "post",
+      "question": "In grouped-query attention, which projections change relative to full multi-head attention?",
+      "options": [
+        "The query projection is widened to carry several heads at once",
+        "Only the key and value projections use fewer heads, then repeat",
+        "The output projection is removed and heads are summed instead",
+        "All four projections are compressed into a single shared matrix"
+      ],
+      "correct": 1,
+      "explanation": "GQA keeps n_heads query groups but uses n_kv_heads < n_heads groups for keys and values, repeating them to match. That is what shrinks the KV cache by a factor of N/G."
+    },
+    {
+      "stage": "post",
+      "question": "Where do the separate heads finally mix information?",
+      "options": [
+        "In the feed-forward block, which averages the head outputs",
+        "In the positional encoding added before the first attention layer",
+        "Inside each head, which reads the outputs of the other heads",
+        "In the output projection W_o applied after concatenating heads"
+      ],
+      "correct": 3,
+      "explanation": "Heads never talk during the attention computation. They are concatenated back to d_model and multiplied by the learned output matrix W_o, which is where mixing happens."
+    }
+  ]
+}

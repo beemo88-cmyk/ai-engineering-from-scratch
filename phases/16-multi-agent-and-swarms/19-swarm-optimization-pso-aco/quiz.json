@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does each particle track in Particle Swarm Optimization?",
+      "options": [
+        "A policy, a value function, a replay buffer, and a reward signal",
+        "A prompt, a temperature, a token budget, and an eval score",
+        "A position, a velocity, its personal best, and the swarm's global best",
+        "A pheromone level, a route, a destination, and a decay rate"
+      ],
+      "correct": 2,
+      "explanation": "PSO moves particles through a continuous space using inertia plus attraction to p_best and g_best, then evaluates fitness at the new position."
+    },
+    {
+      "stage": "pre",
+      "question": "How does Ant Colony Optimization reinforce good routes?",
+      "options": [
+        "A central planner assigns each ant a fixed path before the run begins",
+        "Ants copy the single best route permanently and never explore alternatives",
+        "Pheromone is deposited on every route equally, regardless of the result",
+        "Ants deposit pheromone in proportion to solution quality, and pheromone decays over time"
+      ],
+      "correct": 0,
+      "explanation": "Move probability weights by pheromone strength. Good solutions add pheromone, and decay lets stale routes be rediscovered rather than locked in forever."
+    },
+    {
+      "stage": "post",
+      "question": "In LMPSO, what plays the role of a particle's velocity?",
+      "options": [
+        "A pheromone matrix over prompt variants and evaluation datasets",
+        "A prompt describing how to modify the current output toward the best candidates",
+        "A fixed random seed that selects the next candidate from a replay buffer",
+        "A numeric gradient computed by backpropagating through the prompt string"
+      ],
+      "correct": 1,
+      "explanation": "LMPSO replaces the numeric velocity with a prompt, and the LLM generates the next structured output from it. Inertia becomes an instruction like make small changes."
+    },
+    {
+      "stage": "post",
+      "question": "Why is the quality gate essential in AMRO-S routing?",
+      "options": [
+        "Without it, agents cannot be compared because their latencies differ",
+        "Without it, pheromone values grow without bound and overflow the routing table",
+        "Without it, fast-but-wrong agents accrue pheromone and the system locks onto bad routes",
+        "Without it, the router must call every agent on every task before choosing"
+      ],
+      "correct": 0,
+      "explanation": "Pheromone deposit is conditioned on a quality check. If speed alone earned pheromone, the router would exploit a bad route and stop discovering better ones."
+    },
+    {
+      "stage": "post",
+      "question": "When does the lesson say not to use PSO or ACO?",
+      "options": [
+        "When routing decisions repeat over time and need interpretable evidence",
+        "When fitness needs human review, when the space is discrete-combinatorial, or when latency is strict",
+        "When the evaluator can score a candidate cheaply without training a model",
+        "When the search space is continuous, fitness is automatic, and the population is small"
+      ],
+      "correct": 1,
+      "explanation": "Human-reviewed fitness makes per-iteration cost prohibitive, combinatorial spaces fit genetic algorithms better, and PSO/ACO converge too slowly for strict real-time latency."
+    }
+  ]
+}

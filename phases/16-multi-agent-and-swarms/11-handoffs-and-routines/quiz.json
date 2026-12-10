@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What are the two primitives that make up OpenAI Swarm?",
+      "options": [
+        "Crews, which group agents, and tasks, which assign work to a crew member",
+        "Nodes, which run work, and edges, which select the next node from a graph",
+        "Routines, which are instructions plus tools, and handoffs, which return another agent",
+        "Queues, which hold tasks, and workers, which pull tasks from the queue"
+      ],
+      "correct": 2,
+      "explanation": "A routine is a system prompt with tools. A handoff is a tool the active agent calls that returns a new Agent, and the runtime switches to it."
+    },
+    {
+      "stage": "pre",
+      "question": "How does the Swarm runtime know to switch the active agent?",
+      "options": [
+        "A central manager reads the pool and assigns the next speaker",
+        "The agent emits a TERMINATE token that ends the current routine",
+        "A tool call returns an Agent object, which the runtime detects",
+        "The system prompt contains a graph edge naming the next agent"
+      ],
+      "correct": 3,
+      "explanation": "Handoffs are ordinary tool calls whose return value is another Agent. Swarm sees the Agent return and makes it active for the next turn."
+    },
+    {
+      "stage": "post",
+      "question": "What does Swarm's stateless design push onto the caller?",
+      "options": [
+        "Memory and continuity across runs, because Swarm persists nothing",
+        "Tool definitions, because every agent must declare its own schemas",
+        "Model selection, because Swarm does not choose a provider",
+        "Error handling, because handoffs cannot fail once invoked"
+      ],
+      "correct": 0,
+      "explanation": "Swarm keeps message history during a run but persists nothing between runs. The production Agents SDK later added session state, guardrails, and tracing."
+    },
+    {
+      "stage": "post",
+      "question": "What is the key routing difference between Swarm and GroupChat?",
+      "options": [
+        "Swarm routes across processes while GroupChat is limited to one agent per run",
+        "In Swarm the current agent picks its successor; in GroupChat an external selector picks",
+        "In Swarm a central manager picks; in GroupChat each agent calls its own handoff tool",
+        "Swarm routes only by round-robin while GroupChat always uses an LLM selector"
+      ],
+      "correct": 3,
+      "explanation": "Swarm is agent-decides-what-is-next through a handoff tool. GroupChat is manager-decides through the GroupChatManager selector."
+    },
+    {
+      "stage": "post",
+      "question": "Why does the ship checklist require a guardrail on handoffs?",
+      "options": [
+        "Without a guardrail the runtime cannot serialize the Agent object being returned",
+        "Handoffs are billed twice, so an unguarded transfer doubles the token cost of a run",
+        "Handoffs reset the system prompt, which loses the specialist's instructions",
+        "A handoff can cross a tool-permission boundary that prompt injection could exploit"
+      ],
+      "correct": 3,
+      "explanation": "A handoff is a privilege boundary. If a specialist has different tools, the transfer must be authenticated so injected text cannot force an unwanted handoff."
+    }
+  ]
+}

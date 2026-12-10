@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the role of StyleGAN's mapping network?",
+      "options": [
+        "It converts the image back into a latent code",
+        "It replaces the discriminator during training",
+        "It adds per-pixel noise to the output image",
+        "It maps the latent z to an intermediate space W"
+      ],
+      "correct": 3,
+      "explanation": "The mapping network is an MLP from Z to an intermediate space W. W is learned from data and is roughly disentangled compared with Z."
+    },
+    {
+      "stage": "pre",
+      "question": "What does AdaIN do inside the synthesis network?",
+      "options": [
+        "Normalizes a feature map, then scales and shifts it by w",
+        "Downsamples the image between resolution levels",
+        "Adds Gaussian noise to every output pixel",
+        "Concatenates the latent vector to the feature map"
+      ],
+      "correct": 0,
+      "explanation": "AdaIN normalizes each feature map and then applies a scale and bias derived from w. This injects style at each resolution."
+    },
+    {
+      "stage": "post",
+      "question": "What problem did StyleGAN2's weight demodulation fix?",
+      "options": [
+        "Slow training at low resolution",
+        "Droplet artifacts caused by AdaIN",
+        "Mode collapse among minority classes",
+        "Texture sticking to the pixel grid"
+      ],
+      "correct": 3,
+      "explanation": "StyleGAN1's AdaIN caused droplet artifacts. StyleGAN2's weight demodulation scales convolution weights instead and removes them."
+    },
+    {
+      "stage": "post",
+      "question": "What does the truncation trick with psi below 1 trade away?",
+      "options": [
+        "Diversity for sample quality",
+        "Inference speed for higher resolution",
+        "Sample sharpness for more diversity",
+        "Training stability for faster convergence"
+      ],
+      "correct": 2,
+      "explanation": "Truncation moves w toward the mean w, trading diversity for quality. Lower psi yields cleaner but less varied samples."
+    },
+    {
+      "stage": "post",
+      "question": "Why did StyleGAN3 introduce alias-free convolutions?",
+      "options": [
+        "To remove the mapping network entirely",
+        "To allow text prompts to condition the generator",
+        "To stop textures from sticking to pixel coordinates",
+        "To make the discriminator fully convolutional"
+      ],
+      "correct": 2,
+      "explanation": "StyleGAN1 and 2 let textures follow pixel coordinates rather than the object. StyleGAN3's alias-free convolutions remove that texture sticking."
+    }
+  ]
+}

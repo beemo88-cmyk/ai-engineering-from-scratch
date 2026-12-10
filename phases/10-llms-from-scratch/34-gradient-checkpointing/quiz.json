@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What trade does gradient checkpointing make?",
+      "options": [
+        "Quality for faster training",
+        "Latency for higher throughput",
+        "Extra compute for less memory",
+        "Memory for extra communication"
+      ],
+      "correct": 2,
+      "explanation": "Checkpointing stores only segment inputs and recomputes intermediate activations during backward. That costs extra FLOPs but sharply reduces activation memory."
+    },
+    {
+      "stage": "pre",
+      "question": "What is the classical sqrt-L checkpoint rule?",
+      "options": [
+        "One checkpoint every sqrt(L) layers",
+        "Checkpoint only the first and last layers",
+        "Checkpoint every single layer for best memory",
+        "Checkpoint every layer in the attention block"
+      ],
+      "correct": 0,
+      "explanation": "For uniform-cost layers, spacing checkpoints sqrt(L) apart balances stored memory against recompute cost. For 64 layers that means 8 checkpoints."
+    },
+    {
+      "stage": "post",
+      "question": "How much extra compute does naive full checkpointing add?",
+      "options": [
+        "About 33% more FLOPs per step",
+        "About 100% more FLOPs per step",
+        "About 5% more FLOPs per step",
+        "No extra FLOPs at all"
+      ],
+      "correct": 0,
+      "explanation": "A normal step is one forward plus two backward units, or three. Checkpointing adds one recompute forward, making four, so the overhead is 4/3 minus 1, about 33%."
+    },
+    {
+      "stage": "post",
+      "question": "What does selective checkpointing recompute instead of every activation?",
+      "options": [
+        "Every layer's full set of activations",
+        "The optimizer state and gradients",
+        "Only the expensive attention activations",
+        "Only the cheap linear projections"
+      ],
+      "correct": 2,
+      "explanation": "Selective checkpointing keeps cheap activations and rematerializes the attention softmax, whose memory grows quadratically with sequence length. That cuts the FLOP overhead to roughly 5%."
+    },
+    {
+      "stage": "post",
+      "question": "Why does FlashAttention reduce the value of extra layer-level checkpointing?",
+      "options": [
+        "It stores all activations on disk",
+        "It offloads activations to CPU RAM",
+        "It already recomputes softmax fast",
+        "It removes the need for backward passes"
+      ],
+      "correct": 2,
+      "explanation": "FlashAttention already recomputes the attention softmax efficiently inside its kernel. Adding layer-level checkpointing on top captures little extra memory savings."
+    }
+  ]
+}

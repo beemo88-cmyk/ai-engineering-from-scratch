@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why do generative audio models need a neural codec?",
+      "options": [
+        "Language models need discrete tokens; audio is continuous",
+        "Discrete tokens compress better than Opus in every case",
+        "Codecs are needed to reconstruct the waveform only",
+        "Tokens remove the need for a decoder network"
+      ],
+      "correct": 0,
+      "explanation": "LLM-style models predict discrete symbols, but audio is continuous. A neural codec discretizes audio into tokens and reconstructs the waveform from them."
+    },
+    {
+      "stage": "pre",
+      "question": "How does Residual Vector Quantization work?",
+      "options": [
+        "Quantize each frame independently with a scalar code",
+        "Cascade small codebooks, each quantizing the residual",
+        "Use one huge codebook with millions of entries",
+        "Average adjacent frames before quantization"
+      ],
+      "correct": 1,
+      "explanation": "RVQ uses a cascade of small codebooks: the first quantizes the encoder output, the next quantizes the residual, and so on. The decoder sums the chosen codes."
+    },
+    {
+      "stage": "post",
+      "question": "What does codebook 0 encode in Mimi?",
+      "options": [
+        "Semantic content distilled from WavLM features",
+        "Speaker timbre and fine acoustic detail",
+        "Background noise and recording room acoustics",
+        "Prosody and emotional style of the speaker"
+      ],
+      "correct": 0,
+      "explanation": "Mimi's codebook 0 is distilled from WavLM and encodes speech content. Codebooks 1-7 carry acoustic residuals such as timbre, prosody, and noise."
+    },
+    {
+      "stage": "post",
+      "question": "Why does a lower codec frame rate help language modeling?",
+      "options": [
+        "Lower frame rate means a shorter token sequence",
+        "Higher frame rate removes the need for RVQ",
+        "Lower frame rate increases reconstruction fidelity",
+        "Frame rate does not affect language modeling cost"
+      ],
+      "correct": 0,
+      "explanation": "At 12.5 Hz, a 10-second utterance is only 125 frames, which is a short context for a transformer. Lower frame rate means fewer tokens to predict."
+    },
+    {
+      "stage": "post",
+      "question": "You train an LM on 12.5 Hz Mimi tokens, then fine-tune on 50 Hz EnCodec tokens. What happens?",
+      "options": [
+        "It raises a loud dimension error at load time",
+        "It fails silently because the token streams differ",
+        "It automatically resamples the codec tokens",
+        "It improves transfer because both are RVQ"
+      ],
+      "correct": 1,
+      "explanation": "The lesson warns that a frame-rate mismatch fails silently. Training and fine-tuning codecs must agree on frame rate."
+    }
+  ]
+}

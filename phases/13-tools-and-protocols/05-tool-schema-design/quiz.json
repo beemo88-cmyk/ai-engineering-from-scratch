@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which description pattern consistently improves tool selection?",
+      "options": [
+        "This tool is useful for many different jobs",
+        "Use when X. Do not use for Y.",
+        "Call this whenever you need some help",
+        "Returns data and accepts input values"
+      ],
+      "correct": 1,
+      "explanation": "The two-sentence pattern names the condition and the close-but-wrong cases. The Do not use for line is what separates the tool from its near neighbours."
+    },
+    {
+      "stage": "pre",
+      "question": "Which tool name follows the lesson's naming rules?",
+      "options": [
+        "get_weather_in_tokyo",
+        "get_weather",
+        "getWeather",
+        "weather_get"
+      ],
+      "correct": 1,
+      "explanation": "The rules ask for snake_case, verb-noun order, no tense markers, and no arguments in the name. get_weather satisfies all four."
+    },
+    {
+      "stage": "post",
+      "question": "When should an action argument be split into separate tools?",
+      "options": [
+        "When the tool has no description",
+        "When the model asks for it",
+        "When it has more than three values",
+        "When it is optional"
+      ],
+      "correct": 2,
+      "explanation": "The rule of thumb is to split when action has more than three values. Monolithic tools force the model to pick from strings and untyped dicts, which hurts selection."
+    },
+    {
+      "stage": "post",
+      "question": "What description length limit does OpenAI strict mode impose?",
+      "options": [
+        "256 characters",
+        "512 characters",
+        "2048 characters",
+        "1024 characters"
+      ],
+      "correct": 3,
+      "explanation": "Descriptions should stay under 1024 characters because OpenAI truncates longer ones in strict mode. Format hints belong inside that budget."
+    },
+    {
+      "stage": "post",
+      "question": "How should a stable tool be versioned when its behavior changes?",
+      "options": [
+        "Add a new name and deprecate the old tool",
+        "Rename it with a new version suffix",
+        "Remove it and document the change",
+        "Change its argument types in place"
+      ],
+      "correct": 0,
+      "explanation": "Never rename a stable tool. Add a new name such as get_weather_v2 and deprecate the old one, so existing callers keep working."
+    }
+  ]
+}

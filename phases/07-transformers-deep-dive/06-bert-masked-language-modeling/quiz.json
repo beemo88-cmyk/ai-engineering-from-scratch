@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What training signal does BERT use?",
+      "options": [
+        "Rank pairs of sentences by whether the second follows the first",
+        "Predict masked tokens from context on both sides of each mask",
+        "Reconstruct the whole input after shuffling its token order",
+        "Predict the next token from every prefix of the input sequence"
+      ],
+      "correct": 1,
+      "explanation": "BERT masks tokens and predicts the originals. Because the encoder is bidirectional, each prediction can use tokens on both the left and the right."
+    },
+    {
+      "stage": "pre",
+      "question": "Why does BERT replace only 80% of selected tokens with [MASK]?",
+      "options": [
+        "Because the remaining tokens serve as extra training labels",
+        "Because masking more than that destabilizes the layer normalization",
+        "Because [MASK] never appears at inference, so the model must cope",
+        "Because the tokenizer cannot represent runs of adjacent masks"
+      ],
+      "correct": 2,
+      "explanation": "If every selected token became [MASK], the model would only ever see that symbol during pretraining. The random-token and unchanged cases keep it honest at fine-tuning time."
+    },
+    {
+      "stage": "post",
+      "question": "What label does the masking code assign at positions that were not selected?",
+      "options": [
+        "-100, PyTorch's ignore index, so those positions add no loss",
+        "The original token id, so the model also learns to copy input",
+        "A special pad id whose gradient is clipped to zero each step",
+        "The token id zero, which the loss function then down-weights"
+      ],
+      "correct": 0,
+      "explanation": "Only masked positions get a real label. The rest are set to -100, the ignore index, so cross-entropy skips them and the loss comes only from predictions BERT had to make."
+    },
+    {
+      "stage": "post",
+      "question": "Why did later encoders drop next sentence prediction?",
+      "options": [
+        "It was too expensive, since it doubled the encoder forward passes",
+        "It required a second vocabulary that bloated the embedding table",
+        "RoBERTa's ablation showed it hurt rather than helped downstream",
+        "It leaked masked tokens, making the MLM objective trivial"
+      ],
+      "correct": 2,
+      "explanation": "RoBERTa ablated NSP and found it hurt performance. Modern encoders train on masked language modeling without the second task."
+    },
+    {
+      "stage": "post",
+      "question": "Which task is a poor fit for an encoder-only model in 2026?",
+      "options": [
+        "Semantic search over a document index with embeddings",
+        "Reranking retrieved passages for a RAG pipeline",
+        "Open-ended text generation with a chat interface",
+        "Token-level labeling such as named entity recognition"
+      ],
+      "correct": 2,
+      "explanation": "An encoder has no sensible way to produce tokens autoregressively. Generative chat is the job of a decoder, while retrieval, labeling and reranking are the encoder's strengths."
+    }
+  ]
+}

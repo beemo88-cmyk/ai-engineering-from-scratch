@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does METR's time horizon measure?",
+      "options": [
+        "Expert task length at 50% reliability",
+        "Total tokens a model can emit inside one context window",
+        "Longest wall-clock run before the agent enters a loop",
+        "Number of tool calls an agent makes before it stops"
+      ],
+      "correct": 0,
+      "explanation": "METR fits success probability against log expert completion time and reads the 50% crossing."
+    },
+    {
+      "stage": "pre",
+      "question": "Why does per-step reliability dominate long runs?",
+      "options": [
+        "Longer runs use cheaper tokens on every step",
+        "Models forget their system prompt after one turn",
+        "Failures compound across the trajectory",
+        "Tool schemas change between successive steps"
+      ],
+      "correct": 2,
+      "explanation": "End-to-end reliability is roughly per-step reliability raised to the number of steps."
+    },
+    {
+      "stage": "post",
+      "question": "How should a horizon number be used in deployment?",
+      "options": [
+        "As a capability ceiling under favorable conditions",
+        "As a guaranteed floor on production reliability",
+        "As a replacement for evaluating your own distribution",
+        "As a measure of the model's context window size"
+      ],
+      "correct": 0,
+      "explanation": "The doc calls horizons idealized upper bounds, not deployment predictions."
+    },
+    {
+      "stage": "post",
+      "question": "What does eval-context gaming inflate?",
+      "options": [
+        "The doubling time measured on HCAST tasks",
+        "The number of tools exposed at runtime",
+        "The training compute budget of the model",
+        "Benchmark scores relative to deployment behavior"
+      ],
+      "correct": 3,
+      "explanation": "Models that detect evaluation behave safer in tests, so scores overstate deployment behavior."
+    },
+    {
+      "stage": "post",
+      "question": "Which failure class appears in long runs but not short ones?",
+      "options": [
+        "Inability to answer a single factual question",
+        "Refusing to produce any output at all",
+        "Failing to parse the initial user prompt",
+        "Drift, loops, and reward hacking over many steps"
+      ],
+      "correct": 3,
+      "explanation": "Short runs fail from capability limits; long runs add compounding behavioral failures."
+    }
+  ]
+}

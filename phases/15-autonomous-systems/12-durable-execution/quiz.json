@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What must workflow orchestration code be?",
+      "options": [
+        "Randomized to avoid loops",
+        "Rewritten on every restart",
+        "Deterministic so replay is safe",
+        "Stored only in process memory"
+      ],
+      "correct": 2,
+      "explanation": "Replay re-runs the workflow, so nondeterminism would cause divergence."
+    },
+    {
+      "stage": "pre",
+      "question": "What is an activity?",
+      "options": [
+        "A non-deterministic unit that is logged",
+        "A database schema for checkpoints",
+        "A UI widget for approvals",
+        "A deterministic branch in the workflow"
+      ],
+      "correct": 0,
+      "explanation": "An activity is an LLM call, tool call, or write, logged with inputs and outputs."
+    },
+    {
+      "stage": "post",
+      "question": "On replay, what happens to completed activities?",
+      "options": [
+        "They execute again from the beginning",
+        "They are skipped and return null",
+        "They are re-billed at full cost",
+        "They return logged results without re-running"
+      ],
+      "correct": 3,
+      "explanation": "Replay reads the event log, so finished work is not repeated or re-billed."
+    },
+    {
+      "stage": "post",
+      "question": "Why does the 35-minute degradation matter here?",
+      "options": [
+        "It makes replay impossible after a crash",
+        "Durability lets runs outlive reliability",
+        "It forces a restart every 35 minutes",
+        "It caps the event log at 35 minutes"
+      ],
+      "correct": 1,
+      "explanation": "Durable execution enables runs longer than the reliability profile supports, so pair it with HITL and budgets."
+    },
+    {
+      "stage": "post",
+      "question": "When is durable execution a poor fit?",
+      "options": [
+        "Tasks with expensive LLM activities",
+        "Workflows that must survive deploys",
+        "Multi-hour runs that pause for approval",
+        "Short read-only runs with no human input"
+      ],
+      "correct": 3,
+      "explanation": "For brief read-only work the orchestration overhead exceeds the benefit."
+    }
+  ]
+}

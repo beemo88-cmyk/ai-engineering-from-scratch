@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why convert a raw waveform into a spectrogram before feeding a model?",
+      "options": [
+        "To increase the sample rate before feature extraction",
+        "To expose which frequencies are energetic over time",
+        "To remove the need for any windowing or framing",
+        "To reduce the number of channels from stereo to mono"
+      ],
+      "correct": 1,
+      "explanation": "A spectrogram collapses microsecond jitter and shows which frequencies carry energy over short time windows. Those are the patterns models can learn from."
+    },
+    {
+      "stage": "pre",
+      "question": "What does the mel scale try to approximate?",
+      "options": [
+        "The equal-loudness contours of the human ear at low volume",
+        "Human pitch perception, which is roughly logarithmic above 1 kHz",
+        "The frequency response of a standard microphone capsule",
+        "The bit depth needed to store speech without clipping"
+      ],
+      "correct": 1,
+      "explanation": "The mel scale warps frequency so equal distances match perceived pitch. It is roughly linear below 1 kHz and logarithmic above."
+    },
+    {
+      "stage": "post",
+      "question": "What is the standard log-mel configuration for ASR models such as Whisper?",
+      "options": [
+        "80 mel bins, 25 ms window, 10 ms hop",
+        "128 mel bins, 50 ms window, 12.5 ms hop",
+        "40 mel bins, 25 ms window, 20 ms hop",
+        "80 mel bins, 50 ms window, 10 ms hop"
+      ],
+      "correct": 0,
+      "explanation": "The lesson's table lists 80 log-mels with a 25 ms window and 10 ms hop for Whisper, Parakeet, and SeamlessM4T. The rule of thumb is to start with 80 log-mels unless working on music."
+    },
+    {
+      "stage": "post",
+      "question": "How are MFCCs computed from log-mel features?",
+      "options": [
+        "Average the log-mel frames over time into 13 values",
+        "Run a second mel filterbank over the log-mel matrix",
+        "Apply an inverse FFT and keep the lowest 13 bins",
+        "Apply a DCT-II and keep the first 13 coefficients"
+      ],
+      "correct": 3,
+      "explanation": "MFCCs apply a type-II DCT to each log-mel frame and keep the first 13 coefficients. The first coefficient is usually dropped because it encodes overall energy."
+    },
+    {
+      "stage": "post",
+      "question": "A model is trained with 80 mels but inference computes 128 mels. What does the lesson say happens?",
+      "options": [
+        "Slightly better accuracy from the extra resolution",
+        "A silent failure, so log the feature shape at both ends",
+        "The model automatically resamples the filterbank",
+        "A loud error from the mel filterbank dimension check"
+      ],
+      "correct": 1,
+      "explanation": "A mel-count mismatch is listed as a silent failure: training and inference feature shapes differ without an obvious crash. Logging the shape at both ends catches it."
+    }
+  ]
+}

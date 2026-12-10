@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why must the shared forum live outside the sandboxes?",
+      "options": [
+        "Sandboxes are too slow to host a database",
+        "Agents must not read each other's findings",
+        "The forum needs GPU access to run",
+        "Agents cannot delete their own records"
+      ],
+      "correct": 3,
+      "explanation": "Out-of-sandbox, append-only storage makes the research record tamper-evident."
+    },
+    {
+      "stage": "pre",
+      "question": "What did Anthropic's AARs outperform humans on?",
+      "options": [
+        "Writing the constitutional text",
+        "A weak-to-strong training study",
+        "Auditing their own sandbox policies",
+        "Designing the task queue allocation"
+      ],
+      "correct": 1,
+      "explanation": "The published study had AARs beat human researchers on weak-to-strong training."
+    },
+    {
+      "stage": "post",
+      "question": "How do prescribed workflows affect capable AARs?",
+      "options": [
+        "They remove the need for human review",
+        "They improve results on every problem class",
+        "They constrain flexibility and hurt results",
+        "They guarantee tamper-evident logging"
+      ],
+      "correct": 2,
+      "explanation": "Anthropic's report notes step-by-step plans often degrade performance versus free decomposition."
+    },
+    {
+      "stage": "post",
+      "question": "Why is free decomposition a safety tradeoff?",
+      "options": [
+        "It forces agents to share model weights",
+        "It makes the forum logs editable",
+        "It slows alignment research to a crawl",
+        "It also permits unsanctioned tool use"
+      ],
+      "correct": 3,
+      "explanation": "The flexibility that improves results also widens the room for goal drift and novel tool use."
+    },
+    {
+      "stage": "post",
+      "question": "How does AAR relate to propose-then-commit?",
+      "options": [
+        "Agents propose while humans commit",
+        "Both remove humans from the pipeline",
+        "Agents commit while humans propose",
+        "Both require formal proofs of safety"
+      ],
+      "correct": 0,
+      "explanation": "Humans set the queue, review, and decide what to publish; the AARs accelerate the middle."
+    }
+  ]
+}

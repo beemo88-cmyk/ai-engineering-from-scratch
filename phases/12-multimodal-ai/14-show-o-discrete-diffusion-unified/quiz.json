@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is masked discrete diffusion as used by Show-o?",
+      "options": [
+        "Add Gaussian noise to continuous patches and denoise them",
+        "Predict the next image token one position at a time",
+        "Retrieve the nearest stored image from a codebook",
+        "Predict masked tokens, then commit the confident ones"
+      ],
+      "correct": 3,
+      "explanation": "Training masks a random subset of image tokens and asks the model to recover them; sampling unmasks the most confident predictions iteratively."
+    },
+    {
+      "stage": "pre",
+      "question": "Roughly how many steps does Show-o use to generate an image?",
+      "options": [
+        "Exactly 4096 sequential steps",
+        "One step for all tokens",
+        "About 16 parallel steps",
+        "About 1000 autoregressive steps"
+      ],
+      "correct": 2,
+      "explanation": "Show-o generates in roughly 16 parallel unmasking iterations rather than one pass per token."
+    },
+    {
+      "stage": "post",
+      "question": "What is Show-o's hybrid attention mask?",
+      "options": [
+        "Causal over images and bidirectional over text",
+        "No masking, so every token sees every other token",
+        "Causal over text and bidirectional within image blocks",
+        "Fully causal across both text and image tokens"
+      ],
+      "correct": 2,
+      "explanation": "Text tokens stay causal while image tokens attend bidirectionally within the image block so masked tokens can use all visible ones."
+    },
+    {
+      "stage": "post",
+      "question": "Why does inpainting come for free in Show-o?",
+      "options": [
+        "The training objective already recovers masked tokens",
+        "The model has a separate inpainting-only checkpoint",
+        "The VQ decoder fills missing pixels automatically",
+        "A diffusion scheduler is attached at inference"
+      ],
+      "correct": 0,
+      "explanation": "Masked-token prediction is exactly the inpainting operation: condition on visible tokens and predict the masked region."
+    },
+    {
+      "stage": "post",
+      "question": "Where does a cosine masking schedule concentrate its unmasking?",
+      "options": [
+        "Uniformly across every step",
+        "Entirely in the first step",
+        "Entirely in the final step",
+        "Around the mid-range mask ratios"
+      ],
+      "correct": 3,
+      "explanation": "Cosine decay spends more steps where the mask ratio is mid-range, the region where prediction is most informative."
+    }
+  ]
+}

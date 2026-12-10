@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does the kv_lora_rank field control in DeepSeek-V3?",
+      "options": [
+        "The rank of the output projection",
+        "The number of KV heads in MLA",
+        "Size of the shared K/V latent",
+        "Number of routed experts per token"
+      ],
+      "correct": 2,
+      "explanation": "kv_lora_rank is the dimension of the shared low-rank latent that K and V are compressed into. DeepSeek-V3 sets it to 512."
+    },
+    {
+      "stage": "pre",
+      "question": "How does DeepSeek-V3 keep MoE expert loads balanced?",
+      "options": [
+        "Dropping tokens from overloaded experts",
+        "An auxiliary loss term added to the main loss",
+        "Per-expert bias terms adjusted in training",
+        "Routing every token to all experts"
+      ],
+      "correct": 2,
+      "explanation": "The router logits get per-expert bias terms that are nudged up or down as experts are underloaded or overloaded. No auxiliary loss term is added, so the main task loss stays clean."
+    },
+    {
+      "stage": "post",
+      "question": "Why is DeepSeek-V3's MLA KV cache smaller than a GQA cache at 128k context?",
+      "options": [
+        "It stores the cache in FP8 instead of BF16",
+        "It shares the cache across all layers",
+        "It caches one latent per token per layer",
+        "It skips attention on early layers"
+      ],
+      "correct": 2,
+      "explanation": "MLA stores a single 512-float latent per token per layer instead of separate K and V vectors. At 128k this is about 7.6 GB versus 30.5 GB for a Llama-3-70B-style GQA cache."
+    },
+    {
+      "stage": "post",
+      "question": "What is DeepSeek-V3's active-to-total parameter ratio?",
+      "options": [
+        "About 28%, roughly 188B of 671B",
+        "About 100%, all params fire per token",
+        "About 50%, roughly 335B of 671B",
+        "About 5.5%, roughly 37B of 671B"
+      ],
+      "correct": 3,
+      "explanation": "Each token routes to top-8 of 256 experts plus one shared expert, so only about 37B of the 671B parameters run per token. That is an 18x sparsity ratio."
+    },
+    {
+      "stage": "post",
+      "question": "Which DeepSeek-V3 innovation targets the training schedule rather than the model block?",
+      "options": [
+        "Auxiliary-loss-free routing",
+        "DualPipe",
+        "Multi-Token Prediction",
+        "Multi-Head Latent Attention"
+      ],
+      "correct": 1,
+      "explanation": "DualPipe is a bidirectional pipeline schedule that overlaps compute with cross-node all-to-all communication. MLA, MTP, and the routing scheme are architecture-level changes."
+    }
+  ]
+}

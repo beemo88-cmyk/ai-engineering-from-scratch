@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What distinguishes inpainting from outpainting?",
+      "options": [
+        "Inpainting regenerates inside a mask; outpainting outside it",
+        "Inpainting needs a text prompt; outpainting does not",
+        "Inpainting uses diffusion; outpainting uses a GAN",
+        "Inpainting keeps no pixels; outpainting keeps all of them"
+      ],
+      "correct": 0,
+      "explanation": "Inpainting regenerates inside a mask and keeps the rest, while outpainting regenerates outside the mask or canvas. Outpainting is the same objective with an inverted mask."
+    },
+    {
+      "stage": "pre",
+      "question": "Why does naive masked sampling leave visible seams?",
+      "options": [
+        "The model lacks context about what surrounds the masked area",
+        "The mask is always drawn with hard one-pixel edges",
+        "Diffusion cannot operate on partially masked latents",
+        "The VAE decoder refuses to reconstruct masked pixels"
+      ],
+      "correct": 0,
+      "explanation": "The naive method only clamps unmasked pixels and gives the model no view of what surrounds the hole. Boundary artifacts bleed in as a result."
+    },
+    {
+      "stage": "post",
+      "question": "What extra channels does a proper 9-channel inpainting U-Net take?",
+      "options": [
+        "An encoded source image plus a single-channel mask",
+        "Text embeddings for the prompt and negative prompt",
+        "Eight copies of the noisy latent at different scales",
+        "A depth map and a pose skeleton from ControlNet"
+      ],
+      "correct": 0,
+      "explanation": "The proper inpainting U-Net takes the noisy latent, an encoded source image and a mask, for 9 channels. The extra channels tell it what surrounds the hole."
+    },
+    {
+      "stage": "post",
+      "question": "In SDEdit, what does a larger starting t/T ratio do?",
+      "options": [
+        "Removes the need for any text prompt at all",
+        "Preserves the source more closely with small changes",
+        "Makes the output exactly equal to the input",
+        "Trades fidelity for more creative freedom from the prompt"
+      ],
+      "correct": 1,
+      "explanation": "Starting at a higher t/T adds more noise before denoising. Less of the source survives, so the prompt has more freedom."
+    },
+    {
+      "stage": "post",
+      "question": "When is RePaint useful?",
+      "options": [
+        "When you want exact likelihood estimates of images",
+        "When you have no inpainting model but want fewer seams",
+        "When you want to train a VAE from scratch quickly",
+        "When you need to generate video rather than images"
+      ],
+      "correct": 1,
+      "explanation": "RePaint resamples during the reverse chain so it can inpaint without a trained inpainting model. The re-noising reduces boundary artifacts."
+    }
+  ]
+}

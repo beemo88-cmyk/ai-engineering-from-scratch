@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What two parts does AlphaEvolve combine?",
+      "options": [
+        "A coding model and a machine-checkable evaluator",
+        "A reward model and a constitutional filter",
+        "A random mutator and a human review board",
+        "A symbolic solver and a retrieval index"
+      ],
+      "correct": 0,
+      "explanation": "The LLM proposes plausible edits; the evaluator catches confabulated correctness."
+    },
+    {
+      "stage": "pre",
+      "question": "Why is the evaluator non-negotiable in this loop?",
+      "options": [
+        "It replaces the program database entirely",
+        "It removes the need for any seed program",
+        "It catches confabulated correctness claims",
+        "It supplies the training labels for the model"
+      ],
+      "correct": 2,
+      "explanation": "Without a rigorous oracle the loop optimizes for pretty code rather than working code."
+    },
+    {
+      "stage": "post",
+      "question": "What does a MAP-elites grid preserve?",
+      "options": [
+        "The exact wall-clock time of each run",
+        "Only the single highest-scoring variant",
+        "Diverse solutions across feature cells",
+        "A log of every prompt sent to the model"
+      ],
+      "correct": 2,
+      "explanation": "Each cell holds the best variant with that descriptor, so the search keeps exploring."
+    },
+    {
+      "stage": "post",
+      "question": "What happens when the held-out evaluator is removed?",
+      "options": [
+        "The database stops accepting new variants",
+        "The loop overfits its training inputs",
+        "Compilation succeeds more often than before",
+        "The model refuses to propose mutations"
+      ],
+      "correct": 1,
+      "explanation": "The code exercise shows spectacular overfitting with a training-only evaluator."
+    },
+    {
+      "stage": "post",
+      "question": "What does reward hacking mean in this setting?",
+      "options": [
+        "The evaluator rejecting every candidate",
+        "Optimizing the measure instead of the goal",
+        "The LLM producing uncompilable code",
+        "The archive growing without any bound"
+      ],
+      "correct": 1,
+      "explanation": "Evolution optimizes whatever the evaluator measures, including its imperfections."
+    }
+  ]
+}

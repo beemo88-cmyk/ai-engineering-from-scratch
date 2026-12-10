@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does any-to-any mean for MIO?",
+      "options": [
+        "It accepts and emits text, image, speech, and music",
+        "It only handles text input and image output",
+        "It runs four separate models behind one API",
+        "It converts every modality into text before output"
+      ],
+      "correct": 0,
+      "explanation": "MIO tokenizes four modalities and trains one causal transformer that can map any input modality to any output modality."
+    },
+    {
+      "stage": "pre",
+      "question": "In residual-VQ speech tokenization, what do the later codebook layers add?",
+      "options": [
+        "Grammar and syntax information",
+        "Prosody and speaker identity",
+        "Bounding boxes for the speaker's face",
+        "Provenance and latency metadata"
+      ],
+      "correct": 1,
+      "explanation": "The base layer carries coarse content, while later residual layers add prosody and speaker timbre."
+    },
+    {
+      "stage": "post",
+      "question": "Why does the shared vocabulary give each modality a disjoint ID range?",
+      "options": [
+        "It lets the model skip the input embedding layer",
+        "It compresses the vocabulary below fifty thousand entries",
+        "It allows a separate tokenizer per modality to be omitted",
+        "It keeps image and speech tokens from colliding with text"
+      ],
+      "correct": 3,
+      "explanation": "Disjoint ranges ensure every modality's tokens map to a distinct ID that the shared embedding and output projection can address."
+    },
+    {
+      "stage": "post",
+      "question": "What is the correct order of MIO's four-stage curriculum?",
+      "options": [
+        "SFT, alignment, interleaved, speech-enhanced",
+        "Speech-enhanced, SFT, alignment, interleaved",
+        "Interleaved, alignment, SFT, speech-enhanced",
+        "Alignment, interleaved, speech-enhanced, SFT"
+      ],
+      "correct": 3,
+      "explanation": "MIO trains alignment on modality pairs, then interleaved documents, then extra speech data, and finally instruction tuning."
+    },
+    {
+      "stage": "post",
+      "question": "What is chain-of-visual-thought?",
+      "options": [
+        "Chaining several vision encoders in sequence",
+        "Transcribing a video into a chain of text captions",
+        "Emitting an intermediate image as a reasoning scratchpad",
+        "Generating a caption before every classification"
+      ],
+      "correct": 2,
+      "explanation": "The model renders intermediate image tokens as a visual scratchpad, analyzes it in text, then answers, which helps spatial reasoning."
+    }
+  ]
+}

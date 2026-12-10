@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "How does a ViT turn an image into a transformer input?",
+      "options": [
+        "It tokenizes the image with a learned vocabulary of pixel values",
+        "It flattens all pixels into one long vector and adds positions",
+        "It splits the image into patches and linearly projects each one",
+        "It runs a CNN backbone and feeds the feature map to the encoder"
+      ],
+      "correct": 2,
+      "explanation": "The image is cut into fixed-size patches, each patch is flattened, and a learned matrix projects it to d_model. The result is a sequence of tokens the encoder can consume."
+    },
+    {
+      "stage": "pre",
+      "question": "What is the [CLS] token used for in a ViT?",
+      "options": [
+        "Its final hidden state becomes the image-level representation",
+        "It separates paired images in a contrastive batch",
+        "It stores the positional code for the top-left patch",
+        "It marks padding patches so attention ignores them"
+      ],
+      "correct": 0,
+      "explanation": "A learnable token is prepended to the patch sequence. After the encoder, its hidden state is the summary used for classification."
+    },
+    {
+      "stage": "post",
+      "question": "A 224x224 image with 16x16 patches yields how many patches and what patch width?",
+      "options": [
+        "256 patches, each flattened to 768 values",
+        "196 patches, each flattened to 768 values",
+        "196 patches, each flattened to 256 values",
+        "49 patches, each flattened to 1024 values"
+      ],
+      "correct": 1,
+      "explanation": "The grid is 14 x 14, so 196 patches. Each 16x16x3 patch flattens to 768 values."
+    },
+    {
+      "stage": "post",
+      "question": "The patch embedding matrix is equivalent to which convolution?",
+      "options": [
+        "A 1x1 convolution with stride 1 over the full image",
+        "A dilated convolution with dilation equal to the patch size",
+        "A 3x3 convolution with stride 1 and padding of one",
+        "A P x P convolution with stride P and no overlap"
+      ],
+      "correct": 3,
+      "explanation": "A kernel of size P with stride P covers each non-overlapping patch exactly once. That is why nn.Conv2d(C, d_model, kernel_size=P, stride=P) implements the patch embedding."
+    },
+    {
+      "stage": "post",
+      "question": "Why does ViT need far more data than a CNN to match it?",
+      "options": [
+        "Its patches discard color information at the embedding step",
+        "Its attention layers have far more parameters than convolutions",
+        "It lacks the locality and translation priors a CNN builds in",
+        "Its optimizer requires longer warmup than a comparable ResNet"
+      ],
+      "correct": 2,
+      "explanation": "Convolutions bake in locality and translation invariance. ViT assumes nothing about which pairs matter, so it must learn those regularities from a large amount of data."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why is pixel-space diffusion infeasible for long HD video?",
+      "options": [
+        "Video frames cannot be represented as tensors",
+        "Video needs no compression because frames repeat",
+        "The raw frame data is far too large to denoise directly",
+        "Diffusion only works on single-channel images"
+      ],
+      "correct": 2,
+      "explanation": "A ten-second 1080p clip is roughly 1.5 GB of raw pixels, far too much to denoise directly. Compression to latents is required first."
+    },
+    {
+      "stage": "pre",
+      "question": "What does a video VAE compress?",
+      "options": [
+        "Text prompts into a shorter token sequence",
+        "Frames into separate images with no temporal link",
+        "A clip into a spatiotemporal latent of patches",
+        "Audio tracks into discrete codec tokens"
+      ],
+      "correct": 1,
+      "explanation": "A video VAE encodes a clip into a spatiotemporal latent. The DiT then works on patches of that latent."
+    },
+    {
+      "stage": "post",
+      "question": "Why is attention factorized into spatial and temporal passes?",
+      "options": [
+        "Temporal attention removes the need for position embeddings",
+        "Spatial attention alone can model all temporal motion",
+        "Factorized attention is the only form that can be trained",
+        "Full 3D attention costs far more and often runs out of memory"
+      ],
+      "correct": 3,
+      "explanation": "Full 3D attention over all spatiotemporal patches is enormously expensive. Factorizing into spatial then temporal passes keeps cost manageable."
+    },
+    {
+      "stage": "post",
+      "question": "What causes flicker when each frame is sampled independently?",
+      "options": [
+        "The VAE decoder runs at a different resolution per frame",
+        "Each frame receives independent noise, so outputs disagree",
+        "Temporal attention is applied too many times",
+        "The text encoder changes its embedding every frame"
+      ],
+      "correct": 1,
+      "explanation": "Independent per-frame sampling gives each frame unrelated noise, so small differences appear between frames. Coupling frames through attention or shared noise fixes flicker."
+    },
+    {
+      "stage": "post",
+      "question": "What does first-frame conditioning enable?",
+      "options": [
+        "Exact likelihood computation for clips",
+        "Image-to-video generation from a single still",
+        "Removing the need for a video VAE",
+        "Higher frame rates during training"
+      ],
+      "correct": 1,
+      "explanation": "First-frame conditioning pins an image as frame zero, which gives image-to-video mode. Training includes this variant so the model learns to continue from it."
+    }
+  ]
+}

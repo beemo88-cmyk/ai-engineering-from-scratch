@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What are the three components of the Smallville generative-agent architecture?",
+      "options": [
+        "Prompt, tool list, and model",
+        "Memory stream, reflection, and plan",
+        "Perception, action, and reward",
+        "Queue, worker, and supervisor"
+      ],
+      "correct": 1,
+      "explanation": "The memory stream is an append-only log, reflection produces higher-level syntheses, and plan decomposes behavior from day level down to actions."
+    },
+    {
+      "stage": "pre",
+      "question": "Which three scores are combined when retrieving memories?",
+      "options": [
+        "Latency, cost, and token count",
+        "Recency, importance, and relevance",
+        "Confidence, agreement, and provenance",
+        "Novelty, surprise, and entropy"
+      ],
+      "correct": 2,
+      "explanation": "Retrieval ranks entries by a weighted sum of exponential recency decay, self-rated importance, and cosine similarity to the current query."
+    },
+    {
+      "stage": "post",
+      "question": "What made the Valentine's Day party an example of emergence?",
+      "options": [
+        "A single seeded goal spread through local interactions with no orchestrator",
+        "The developers hardcoded the party into every agent's day-level plan",
+        "A central planner scheduled every agent's arrival at the cafe at 5pm",
+        "The simulation replayed a recorded human conversation from the benchmark"
+      ],
+      "correct": 0,
+      "explanation": "Only Isabella was seeded. Invitations became observations, reflections formed beliefs, plans incorporated attendance, and the party happened from local interactions."
+    },
+    {
+      "stage": "post",
+      "question": "What did Park et al.'s ablations show about the three components?",
+      "options": [
+        "Removing plan improves believability by making agents more reactive",
+        "Only the memory stream matters; reflection and plan are optional embellishments",
+        "Reflection alone is sufficient, because it generates plans from observations",
+        "Dropping any one of observation, reflection, or plan measurably hurts believability"
+      ],
+      "correct": 2,
+      "explanation": "Each ablation produced a regression: no observation means stale beliefs, no reflection means shallow interactions, and no plan means reactive behavior with no goals."
+    },
+    {
+      "stage": "post",
+      "question": "What are the documented spatial-norm failures, and what do they imply?",
+      "options": [
+        "Agents cluster in one room; the retrieval score needs a distance penalty",
+        "Agents walk into closed stores; the architecture does not infer social norms",
+        "Agents forget the location of the cafe; the memory stream needs a spatial index",
+        "Agents refuse to enter any building; the plan component must grant permissions"
+      ],
+      "correct": 1,
+      "explanation": "The paper documents spatial norm errors such as walking into closed stores. Norms must be detected or constrained explicitly rather than expected to emerge."
+    }
+  ]
+}

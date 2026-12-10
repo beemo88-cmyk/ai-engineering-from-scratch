@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What problem does PPO solve compared with plain A2C?",
+      "options": [
+        "Reusing rollout data for several epochs",
+        "Avoiding all environment interaction",
+        "Removing the critic from the loss",
+        "Training without any reward signal"
+      ],
+      "correct": 0,
+      "explanation": "PPO's clipped importance ratio bounds how far each update moves the policy, so one rollout can support multiple epochs."
+    },
+    {
+      "stage": "pre",
+      "question": "What does PPO's importance ratio compare?",
+      "options": [
+        "New policy likelihood over old likelihood",
+        "Entropy of the current policy",
+        "Clip fraction of the minibatch",
+        "Reward divided by the value estimate"
+      ],
+      "correct": 0,
+      "explanation": "The ratio r_t(theta) is pi_theta(a | s) divided by pi_old(a | s). A ratio of 1 means the policy has not changed."
+    },
+    {
+      "stage": "post",
+      "question": "What does the clip do when the advantage is positive?",
+      "options": [
+        "It switches to a KL penalty",
+        "It raises the ratio without limit",
+        "It flattens the gradient past 1+epsilon",
+        "It zeros the whole batch gradient"
+      ],
+      "correct": 2,
+      "explanation": "For positive advantage, clipping removes any incentive to push an action's probability more than epsilon above the old policy."
+    },
+    {
+      "stage": "post",
+      "question": "What mean KL range should a healthy PPO update stay in?",
+      "options": [
+        "Roughly 0 to 0.02 per update",
+        "Roughly 0.1 to 0.5 per update",
+        "Exactly zero for every update",
+        "Above 1.0 is healthy"
+      ],
+      "correct": 0,
+      "explanation": "Mean KL should stay small, around 0 to 0.02. Blowing past 0.1 signals the policy drifted too far from the old one."
+    },
+    {
+      "stage": "post",
+      "question": "A clip fraction near zero suggests what?",
+      "options": [
+        "The entropy bonus is too large",
+        "The clip never triggers; raise LR or epochs",
+        "The policy is drifting too far from old",
+        "The value loss has diverged"
+      ],
+      "correct": 1,
+      "explanation": "If almost no samples are clipped, updates are too small for the clip to bind, so raise the learning rate or the epoch count."
+    }
+  ]
+}

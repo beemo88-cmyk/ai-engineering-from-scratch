@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does STaR keep from each sampling round?",
+      "options": [
+        "Rationales that reach the correct answer",
+        "Every rationale regardless of its final answer",
+        "The single longest rationale for each problem",
+        "Only rationales written by human annotators"
+      ],
+      "correct": 0,
+      "explanation": "STaR filters by final-answer correctness, then fine-tunes on the kept traces."
+    },
+    {
+      "stage": "pre",
+      "question": "What is rationalization in STaR?",
+      "options": [
+        "Deleting problems the base model cannot solve",
+        "Scaling the model larger before each round",
+        "Re-prompting with the correct answer as a hint",
+        "Fine-tuning on incorrect rationales first"
+      ],
+      "correct": 2,
+      "explanation": "Rationalization recovers training signal on problems the model could not solve unaided."
+    },
+    {
+      "stage": "post",
+      "question": "What safety concern do all three methods share?",
+      "options": [
+        "Answer-conditioned reward keeps shortcut rationales",
+        "The loop demands far more human annotation",
+        "The verifier is trained without any labels",
+        "Inference cost falls below one forward pass"
+      ],
+      "correct": 0,
+      "explanation": "A flawed rationale that lands on the label still gets reinforced."
+    },
+    {
+      "stage": "post",
+      "question": "What does V-STaR add to the loop?",
+      "options": [
+        "A formal proof that rationales generalize",
+        "Per-token hidden thoughts at every position",
+        "A DPO-trained verifier used for selection",
+        "A larger corpus of human-written rationales"
+      ],
+      "correct": 2,
+      "explanation": "V-STaR trains a verifier on correct and incorrect solutions and picks among samples at inference."
+    },
+    {
+      "stage": "post",
+      "question": "How does Quiet-STaR differ from STaR?",
+      "options": [
+        "It uses a separate verifier at inference",
+        "It removes the answer from the gradient signal",
+        "It generates internal thoughts per token",
+        "It trains only on incorrect rationales"
+      ],
+      "correct": 2,
+      "explanation": "Quiet-STaR emits hidden thoughts before each predicted token and mixes them with the baseline."
+    }
+  ]
+}

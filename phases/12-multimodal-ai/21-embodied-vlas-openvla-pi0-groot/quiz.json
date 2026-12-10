@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is action tokenization in RT-2?",
+      "options": [
+        "Quantizing joint targets into vocabulary bins",
+        "Converting instructions into bounding boxes",
+        "Compressing video frames into action clips",
+        "Encoding robot poses as continuous latents"
+      ],
+      "correct": 0,
+      "explanation": "Each normalized joint target is discretized into one of 256 bins and mapped to a token the VLM can emit like text."
+    },
+    {
+      "stage": "pre",
+      "question": "Why co-fine-tune a VLA on web data alongside robot demonstrations?",
+      "options": [
+        "It makes the action space continuous instead of discrete",
+        "It preserves general knowledge for novel instructions",
+        "It lets the model skip the vision encoder",
+        "It removes the need for any robot training data"
+      ],
+      "correct": 1,
+      "explanation": "Mixing web image-text data keeps the VLM's semantic knowledge, so it can follow novel phrasings not seen in robot demos."
+    },
+    {
+      "stage": "post",
+      "question": "What does the FAST tokenizer use to compress action trajectories?",
+      "options": [
+        "A graph search over reachable poses",
+        "A VQ codebook over camera frames",
+        "A DCT followed by quantization",
+        "A diffusion schedule over joint angles"
+      ],
+      "correct": 2,
+      "explanation": "FAST transforms the action sequence into the frequency domain with a DCT and quantizes the coefficients, cutting a 30-step trajectory to about 10 tokens."
+    },
+    {
+      "stage": "post",
+      "question": "What does the π0 action head output?",
+      "options": [
+        "A segmentation mask of the target object",
+        "A continuous action sequence via rectified flow",
+        "A single discrete token per control step",
+        "A text description of the next action"
+      ],
+      "correct": 1,
+      "explanation": "π0 uses a small flow-matching transformer to emit a continuous 50-step action sequence from the VLM's hidden states."
+    },
+    {
+      "stage": "post",
+      "question": "How does GR00T N1 split control between its two systems?",
+      "options": [
+        "System 2 plans at about 1 Hz; System 1 acts at high rate",
+        "System 1 plans slowly; System 2 acts quickly",
+        "Both systems run the same VLM at the same rate",
+        "System 1 handles vision; System 2 handles language"
+      ],
+      "correct": 0,
+      "explanation": "The large System 2 VLM produces subgoals at roughly 1 Hz, while the small System 1 action head emits joint commands at 50 to 100 Hz."
+    }
+  ]
+}

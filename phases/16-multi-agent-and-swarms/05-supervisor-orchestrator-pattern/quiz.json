@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does the lead agent do in the supervisor pattern?",
+      "options": [
+        "It reads all raw source material and forwards it to each worker unchanged",
+        "It executes every subtask itself and uses workers only as a fallback",
+        "It plans, decomposes the task, delegates to workers, and synthesizes their results",
+        "It votes with the workers on every sub-question before any work starts"
+      ],
+      "correct": 2,
+      "explanation": "The lead never does the raw work. It splits the query, assigns narrow sub-questions to workers, and synthesizes the returned summaries."
+    },
+    {
+      "stage": "pre",
+      "question": "Why does giving each worker a fresh context window help?",
+      "options": [
+        "The worker does not carry the lead's planning tokens or other workers' findings",
+        "Fresh contexts let workers see each other's intermediate results in real time",
+        "Workers share one context window, so a fresh start resets the lead's mistakes",
+        "A fresh context automatically lowers the token price charged by the provider"
+      ],
+      "correct": 2,
+      "explanation": "A worker gets its full window for one narrow question instead of inheriting the lead's history. The lesson calls fresh context the main mechanism behind the gains."
+    },
+    {
+      "stage": "post",
+      "question": "What did Anthropic report about where the research system's gains come from?",
+      "options": [
+        "About 80% of BrowseComp variance is explained by token usage alone",
+        "Nearly all of the gain comes from using a larger lead model rather than more tokens",
+        "Parallelism accounts for the gain, while context freshness has no measurable effect",
+        "The gain comes from workers sharing a single context to avoid duplicated work"
+      ],
+      "correct": 0,
+      "explanation": "Anthropic's post reports that 80% of the variance is explained by token usage, which supports fresh context per subagent as the main mechanism."
+    },
+    {
+      "stage": "post",
+      "question": "When is the supervisor pattern the wrong choice?",
+      "options": [
+        "When step 2 literally needs step 1's output, so a sequential pipeline is better",
+        "When workers use a cheaper model than the lead agent",
+        "When the task needs observable traces of each worker's tool calls",
+        "When the task is complex enough to require more than three workers"
+      ],
+      "correct": 1,
+      "explanation": "Parallel workers buy nothing when work is inherently sequential. Simple queries and strict determinism are the other cases where the supervisor pattern is wrong."
+    },
+    {
+      "stage": "post",
+      "question": "How should the lead handle two workers returning contradictory facts?",
+      "options": [
+        "Pick the answer from the worker that finished first and discard the other",
+        "Drop both answers and restart the entire plan with new sub-questions",
+        "Average the two answers so neither worker's finding is fully lost",
+        "Surface the disagreement explicitly or re-ask, rather than silently picking one side"
+      ],
+      "correct": 3,
+      "explanation": "Silent picking is the worst failure because the user never learns disagreement happened. The lead should re-ask for another round or note the conflict."
+    }
+  ]
+}

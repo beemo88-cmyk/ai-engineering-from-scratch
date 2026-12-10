@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "How does OpenAI deliver tool-call arguments in the response?",
+      "options": [
+        "A list of tokens",
+        "A stringified JSON blob",
+        "A binary buffer",
+        "A parsed object"
+      ],
+      "correct": 1,
+      "explanation": "OpenAI returns arguments as a JSON string that your code must parse. Anthropic and Gemini return arguments as parsed objects."
+    },
+    {
+      "stage": "pre",
+      "question": "How does Anthropic carry a tool result back to the model?",
+      "options": [
+        "A user message with a tool_result block",
+        "A candidate part with a functionResponse",
+        "A system message carrying the schema",
+        "A tool-role message with tool_call_id"
+      ],
+      "correct": 0,
+      "explanation": "Anthropic expects a new user message containing a tool_result block whose tool_use_id matches the call. OpenAI uses a tool-role message instead."
+    },
+    {
+      "stage": "post",
+      "question": "What is the maximum number of tools OpenAI accepts in one request?",
+      "options": [
+        "64 tools",
+        "128 tools",
+        "256 tools",
+        "32 tools"
+      ],
+      "correct": 1,
+      "explanation": "OpenAI allows 128 tools per request, with schema depth 5 and an argument string of at most 8192 bytes. Anthropic and Gemini each allow 64."
+    },
+    {
+      "stage": "post",
+      "question": "Which Gemini schema behavior can silently weaken validation?",
+      "options": [
+        "It rejects any schema deeper than three levels",
+        "It requires a $ref for every nested object",
+        "It converts every property to a string",
+        "It ignores enum constraints on object fields"
+      ],
+      "correct": 3,
+      "explanation": "Gemini uses an OpenAPI 3.0 subset, and an enum on an object field is silently ignored. The lesson advises validating those cases yourself."
+    },
+    {
+      "stage": "post",
+      "question": "Which rule does OpenAI strict mode impose on a tool schema?",
+      "options": [
+        "Every property must appear in required",
+        "Every tool must declare a fallback",
+        "Every argument must be a string",
+        "Every tool needs a version suffix"
+      ],
+      "correct": 0,
+      "explanation": "OpenAI strict mode requires every property in required, additionalProperties false, and no unresolved $ref. Breaking these returns a 400 at request time."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does a plain autoencoder lack that would make it a generator?",
+      "options": [
+        "A decoder that can turn a code back into an input",
+        "A latent space you can sample from to make new data",
+        "An encoder that compresses the input into a code",
+        "A reconstruction loss that compares input and output"
+      ],
+      "correct": 0,
+      "explanation": "A plain autoencoder's code space is unstructured, so decoding a random point yields noise. It compresses input but gives no usable sampler."
+    },
+    {
+      "stage": "pre",
+      "question": "What does the reparameterization z = mu + sigma * epsilon accomplish?",
+      "options": [
+        "It guarantees the decoder reconstructs perfectly",
+        "It makes the encoder output a single fixed vector",
+        "It lets gradients flow through a random sample",
+        "It removes the need for any KL term in the loss"
+      ],
+      "correct": 3,
+      "explanation": "Sampling z from a Gaussian is not differentiable. Rewriting z as mu plus sigma times fixed noise makes z a deterministic function of the parameters, so gradients flow through mu and sigma."
+    },
+    {
+      "stage": "post",
+      "question": "In the VAE loss, what happens when beta is much larger than 1?",
+      "options": [
+        "The KL term disappears and the latent grows unbounded",
+        "The decoder stops receiving gradients from the encoder",
+        "The reconstruction term dominates and samples sharpen",
+        "The code space becomes cleaner but samples get blurrier"
+      ],
+      "correct": 3,
+      "explanation": "A large beta weights the KL term heavily and pulls q(z|x) toward the prior. The code space becomes cleaner but reconstructions get blurrier."
+    },
+    {
+      "stage": "post",
+      "question": "Why does a Gaussian VAE decoder tend to produce blurry images?",
+      "options": [
+        "The latent dimension is typically set far too small",
+        "The KL penalty injects random noise into every output pixel",
+        "MSE reconstruction is optimal for the mean, which is fuzzy",
+        "Gaussian decoders are architecturally unable to form edges"
+      ],
+      "correct": 1,
+      "explanation": "A Gaussian decoder implies MSE reconstruction, whose optimum is the mean. The mean of several plausible images is a fuzzy image."
+    },
+    {
+      "stage": "post",
+      "question": "What does posterior collapse mean in a VAE?",
+      "options": [
+        "The decoder outputs the training images unchanged",
+        "The encoder ignores the input and outputs the prior",
+        "The KL weight is annealed down to zero too slowly",
+        "The latent dimension shrinks after each training step"
+      ],
+      "correct": 1,
+      "explanation": "Posterior collapse happens when the KL term dominates and the encoder outputs the prior regardless of x. The decoder then has to hallucinate from uninformative latents."
+    }
+  ]
+}

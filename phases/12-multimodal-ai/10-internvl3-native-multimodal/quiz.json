@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does native multimodal pretraining mean in InternVL3?",
+      "options": [
+        "Text and multimodal data train together from step one",
+        "Vision is bolted on after a text LLM is fully trained",
+        "A separate diffusion model generates the images",
+        "Only captions are used, with no text-only corpus"
+      ],
+      "correct": 0,
+      "explanation": "InternVL3 trains one model from the start on a mixed corpus, so visual tokens are first-class from the first gradient step."
+    },
+    {
+      "stage": "pre",
+      "question": "What is alignment debt in post-hoc VLM training?",
+      "options": [
+        "The regression in text skills after vision is added",
+        "The storage cost of storing image patch embeddings",
+        "The mismatch between encoder and tokenizer vocabularies",
+        "The extra tokens a Q-Former adds to the context"
+      ],
+      "correct": 0,
+      "explanation": "Post-hoc training can forget text skills, drift on rephrased questions, and produce inconsistent visual-text answers."
+    },
+    {
+      "stage": "post",
+      "question": "What corpus mix does InternVL3 report for native pretraining?",
+      "options": [
+        "10% text, 40% interleaved, 40% caption, 10% video",
+        "40% text, 35% interleaved, 20% caption, 5% video",
+        "70% text, 20% caption, 10% video, 0% interleaved",
+        "25% text, 25% interleaved, 25% caption, 25% video"
+      ],
+      "correct": 1,
+      "explanation": "The reported mix is 40% text, 35% interleaved image-text, 20% caption pairs, and 5% video-text."
+    },
+    {
+      "stage": "post",
+      "question": "How does V2PE differ from Qwen2-VL's M-RoPE?",
+      "options": [
+        "It replaces rotary encoding with learned absolute tables",
+        "It removes position encoding from text tokens entirely",
+        "It uses a single 1D position for images and video",
+        "It learns the per-modality band allocation instead of fixing it"
+      ],
+      "correct": 3,
+      "explanation": "V2PE keeps per-modality positions but makes the hidden-dimension split a learned parameter rather than a fixed allocation."
+    },
+    {
+      "stage": "post",
+      "question": "What does the Visual Resolution Router (ViR) do at inference?",
+      "options": [
+        "It routes each query to a different language model",
+        "It picks the minimum resolution needed before encoding",
+        "It swaps the vision encoder for a text encoder",
+        "It increases resolution until the answer is confident"
+      ],
+      "correct": 1,
+      "explanation": "ViR classifies how much visual detail a query needs and encodes at low, medium, or high resolution to save tokens and throughput."
+    }
+  ]
+}

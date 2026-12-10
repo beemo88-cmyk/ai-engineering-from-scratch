@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What three layer types does a Jamba block interleave?",
+      "options": [
+        "CNN and recurrent layers alternately",
+        "Transformer, Mamba, and MoE layers",
+        "Two separate models with a router",
+        "Dense and sparse attention layers only"
+      ],
+      "correct": 1,
+      "explanation": "A Jamba block mixes Transformer attention layers, Mamba state-space layers, and MoE applied on alternate positions. The recipe uses one attention layer per seven Mamba layers."
+    },
+    {
+      "stage": "pre",
+      "question": "Why does an SSM layer use constant memory during inference?",
+      "options": [
+        "State is fixed-size per layer",
+        "It recomputes the full prefix each step",
+        "It stores a growing attention map",
+        "It caches every token in a KV cache"
+      ],
+      "correct": 0,
+      "explanation": "The recurrence updates a fixed-size state from the previous state and the current input. Computing the output needs no earlier inputs, so memory does not grow with sequence length."
+    },
+    {
+      "stage": "post",
+      "question": "Jamba uses l = 8. What does that mean?",
+      "options": [
+        "8 Mamba layers and no attention",
+        "1 attention layer per 7 Mamba layers",
+        "8 attention layers per Mamba layer",
+        "8 MoE layers per attention layer"
+      ],
+      "correct": 1,
+      "explanation": "One group is seven Mamba layers plus one attention layer, eight layers total. At four blocks deep that gives 28 Mamba and 4 attention layers."
+    },
+    {
+      "stage": "post",
+      "question": "How does Jamba's KV cache compare with a pure Transformer at 256k context?",
+      "options": [
+        "Exactly zero because Mamba has no cache",
+        "Larger, because SSM state adds memory",
+        "Roughly the same since both use attention",
+        "About 8x smaller with 4 attention layers"
+      ],
+      "correct": 3,
+      "explanation": "Only the four attention layers contribute KV cache, and the released model uses GQA with 8 KV heads. That brings the cache to about 4 GB, roughly 8x below a pure Transformer baseline."
+    },
+    {
+      "stage": "post",
+      "question": "When does a hybrid architecture lose to a pure Transformer?",
+      "options": [
+        "Short contexts under 16k tokens",
+        "Deploying on a single 80GB GPU",
+        "Contexts well beyond 64k tokens",
+        "Mixed short-range and long-range tasks"
+      ],
+      "correct": 0,
+      "explanation": "At short contexts the SSM overhead is wasted because the Transformer KV cache is not painful yet. Hybrids win when context is long enough that the cache dominates memory."
+    }
+  ]
+}

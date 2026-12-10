@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the main latency benefit of parallel tool calls?",
+      "options": [
+        "It makes every individual executor run faster",
+        "It lowers the model's token cost per turn",
+        "It removes the need for per-call ids",
+        "It shrinks total time toward the slowest call"
+      ],
+      "correct": 3,
+      "explanation": "With parallel calls, executor time is the maximum of the calls rather than the sum. The lesson reports 60 to 70 percent wall-clock reduction on fan-out workloads."
+    },
+    {
+      "stage": "pre",
+      "question": "When should parallel tool calls be disabled?",
+      "options": [
+        "When tools have ordering dependencies",
+        "When the model is very small",
+        "When responses stream as chunks",
+        "When the schema has enums"
+      ],
+      "correct": 0,
+      "explanation": "Tools with ordering dependencies, such as create_file then write_file, cannot run in parallel. Fan-out is also unsafe when one call's output informs another's input."
+    },
+    {
+      "stage": "post",
+      "question": "When may the host parse the accumulated arguments JSON?",
+      "options": [
+        "As soon as the tool name appears",
+        "Only after the provider's end-of-call signal",
+        "When the string starts with an opening brace",
+        "After each chunk arrives"
+      ],
+      "correct": 1,
+      "explanation": "Partial JSON is not valid, so parsing must wait for the end-of-call signal such as finish_reason tool_calls or content_block_stop. Brace counting is unreliable because braces can appear inside strings."
+    },
+    {
+      "stage": "post",
+      "question": "In OpenAI streaming, what does each chunk carry so you can buffer per call?",
+      "options": [
+        "The finish reason",
+        "The thread id",
+        "The tool name",
+        "The response index"
+      ],
+      "correct": 3,
+      "explanation": "Each OpenAI delta chunk carries an index marking its position in the call list. You accumulate per index and read the id when it first appears."
+    },
+    {
+      "stage": "post",
+      "question": "What did Gemini 3 add to make parallel call correlation reliable?",
+      "options": [
+        "Unique ids on each function call",
+        "A separate stream per call",
+        "A shared id for all calls in a turn",
+        "Automatic retry of failed calls"
+      ],
+      "correct": 0,
+      "explanation": "Gemini 3 assigns a unique id to each function call. Earlier Gemini versions matched by name, which broke when two parallel calls used the same tool."
+    }
+  ]
+}

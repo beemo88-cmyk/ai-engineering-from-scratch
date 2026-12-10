@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What are the three parts of a classic TTS pipeline?",
+      "options": [
+        "Codec encoder, RVQ, decoder",
+        "Text frontend, acoustic model, vocoder",
+        "Tokenizer, attention, beam search",
+        "VAD, ASR, language model"
+      ],
+      "correct": 1,
+      "explanation": "TTS goes text to tokens, tokens to mel, and mel to waveform. The frontend, acoustic model, and vocoder map onto those three stages."
+    },
+    {
+      "stage": "pre",
+      "question": "What does the vocoder do?",
+      "options": [
+        "Converts text into phoneme sequences",
+        "Converts a mel spectrogram into a waveform",
+        "Predicts how long each phoneme lasts",
+        "Computes the mel filterbank from audio"
+      ],
+      "correct": 1,
+      "explanation": "The vocoder maps mel frames to raw audio samples. HiFi-GAN and BigVGAN are the names the lesson highlights."
+    },
+    {
+      "stage": "post",
+      "question": "How does FastSpeech 2 differ from Tacotron 2?",
+      "options": [
+        "Autoregressive with location-sensitive attention",
+        "A diffusion model with flow matching",
+        "Non-autoregressive with a duration predictor",
+        "A GAN that maps mel frames to raw samples"
+      ],
+      "correct": 2,
+      "explanation": "FastSpeech 2 is non-autoregressive and uses a duration predictor to decide how many mel frames each phoneme gets. That makes it roughly 10x faster than Tacotron."
+    },
+    {
+      "stage": "post",
+      "question": "Which metric directly measures voice-cloning fidelity?",
+      "options": [
+        "SECS, cosine between speaker embeddings",
+        "MOS from a listening panel only",
+        "WER between input and recognized text",
+        "FAD against a reference audio set"
+      ],
+      "correct": 0,
+      "explanation": "SECS is the cosine similarity between the target and cloned speaker embeddings. It is listed as the voice-cloning quality metric alongside MOS and CER."
+    },
+    {
+      "stage": "post",
+      "question": "Kokoro outputs 24 kHz but your downstream pipeline expects 16 kHz. What should you do?",
+      "options": [
+        "Disable the vocoder and read the mel directly",
+        "Resample from 24 kHz to 16 kHz to avoid aliasing",
+        "Downmix to mono and keep 24 kHz",
+        "Upsample the downstream model to 24 kHz"
+      ],
+      "correct": 1,
+      "explanation": "The lesson lists sample-rate mismatch as a pitfall: resample to the expected rate or get aliasing. Kokoro's 24 kHz output must be converted for a 16 kHz pipeline."
+    }
+  ]
+}

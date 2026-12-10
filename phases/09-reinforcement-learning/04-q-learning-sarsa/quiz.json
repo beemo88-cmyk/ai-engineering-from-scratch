@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does temporal difference use that Monte Carlo does not?",
+      "options": [
+        "A batch of human preference labels",
+        "A bootstrapped next-state estimate",
+        "A known model of the environment",
+        "A complete episode before any update"
+      ],
+      "correct": 1,
+      "explanation": "TD builds a one-step target r + gamma * V(s_next) from the next state's current estimate, so it updates online without a model."
+    },
+    {
+      "stage": "pre",
+      "question": "What is the key difference between Q-learning and SARSA?",
+      "options": [
+        "Q-learning uses the max over next actions",
+        "Q-learning waits until the episode ends",
+        "SARSA uses a separate target network",
+        "SARSA ignores the next state entirely"
+      ],
+      "correct": 0,
+      "explanation": "Q-learning's max decouples the target from the behavior policy. SARSA uses the action the agent actually takes next."
+    },
+    {
+      "stage": "post",
+      "question": "On cliff-walking, why does SARSA take a different path than Q-learning?",
+      "options": [
+        "Both learn identical policies at all epsilon",
+        "SARSA learns the shortest path along the edge",
+        "SARSA learns a safer path away from the cliff",
+        "Q-learning refuses to explore near the cliff"
+      ],
+      "correct": 2,
+      "explanation": "SARSA factors its own exploration noise into the Q-values, so it prefers a safer route. Q-learning targets the optimal edge path."
+    },
+    {
+      "stage": "post",
+      "question": "Where does Q-learning's maximization bias come from?",
+      "options": [
+        "Bootstrapping makes the target unbiased",
+        "Taking a max over values biases downward",
+        "Epsilon decay removes all exploration",
+        "Taking a max over noisy estimates biases upward"
+      ],
+      "correct": 3,
+      "explanation": "The max of several noisy estimates tends to pick an overestimate. Double Q-learning reduces this with two Q tables."
+    },
+    {
+      "stage": "post",
+      "question": "What does Expected SARSA change about the update target?",
+      "options": [
+        "It uses two Q tables to reduce bias",
+        "It replaces the sampled next action with its expectation",
+        "It waits for the episode to end before updating",
+        "It removes bootstrapping from the target"
+      ],
+      "correct": 1,
+      "explanation": "It takes the expectation of Q(s_next, a_next) under the policy, removing the variance from sampling the next action."
+    }
+  ]
+}

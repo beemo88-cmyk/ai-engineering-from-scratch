@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What input does Whisper's encoder consume?",
+      "options": [
+        "10 seconds of raw waveform samples",
+        "30 seconds of log-mel spectrogram frames",
+        "5 seconds of Mimi codec tokens",
+        "60 seconds of mel spectrogram frames"
+      ],
+      "correct": 1,
+      "explanation": "Whisper is pinned to a 30-second log-mel window with 80 mels and a 10 ms hop, giving 3000 frames. Shorter clips are padded and longer clips are chunked."
+    },
+    {
+      "stage": "pre",
+      "question": "What does the <|translate|> task token make Whisper do?",
+      "options": [
+        "Transcribes speech in its original language",
+        "Translates the speech into English text",
+        "Forces word-level timestamps in the output",
+        "Detects the spoken language before decoding"
+      ],
+      "correct": 1,
+      "explanation": "The task tag chooses between transcribing in the source language and translating into English text. The language tag separately names the spoken language."
+    },
+    {
+      "stage": "post",
+      "question": "Why does the lesson recommend setting condition_on_previous_text=False?",
+      "options": [
+        "It forces the model to emit word timestamps",
+        "One hallucination otherwise pollutes later windows",
+        "It removes the need for VAD gating on silence",
+        "It makes the decoder run eight times faster"
+      ],
+      "correct": 1,
+      "explanation": "Conditioning on previous text lets one hallucination cascade into subsequent windows. Turning it off prevents that pollution, at some cost to cross-chunk fluency."
+    },
+    {
+      "stage": "post",
+      "question": "What does LoRA fine-tuning of Whisper actually change?",
+      "options": [
+        "Low-rank adapters on attention, training about 0.3% of params",
+        "Replacing the tokenizer with a domain-specific BPE",
+        "Freezing the decoder and retraining the whole encoder from scratch",
+        "Quantizing the model to int8 before training"
+      ],
+      "correct": 0,
+      "explanation": "LoRA adds low-rank adapters to attention projections such as q_proj and v_proj. The lesson reports roughly 3M trainable parameters out of 809M."
+    },
+    {
+      "stage": "post",
+      "question": "How should you handle audio longer than Whisper's 30-second window?",
+      "options": [
+        "Disable the decoder and use CTC alignment",
+        "Upsample the audio so it fits in 30 seconds",
+        "Chunk the audio and carry context across windows",
+        "Feed the full hour as a single encoder pass"
+      ],
+      "correct": 2,
+      "explanation": "Longer clips must be chunked because the window is a hard cap. WhisperX and similar wrappers add VAD gating and alignment around that chunking."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is a pipeline bubble?",
+      "options": [
+        "A memory leak in the all-to-all buffers",
+        "A failed micro-batch that must be rerun",
+        "GPU idle time waiting for input or gradients",
+        "The warmup phase of the learning rate"
+      ],
+      "correct": 2,
+      "explanation": "A stage can only start forward when the prior stage sends its output, and backward when the downstream stage sends gradients. The idle time while waiting is the bubble."
+    },
+    {
+      "stage": "pre",
+      "question": "What makes DualPipe dual?",
+      "options": [
+        "It keeps two copies of the KV cache",
+        "Each device holds two layer copies",
+        "It runs two optimizers in parallel",
+        "It uses two separate data pipelines"
+      ],
+      "correct": 1,
+      "explanation": "Micro-batches are injected from both ends of the pipeline, so each device must hold both the early layer and the late layer it serves. That two-copy replication is the dual in the name."
+    },
+    {
+      "stage": "post",
+      "question": "What tradeoff does DualPipeV make versus DualPipe?",
+      "options": [
+        "Doubles the all-to-all bandwidth",
+        "Removes all pipeline bubbles entirely",
+        "Drops 2x parameter replication",
+        "Requires two parameter copies per device"
+      ],
+      "correct": 2,
+      "explanation": "DualPipeV folds the bidirectional injection into a V-shaped schedule on a single parameter copy. It saves the memory of replication at the cost of a slightly larger bubble."
+    },
+    {
+      "stage": "post",
+      "question": "How does DualPipe's bubble behave as the micro-batch count grows?",
+      "options": [
+        "It grows linearly with micro-batch count",
+        "It halves each time micro-batches double",
+        "It stays constant as micro-batches grow",
+        "It depends only on the learning rate"
+      ],
+      "correct": 2,
+      "explanation": "In the stable phase DualPipe's bubble does not grow with the number of micro-batches, which is what the paper means by bubble-free. Warmup and cooldown still have some bubble."
+    },
+    {
+      "stage": "post",
+      "question": "At what scale is DualPipe described as overkill?",
+      "options": [
+        "Frontier MoE runs above 2k GPUs",
+        "Any run with cross-node all-to-all",
+        "Training with expert parallelism enabled",
+        "Runs under about 1k GPUs"
+      ],
+      "correct": 3,
+      "explanation": "Below roughly a thousand GPUs, pipeline bubbles are small relative to total cost and dense training rarely hits the all-to-all bottleneck. DualPipe pays off at frontier MoE scale."
+    }
+  ]
+}

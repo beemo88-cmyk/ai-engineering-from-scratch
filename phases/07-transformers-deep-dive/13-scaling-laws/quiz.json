@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What ratio did Chinchilla find compute-optimal?",
+      "options": [
+        "About 20 tokens per parameter, far more than GPT-3 used",
+        "About 2 tokens per parameter, close to the Kaplan result",
+        "About 200 tokens per parameter, set by data availability",
+        "About 1.7 tokens per parameter, matching GPT-3's ratio"
+      ],
+      "correct": 0,
+      "explanation": "Chinchilla put the optimum near 20 tokens per parameter. GPT-3 at about 1.7 was roughly ten times undertrained by that measure."
+    },
+    {
+      "stage": "pre",
+      "question": "How do training FLOPs scale with parameters and tokens?",
+      "options": [
+        "As roughly 6 times N times D for a standard transformer",
+        "As N plus D, since the two costs add directly",
+        "As N squared times D, because parameters dominate",
+        "As N times D squared, because tokens dominate the cost"
+      ],
+      "correct": 0,
+      "explanation": "The lesson uses C = 6ND. That lets you trade parameters against tokens at fixed compute and look for the loss minimum."
+    },
+    {
+      "stage": "post",
+      "question": "Why was Llama 3 8B trained on 15 trillion tokens?",
+      "options": [
+        "Data quality was too low, so more tokens were needed to compensate",
+        "The 8B model could not fit a larger parameter count",
+        "Chinchilla's optimum was revised upward by later work",
+        "Inference cost dominates, so a smaller longer-trained model wins"
+      ],
+      "correct": 3,
+      "explanation": "Training cost is paid once, inference cost is paid forever. Over-training a smaller model past Chinchilla-optimal makes it cheaper to serve at close to the same quality."
+    },
+    {
+      "stage": "post",
+      "question": "What does Schaeffer et al. argue about emergent abilities?",
+      "options": [
+        "They are often a scoring artifact; continuous loss stays smooth",
+        "They are real and appear at a fixed parameter threshold",
+        "They only appear when training data exceeds one trillion tokens",
+        "They vanish once the learning rate schedule is corrected"
+      ],
+      "correct": 0,
+      "explanation": "Discontinuous metrics like exact match hide smooth gains in the underlying logits. Under continuous measures such as cross-entropy, the curves show no sudden jump."
+    },
+    {
+      "stage": "post",
+      "question": "What is the E term in the Hoffmann loss equation?",
+      "options": [
+        "The loss contributed by the embedding and output layers",
+        "The extra loss from a mismatched tokenizer vocabulary",
+        "The loss saved by over-training past the compute optimum",
+        "The irreducible loss, essentially the entropy of the data"
+      ],
+      "correct": 3,
+      "explanation": "E is the floor the loss approaches as N and D grow. It represents the entropy of the data itself, which no amount of scale can remove."
+    }
+  ]
+}

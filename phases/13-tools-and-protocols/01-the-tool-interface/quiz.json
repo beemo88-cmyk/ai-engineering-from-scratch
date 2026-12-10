@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which sequence names the four steps of the tool-call loop?",
+      "options": [
+        "describe → decide → execute → observe",
+        "plan → act → reflect → summarize",
+        "declare → train → infer → deploy",
+        "prompt → sample → retry → log"
+      ],
+      "correct": 0,
+      "explanation": "The loop is describe, decide, execute, observe. The host describes tools, the model decides, the host executes, and the result is observed before the model runs again."
+    },
+    {
+      "stage": "pre",
+      "question": "Which part of a tool definition stays on the host and never reaches the model?",
+      "options": [
+        "The executor function",
+        "The description",
+        "The input schema",
+        "The tool name"
+      ],
+      "correct": 0,
+      "explanation": "Only the name, description, and input schema are declared to the model. The executor is ordinary host code that runs the call."
+    },
+    {
+      "stage": "post",
+      "question": "Which behavior does the lesson list as a valid host response to invalid tool arguments?",
+      "options": [
+        "Silently drop the call and continue",
+        "Rewrite the schema to match the arguments",
+        "Fail fast and surface the error to the model",
+        "Cache the bad arguments for later"
+      ],
+      "correct": 2,
+      "explanation": "The host can fail fast and surface the error, repair the JSON with a constrained parser, or retry with the validation error included. Silently dropping the call is not one of them."
+    },
+    {
+      "stage": "post",
+      "question": "Why does native function calling beat asking the model to reply in JSON?",
+      "options": [
+        "It removes the need for a host program",
+        "The call payload never appears in free text",
+        "It trains the model on the exact call shape",
+        "The model writes shorter answers overall"
+      ],
+      "correct": 2,
+      "explanation": "The provider trains the model on the exact call shape, so the valid-JSON rate rises sharply. The call also sits in its own protocol slot rather than inside the user-visible reply."
+    },
+    {
+      "stage": "post",
+      "question": "What does a production host use to stop a tool loop that never ends?",
+      "options": [
+        "A second model watching the first",
+        "A schema validator on each reply",
+        "A larger context window",
+        "A maximum turn count"
+      ],
+      "correct": 3,
+      "explanation": "Production hosts bound the loop with a maximum turn count, typically between 5 and 20. Unbounded loops are how agents run up large bills overnight."
+    }
+  ]
+}

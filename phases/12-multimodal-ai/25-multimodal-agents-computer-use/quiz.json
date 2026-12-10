@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is GUI grounding for a multimodal agent?",
+      "options": [
+        "Outputting click coordinates from a screenshot",
+        "Generating a screenshot from a text description",
+        "Training a new browser from user demonstrations",
+        "Parsing the page's HTML into a database row"
+      ],
+      "correct": 0,
+      "explanation": "GUI grounding maps a natural-language instruction and a screenshot to an action target such as an x, y click point."
+    },
+    {
+      "stage": "pre",
+      "question": "What is the accessibility tree in a computer-use agent?",
+      "options": [
+        "A structured UI hierarchy from browser or OS APIs",
+        "A log of every action the agent has taken",
+        "A compressed screenshot history kept in context",
+        "A rendered image of the page's visual layout"
+      ],
+      "correct": 0,
+      "explanation": "The accessibility tree exposes the UI's elements and roles in machine-readable form, which makes grounding atomic actions more reliable."
+    },
+    {
+      "stage": "post",
+      "question": "Why do production agents prefer a hybrid of screenshot and accessibility tree?",
+      "options": [
+        "The tree cannot represent buttons or text fields",
+        "The tree grounds actions while the image gives context",
+        "The screenshot alone always gives exact element identifiers",
+        "The hybrid removes the need for any language model"
+      ],
+      "correct": 1,
+      "explanation": "Structured UI data is precise for clicking known elements, while the screenshot carries semantic and visual context the tree may omit."
+    },
+    {
+      "stage": "post",
+      "question": "How does a summary-chain memory strategy handle a long workflow?",
+      "options": [
+        "It deletes the action log after every step",
+        "It keeps every screenshot at full resolution forever",
+        "It reruns the task from the beginning each time",
+        "It summarizes periodically and drops old screenshots"
+      ],
+      "correct": 3,
+      "explanation": "After a few steps the agent writes a text summary of what happened and discards older screenshots, keeping the context bounded."
+    },
+    {
+      "stage": "post",
+      "question": "Which factor most directly causes agents to fail on long-horizon tasks?",
+      "options": [
+        "The agent drifts from the goal after many actions",
+        "The VLM can only process one image per call",
+        "The action schema has more than three actions",
+        "The screenshot resolution is always too high"
+      ],
+      "correct": 0,
+      "explanation": "Even capable models drift from the original goal after around ten actions, and error recovery is rarely represented in training data."
+    }
+  ]
+}

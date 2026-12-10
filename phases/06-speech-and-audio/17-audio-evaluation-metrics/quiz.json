@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does Word Error Rate measure?",
+      "options": [
+        "The cosine distance between audio embeddings",
+        "The latency from audio input to first token",
+        "Character-level edit distance only",
+        "Word-level edit errors divided by reference words"
+      ],
+      "correct": 3,
+      "explanation": "WER is (S + D + I) / N at the word level after normalization. It matches word-level Levenshtein edit distance."
+    },
+    {
+      "stage": "pre",
+      "question": "In speaker verification, what does EER identify?",
+      "options": [
+        "Average accuracy across all speaker classes",
+        "The embedding distance between two speakers",
+        "Threshold where false accept equals false reject",
+        "The number of errors in a diarization transcript"
+      ],
+      "correct": 2,
+      "explanation": "EER is the threshold where the false accept rate equals the false reject rate. It is the primary metric for speaker verification."
+    },
+    {
+      "stage": "post",
+      "question": "What normalization should happen before scoring WER?",
+      "options": [
+        "Convert both texts to phoneme sequences",
+        "Sort both word lists alphabetically",
+        "Remove all silence from the reference audio",
+        "Lowercase, strip punctuation, normalize numbers"
+      ],
+      "correct": 3,
+      "explanation": "The lesson's cardinal rule is to normalize before scoring: lowercase, strip punctuation, and expand numbers. Always report the normalization rule used."
+    },
+    {
+      "stage": "post",
+      "question": "What SECS value counts as a recognizable voice clone?",
+      "options": [
+        "Above 0.75 is a recognizable clone",
+        "Above 0.30 is a recognizable clone",
+        "Above 0.50 is a recognizable clone",
+        "Above 0.95 is a recognizable clone"
+      ],
+      "correct": 0,
+      "explanation": "The lesson states that SECS above 0.75 means a recognizable clone. Below that, timbre similarity is not convincing."
+    },
+    {
+      "stage": "post",
+      "question": "What is the correct way to use FAD when comparing models?",
+      "options": [
+        "Average FAD across unrelated genres",
+        "Use a different reference set for every model",
+        "Compare against the same reference distribution",
+        "Replace FAD with WER for music"
+      ],
+      "correct": 2,
+      "explanation": "FAD is only comparable when the reference set is fixed. The pitfalls section warns that changing the reference distribution changes the score."
+    }
+  ]
+}

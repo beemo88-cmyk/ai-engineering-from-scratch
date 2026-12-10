@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the core setup of Hogwild! Inference?",
+      "options": [
+        "Workers vote on a final answer",
+        "A coordinator splits the prompt into tasks",
+        "Each worker keeps its own private cache",
+        "Many workers share one KV cache"
+      ],
+      "correct": 3,
+      "explanation": "N instances of the same model run concurrently against a single growing KV cache. Each worker sees every other worker's tokens immediately, which is the coordination medium."
+    },
+    {
+      "stage": "pre",
+      "question": "What property makes a shared KV cache tractable for Hogwild!?",
+      "options": [
+        "Learned absolute position embeddings",
+        "Recomputing the cache on each write",
+        "Invalidating the cache after every token",
+        "RoPE's relative-position property"
+      ],
+      "correct": 3,
+      "explanation": "RoPE encodes position as a rotation, so attention depends only on relative distance. A cached block can be shifted to a new offset by rotating the query instead of recomputing every key."
+    },
+    {
+      "stage": "post",
+      "question": "How is Hogwild! wall time modeled?",
+      "options": [
+        "The product of worker count and context",
+        "Amdahl with added coordination cost",
+        "Linear scaling with worker count always",
+        "Inverse of the acceptance rate"
+      ],
+      "correct": 1,
+      "explanation": "The parallelizable fraction p is divided across N workers, and the serial fraction stays. Coordination cost c is then added per worker step."
+    },
+    {
+      "stage": "post",
+      "question": "When is Hogwild! likely worse than a single worker?",
+      "options": [
+        "Long reasoning problems over 5k tokens",
+        "Tasks with high parallelizable fraction",
+        "Single-node deployments with spare VRAM",
+        "Short chat where coordination dominates"
+      ],
+      "correct": 3,
+      "explanation": "On short tasks the tokens spent reading the extended cache and deciding what to write outweigh any parallel gain. Long reasoning problems are where coordination overhead amortizes."
+    },
+    {
+      "stage": "post",
+      "question": "Why do workers divide the problem without any fine-tuning?",
+      "options": [
+        "A coordinator model assigns sub-tasks",
+        "Voting rules resolve duplicate work",
+        "Reasoning models self-coordinate already",
+        "The cache enforces a strict protocol"
+      ],
+      "correct": 2,
+      "explanation": "The paper attributes the division to reasoning capabilities the model already has. Workers read the shared cache, notice what is covered, and pivot to unexplored parts."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What are the two losses in a Transfusion-style model?",
+      "options": [
+        "Reinforcement learning and supervised classification",
+        "Contrastive alignment and masked image reconstruction",
+        "Next-token prediction on text and diffusion on image patches",
+        "CTC transcription and language modeling"
+      ],
+      "correct": 2,
+      "explanation": "Text tokens use standard cross-entropy next-token prediction, while image patches use a flow-matching or diffusion loss."
+    },
+    {
+      "stage": "pre",
+      "question": "What attention pattern does Transfusion use?",
+      "options": [
+        "Causal over text and bidirectional within image blocks",
+        "Fully bidirectional over the entire mixed sequence",
+        "No attention between text and image tokens at all",
+        "Fully causal over both text and image tokens"
+      ],
+      "correct": 0,
+      "explanation": "Text must stay causal for teacher forcing, while image patches of one snapshot attend to each other bidirectionally."
+    },
+    {
+      "stage": "post",
+      "question": "What is MMDiT's key architectural difference from Transfusion?",
+      "options": [
+        "It removes attention between text and image tokens",
+        "It uses modality-specific weights with joint attention",
+        "It replaces the transformer with a convolutional U-Net",
+        "It trains only on text and ignores image patches"
+      ],
+      "correct": 1,
+      "explanation": "MMDiT gives text and image tokens separate Q, K, V, and MLP weights per block while keeping attention joint across modalities."
+    },
+    {
+      "stage": "post",
+      "question": "Why does keeping images continuous help Transfusion over Chameleon-style models?",
+      "options": [
+        "It removes the need for a language-modeling loss",
+        "It allows text tokens to be generated in parallel",
+        "It makes the model cheaper at inference than any alternative",
+        "It avoids the discrete tokenizer's quality ceiling"
+      ],
+      "correct": 3,
+      "explanation": "Continuous patches skip VQ quantization, so image fidelity is not bounded by codebook reconstruction quality."
+    },
+    {
+      "stage": "post",
+      "question": "In flow matching, what does the network predict?",
+      "options": [
+        "The class label of the generated image",
+        "The attention mask for the next block",
+        "The velocity field from noise toward clean data",
+        "The discrete token index for each patch"
+      ],
+      "correct": 2,
+      "explanation": "Flow matching trains the model to predict a velocity field, and sampling integrates that field from noise to data."
+    }
+  ]
+}

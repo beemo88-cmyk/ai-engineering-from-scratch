@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "How does RMSNorm differ from LayerNorm?",
+      "options": [
+        "It replaces the learned scale with a constant",
+        "It adds a learned bias after normalizing",
+        "It normalizes across the batch dimension only",
+        "It skips mean subtraction and bias"
+      ],
+      "correct": 3,
+      "explanation": "RMSNorm divides by the root mean square and applies a learned scale, with no mean subtraction and no bias. That removes one matmul per token and matches LayerNorm quality in practice."
+    },
+    {
+      "stage": "pre",
+      "question": "What does grouped-query attention share across heads?",
+      "options": [
+        "One K and V head across all query heads",
+        "The same expert weights across grouped tokens",
+        "The query projections across all layers",
+        "One K and V head per group of Q heads"
+      ],
+      "correct": 3,
+      "explanation": "GQA keeps several query heads per group but gives each group a single K and V head. That shrinks the KV cache without the full accuracy hit of multi-query attention."
+    },
+    {
+      "stage": "post",
+      "question": "Why does MLA produce a smaller KV cache than GQA?",
+      "options": [
+        "It caches a shared low-rank latent",
+        "It stores keys in FP8 and values in BF16",
+        "It drops the K and V caches entirely at long context",
+        "It shares one latent across all model layers"
+      ],
+      "correct": 0,
+      "explanation": "MLA compresses K and V into one low-rank latent per token per layer and decompresses per head on the fly. DeepSeek-V3 stores a 512-float latent rather than separate K and V vectors."
+    },
+    {
+      "stage": "post",
+      "question": "For Llama 3 8B at 128k context in BF16, how does the KV cache compare with the model weights?",
+      "options": [
+        "The KV cache fits in under one gigabyte",
+        "The weights are far larger than the cache",
+        "The two are roughly equal in size",
+        "The KV cache is larger than the weights"
+      ],
+      "correct": 3,
+      "explanation": "The 8B weights are about 16 GB in BF16, while the KV cache for one 128k sequence is about 17.2 GB. That memory pressure is what drives GQA, MLA, and cache quantization."
+    },
+    {
+      "stage": "post",
+      "question": "How do total and active parameter counts relate in an MoE model?",
+      "options": [
+        "Total params shrink when experts are added",
+        "Active params exceed total params per token",
+        "Both counts are identical for every token",
+        "Total params are large, active params small"
+      ],
+      "correct": 3,
+      "explanation": "Only the top-k routed experts run for each token, so active parameters are a small fraction of total parameters. Mixtral 8x7B has 47B total but activates 13B per token."
+    }
+  ]
+}

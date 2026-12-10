@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why is video not just a stack of independent photos?",
+      "options": [
+        "Video frames cannot be patchified by a ViT",
+        "Photos have no temporal position encoding at all",
+        "Each frame needs a separate language model",
+        "Causal ordering, actions, and event timing matter"
+      ],
+      "correct": 3,
+      "explanation": "Video carries order and timing: before and after, action verbs, and when an event occurs, which a bag of frames does not represent."
+    },
+    {
+      "stage": "pre",
+      "question": "What does time-aligned M-RoPE use for the temporal axis?",
+      "options": [
+        "A fixed one-second step per frame",
+        "Each frame's absolute timestamp",
+        "The frame's ordinal position in the clip",
+        "A learned embedding table per frame index"
+      ],
+      "correct": 1,
+      "explanation": "Qwen2.5-VL sets the temporal position from the actual timestamp, so uneven frame spacing and second-level queries work naturally."
+    },
+    {
+      "stage": "post",
+      "question": "A 3x3 bilinear pool reduces each frame to roughly how many tokens?",
+      "options": [
+        "576",
+        "196",
+        "64",
+        "16"
+      ],
+      "correct": 2,
+      "explanation": "The lesson states 3x3 pooling gives about 64 tokens per frame, which keeps a five-minute clip within context."
+    },
+    {
+      "stage": "post",
+      "question": "How does Video-LLaMA handle temporal structure?",
+      "options": [
+        "A Q-former compresses a 16-frame clip into learned queries",
+        "It concatenates every frame's tokens without compression",
+        "It relies only on time-aligned M-RoPE positions",
+        "It processes each frame with a separate LLM"
+      ],
+      "correct": 0,
+      "explanation": "Video-LLaMA's Video Q-former cross-attends over all 16 frames and outputs 32 learned query tokens for the LLM."
+    },
+    {
+      "stage": "post",
+      "question": "Which benchmark specifically stresses fine-grained before and after temporal reasoning?",
+      "options": [
+        "EgoSchema",
+        "TempCompass",
+        "Video-MMMU",
+        "VideoMME"
+      ],
+      "correct": 1,
+      "explanation": "TempCompass is described as the benchmark centered on fine-grained temporal reasoning such as before and after questions."
+    }
+  ]
+}

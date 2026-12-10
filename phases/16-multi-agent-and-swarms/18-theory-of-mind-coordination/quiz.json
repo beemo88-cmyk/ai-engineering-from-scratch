@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is first-order Theory of Mind for an LLM agent?",
+      "options": [
+        "Modeling another agent's beliefs about facts",
+        "Acting only on the agent's own direct observations",
+        "Storing a transcript of every message in shared memory",
+        "Modeling what another agent believes a third agent believes"
+      ],
+      "correct": 3,
+      "explanation": "First-order ToM is a model of each other agent's beliefs, as in Alice believes X. Second-order adds recursion: Alice believes that Bob believes X."
+    },
+    {
+      "stage": "pre",
+      "question": "In the Sally-Anne false-belief test, where does a child with first-order ToM say Sally will look?",
+      "options": [
+        "Basket B, because that is where the marble actually is",
+        "Basket A, because Sally believes the marble is still there",
+        "Wherever Anne tells Sally to look after she returns",
+        "Neither basket, because Sally has no belief about the marble"
+      ],
+      "correct": 1,
+      "explanation": "The test distinguishes reality from belief. A child with first-order ToM tracks Sally's false belief rather than the actual location."
+    },
+    {
+      "stage": "post",
+      "question": "What was Riedl's central finding about emergent coordination?",
+      "options": [
+        "Coordination emerged reliably in every prompt condition once the model was large enough",
+        "Coordination was strongest when agents were given no information about each other",
+        "Only the ToM-prompt condition produced identity-linked differentiation and goal-directed complementarity",
+        "Statistical controls made no difference because the effect was obvious by inspection"
+      ],
+      "correct": 1,
+      "explanation": "Riedl measured population-scale coordination and found the effect was prompt-conditional and model-dependent, not free. Lower-capacity models showed only spurious emergence."
+    },
+    {
+      "stage": "post",
+      "question": "What does the lesson call the coordination illusion?",
+      "options": [
+        "The tendency of large models to coordinate better than small models without prompting",
+        "A measurement artifact caused by logging fewer turns than the simulation ran",
+        "Coordination that only appears after agents exchange a signed protocol handshake",
+        "Coordination that comes from prompts saying work together, observer bias, or selected successful runs"
+      ],
+      "correct": 3,
+      "explanation": "Without statistical controls, demos can look coordinated because coordination was baked into the prompt, because observers expect it, or because only successful runs were reported."
+    },
+    {
+      "stage": "post",
+      "question": "Why does long-horizon planning degrade a ToM agent's coordination?",
+      "options": [
+        "Second-order ToM requires more tokens than the model's output limit allows",
+        "Other agents stop acting after a fixed number of turns in the simulator",
+        "Context limits blur whose belief is whose, and hallucination adds false beliefs",
+        "The agent eventually runs out of candidate actions to enumerate each turn"
+      ],
+      "correct": 0,
+      "explanation": "Li et al. document identity-belief binding errors and compounding hallucinated beliefs. Explicit structured ToM state and shorter chains are mitigations."
+    }
+  ]
+}

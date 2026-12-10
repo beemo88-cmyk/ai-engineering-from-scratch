@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does FID measure?",
+      "options": [
+        "The accuracy of a classifier on generated images",
+        "Distance between real and generated feature distributions",
+        "The cosine similarity between image and prompt",
+        "How fast a model generates a batch of samples"
+      ],
+      "correct": 1,
+      "explanation": "FID fits Gaussians to real and generated Inception features and measures the Fréchet distance between them. Lower is better."
+    },
+    {
+      "stage": "pre",
+      "question": "What does CLIP score compare?",
+      "options": [
+        "Two generated images scored against each other",
+        "A prompt and an image in a shared embedding space",
+        "The FID scores of two different checkpoints",
+        "A model's training loss against a baseline loss"
+      ],
+      "correct": 1,
+      "explanation": "CLIP score is the cosine similarity between the image embedding and the prompt's text embedding. Higher means better prompt adherence."
+    },
+    {
+      "stage": "post",
+      "question": "Why is FID unreliable when N is small, such as 1000?",
+      "options": [
+        "Generated images lose their colour at small N",
+        "Covariance is underestimated, giving a falsely low FID",
+        "Inception features become exactly zero at small N",
+        "The CLIP text encoder stops producing embeddings"
+      ],
+      "correct": 1,
+      "explanation": "Small N underestimates the covariance, which biases FID downward. The lesson advises at least 10,000 samples."
+    },
+    {
+      "stage": "post",
+      "question": "Why can CLIP score be inflated by prompt tricks?",
+      "options": [
+        "Stock phrases raise similarity without better text binding",
+        "CLIP ignores the text and only looks at the image",
+        "Longer prompts always produce higher CLIP scores",
+        "CLIP score counts the number of pixels in the image"
+      ],
+      "correct": 0,
+      "explanation": "Adding phrases like masterpiece raises CLIP similarity without improving image-text binding. The lesson calls this prompt gaming."
+    },
+    {
+      "stage": "post",
+      "question": "Why compare FID only at matched image resolution?",
+      "options": [
+        "Higher resolution always lowers FID automatically",
+        "FID is undefined for images below 512 pixels",
+        "Resolution changes the number of prompts needed",
+        "Inception's resize changes the feature distribution"
+      ],
+      "correct": 3,
+      "explanation": "Inception resizes inputs to its own resolution, and the resize changes the feature distribution. FID is only comparable at matched resolution."
+    }
+  ]
+}

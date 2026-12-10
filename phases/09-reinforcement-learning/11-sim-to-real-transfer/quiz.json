@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the reality gap in sim-to-real transfer?",
+      "options": [
+        "The gap between two simulators' versions",
+        "Distribution shift between sim and real physics",
+        "The lag between training and deployment",
+        "The difference in GPU and CPU speed"
+      ],
+      "correct": 1,
+      "explanation": "The reality gap is the systematic difference between the simulator's distribution and the real robot's physics and sensing."
+    },
+    {
+      "stage": "pre",
+      "question": "What does domain randomization do during training?",
+      "options": [
+        "Randomizes the real robot's sensors",
+        "Trains only on the hardest sim variant",
+        "Randomizes sim parameters during training",
+        "Adds noise to the policy output only"
+      ],
+      "correct": 2,
+      "explanation": "It samples masses, friction, gains, and noise across episodes so the policy generalizes over the full span."
+    },
+    {
+      "stage": "post",
+      "question": "What happens if you randomize sim parameters too widely?",
+      "options": [
+        "Policy needs no safety shield",
+        "Policy overfits the training slip",
+        "Policy learns faster but brittle",
+        "Policy becomes overly cautious"
+      ],
+      "correct": 3,
+      "explanation": "Over-randomizing acts like too much regularization and produces a universal but timid policy that avoids the optimal path."
+    },
+    {
+      "stage": "post",
+      "question": "What limitation remains after system identification?",
+      "options": [
+        "It removes all need for randomization",
+        "Residual model error stays invisible",
+        "It requires no real robot access",
+        "It guarantees zero-shot transfer"
+      ],
+      "correct": 1,
+      "explanation": "System identification matches measured parameters, but small unidentified effects stay hidden and can still break deployment."
+    },
+    {
+      "stage": "post",
+      "question": "What is the purpose of the teacher-student setup?",
+      "options": [
+        "Replace simulation with real data",
+        "Remove the safety envelope",
+        "Train two policies that compete",
+        "Distill privileged state to the student"
+      ],
+      "correct": 3,
+      "explanation": "A teacher trained with privileged sim state is distilled into a student that sees only real-sensor observations."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the Shapley value used for in an agent economy?",
+      "options": [
+        "Setting the price of inference tokens from a central order book",
+        "Measuring the latency of each agent in a multi-agent pipeline",
+        "Binding an agent's identity to a decentralized identifier",
+        "Allocating credit by marginal contribution across coalitions"
+      ],
+      "correct": 3,
+      "explanation": "Shapley value is the unique credit allocation satisfying efficiency, symmetry, linearity, and null. It averages each agent's marginal contribution over orderings."
+    },
+    {
+      "stage": "pre",
+      "question": "How does a second-price auction decide the winner and the payment?",
+      "options": [
+        "The auctioneer picks a bid and pays that same bid amount",
+        "The lowest bidder wins and pays the average of all bids",
+        "The highest bidder wins and pays the second-highest bid",
+        "Every bidder pays their own bid and the task is split equally"
+      ],
+      "correct": 0,
+      "explanation": "Under second-price rules the winner pays the second-highest value, which makes truthful bidding the dominant strategy when aggregation is monotone."
+    },
+    {
+      "stage": "post",
+      "question": "Why does exact Shapley computation need sampling for larger teams?",
+      "options": [
+        "It requires one LLM call per agent, which exceeds the context window",
+        "It enumerates every ordering, which grows factorially for ten agents",
+        "It needs a live auction for each coalition, which adds payment latency",
+        "It depends on the reputation score, which changes after every task"
+      ],
+      "correct": 1,
+      "explanation": "Three agents have six orderings, but ten agents have 3.6 million. Production systems sample orderings rather than enumerate all permutations."
+    },
+    {
+      "stage": "post",
+      "question": "How do DIDs and reputation mitigate Sybil attacks?",
+      "options": [
+        "Reputation resets on every task, so a Sybil has no advantage to exploit",
+        "DIDs require a human sponsor, which prevents any operator from running many agents",
+        "Reputation is bound to a DID and accumulates over time, making forgery expensive",
+        "DIDs encrypt each agent's bids so fake agents cannot be created"
+      ],
+      "correct": 0,
+      "explanation": "DIDs slow Sybils but do not stop them. The real mitigation is the cost of forging accumulated reputation, which is expensive and can be slashed after failed verification."
+    },
+    {
+      "stage": "post",
+      "question": "In which setting does the lesson say agent economics mostly does not apply?",
+      "options": [
+        "A market where outputs can be independently verified before credit is paid",
+        "A closed corporate system where managers assign work and metrics stay internal",
+        "A long-horizon workflow where reputation has time to accumulate",
+        "An open network with heterogeneous operators and no central controller"
+      ],
+      "correct": 1,
+      "explanation": "The economics literature targets open networks with verifiable outputs and long horizons. Inside a company, simpler internal allocation replaces market mechanisms."
+    }
+  ]
+}

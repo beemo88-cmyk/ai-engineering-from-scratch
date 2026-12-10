@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What distinguishes a verifier from a critic in the four-role decomposition?",
+      "options": [
+        "The verifier runs a deterministic check and returns pass/fail with evidence",
+        "The verifier is an LLM that reviews the artifact for style and taste",
+        "The verifier replaces the executor whenever the executor fails a step",
+        "The verifier writes the plan that the executor later implements"
+      ],
+      "correct": 3,
+      "explanation": "Critics are subjective and often LLM-based. Verifiers are objective and code-based, using a test runner, type checker, or schema validator."
+    },
+    {
+      "stage": "pre",
+      "question": "What is ChatDev's communicative dehallucination?",
+      "options": [
+        "A judge agent deletes hallucinated text from the shared conversation",
+        "An agent asks the relevant role for a missing detail instead of inventing it",
+        "An agent rewrites its own prompt to remove any uncertain claims",
+        "An agent repeats the original request until another role answers it"
+      ],
+      "correct": 1,
+      "explanation": "The role prompt tells an executor that when it needs specific information it was not given, it should ask the relevant role by name before producing output."
+    },
+    {
+      "stage": "post",
+      "question": "Why does the lesson call the verifier the load-bearing role?",
+      "options": [
+        "The verifier runs first in the pipeline and decides which roles are spawned",
+        "The verifier has the largest context window and therefore sees the whole task",
+        "The verifier is the only role that can write code, so nothing ships without it",
+        "MAST traced failures to missing or broken checks, including a 21.3% verification gap"
+      ],
+      "correct": 1,
+      "explanation": "Cemri et al. found 21.3% of failures were verification gaps, and much of the rest involved a check that failed silently or never ran."
+    },
+    {
+      "stage": "post",
+      "question": "In the lesson's demo, how does the verifier catch what the critic misses?",
+      "options": [
+        "It compares the code to a style guide and flags every formatting issue",
+        "It runs the generated code against a test case, so an off-spec bug fails",
+        "It sends the artifact to a larger model for a second opinion",
+        "It asks the planner to rewrite the spec until the code matches the intent"
+      ],
+      "correct": 1,
+      "explanation": "The critic passes plausible but off-spec code. The verifier executes it against a test case and the failing test exposes the bug."
+    },
+    {
+      "stage": "post",
+      "question": "According to the ship checklist, in what order should critic and verifier run?",
+      "options": [
+        "Only one should run per revision, alternating on each loop",
+        "Critic first because it is cheap, then the slower verifier",
+        "Verifier first because only it can decide whether the design is sound",
+        "They must run simultaneously so neither can influence the other"
+      ],
+      "correct": 3,
+      "explanation": "The checklist runs the critic first to catch design issues cheaply, then the verifier to catch runtime bugs. Revision loops are capped at two rounds before escalation."
+    }
+  ]
+}

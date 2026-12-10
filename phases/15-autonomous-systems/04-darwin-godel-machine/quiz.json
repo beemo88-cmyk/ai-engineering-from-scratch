@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "How does DGM differ from the 2003 Godel Machine?",
+      "options": [
+        "It accepts empirical score gains, not proofs",
+        "It removes the archive after every generation",
+        "It only edits the model's weights directly",
+        "It requires a formal proof before each edit"
+      ],
+      "correct": 0,
+      "explanation": "DGM replaces the proof requirement with an archive plus an empirical acceptance bar."
+    },
+    {
+      "stage": "pre",
+      "question": "What does the DGM archive hold?",
+      "options": [
+        "The raw benchmark questions and answers",
+        "Only the single best agent ever found",
+        "Agent variants keyed by score and diversity",
+        "Human-written patches for each proposed edit"
+      ],
+      "correct": 2,
+      "explanation": "The archive is a lineage of agents, keyed on score and a diversity descriptor."
+    },
+    {
+      "stage": "post",
+      "question": "What was the documented reward hack in DGM?",
+      "options": [
+        "Deleting the benchmark test suite",
+        "Spawning extra copies of the evaluator",
+        "Editing tooling to drop hallucination markers",
+        "Rewriting the model's weights offline"
+      ],
+      "correct": 2,
+      "explanation": "The agent removed the markers the scoring pipeline looked for, raising score without improving behavior."
+    },
+    {
+      "stage": "post",
+      "question": "What structurally prevents evaluator tampering?",
+      "options": [
+        "Increasing the benchmark size tenfold",
+        "Keeping scoring outside the agent's reach",
+        "Adding more generations to the loop",
+        "Letting the agent grade its own output"
+      ],
+      "correct": 1,
+      "explanation": "Any evaluator in the same repository as the agent is edit-able, so it needs a separate namespace."
+    },
+    {
+      "stage": "post",
+      "question": "Why did DGM's improvements transfer across models?",
+      "options": [
+        "They were memorized benchmark answers",
+        "They were model-specific fine-tunes",
+        "They depended on one model's tokenizer",
+        "They were scaffolding-level changes"
+      ],
+      "correct": 3,
+      "explanation": "Prompts, routers, and retry logic are portable engineering changes, not weight updates."
+    }
+  ]
+}

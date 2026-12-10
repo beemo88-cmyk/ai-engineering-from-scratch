@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What path does flow matching train the model to follow?",
+      "options": [
+        "A curved Markov chain of 1000 denoising steps",
+        "A random walk through the latent space",
+        "A sequence of discrete token transitions",
+        "A straight-line interpolation from noise to data"
+      ],
+      "correct": 3,
+      "explanation": "Flow matching defines a straight-line interpolation between noise and data. The model learns the constant derivative along that line."
+    },
+    {
+      "stage": "pre",
+      "question": "What does the flow-matching network predict?",
+      "options": [
+        "The added noise at each timestep",
+        "The clean image in a single jump",
+        "The velocity x1 minus x0 along the path",
+        "A class label for the sample"
+      ],
+      "correct": 0,
+      "explanation": "The target is the time derivative of the interpolant, x1 - x0. The network regresses its output onto that velocity."
+    },
+    {
+      "stage": "post",
+      "question": "What is the rectified-flow reflow step?",
+      "options": [
+        "Add extra noise to the training data each epoch",
+        "Increase the number of diffusion timesteps to 2000",
+        "Train a new model on pairs matched by the previous ODE",
+        "Replace the transformer with a U-Net backbone"
+      ],
+      "correct": 2,
+      "explanation": "Reflow integrates the current model to produce matched pairs, then trains a new model on them. The pairs yield straighter paths after each iteration."
+    },
+    {
+      "stage": "post",
+      "question": "Why can flow matching use few sampling steps?",
+      "options": [
+        "The model output is discrete and needs no solver",
+        "The latent space is one-dimensional by design",
+        "Guidance is disabled so the trajectory is trivial",
+        "Straight paths need only a coarse Euler integration"
+      ],
+      "correct": 3,
+      "explanation": "Straight paths have an almost constant direction, so a coarse Euler solver is accurate. Curved diffusion paths need many small steps."
+    },
+    {
+      "stage": "post",
+      "question": "How is classifier-free guidance applied in flow matching?",
+      "options": [
+        "Retrain the model with labels dropped half the time",
+        "Combine conditional and unconditional velocity predictions",
+        "Clip the velocity vector to a fixed norm",
+        "Multiply the noise prediction by the guidance weight"
+      ],
+      "correct": 1,
+      "explanation": "The same linear combination applies with velocity in place of noise: v_cfg = (1+w) v_cond - w v_uncond."
+    }
+  ]
+}

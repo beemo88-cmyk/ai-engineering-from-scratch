@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "In a GAN, what does the discriminator learn to do?",
+      "options": [
+        "Compress real images into a small latent code",
+        "Score how likely a sample is to be real rather than fake",
+        "Predict the next pixel in raster scan order",
+        "Map a noise vector to a realistic-looking sample"
+      ],
+      "correct": 3,
+      "explanation": "The discriminator maps a sample to a real/fake score. The generator is the network that turns noise into samples."
+    },
+    {
+      "stage": "pre",
+      "question": "Why is the generator loss log(1 - D(G(z))) problematic?",
+      "options": [
+        "It saturates and gives near-zero gradient when D is confident",
+        "It is undefined when the discriminator outputs exactly 0.5",
+        "It requires labelled data for every generated sample",
+        "It rewards the generator for producing larger images"
+      ],
+      "correct": 1,
+      "explanation": "When D is confident that a fake is fake, log(1 - D(G(z))) approaches zero and its gradient vanishes. That leaves the generator unable to improve."
+    },
+    {
+      "stage": "post",
+      "question": "What is mode collapse?",
+      "options": [
+        "The generator produces only a few distinct outputs",
+        "The learning rate decays to zero during training",
+        "The batch norm statistics drift between batches",
+        "The discriminator memorizes the whole training set"
+      ],
+      "correct": 3,
+      "explanation": "In mode collapse the generator keeps producing a small set of outputs instead of covering the data distribution. The discriminator stops correcting modes it never sees as fakes."
+    },
+    {
+      "stage": "post",
+      "question": "If the discriminator reaches over 95% accuracy, what usually happens?",
+      "options": [
+        "The latent space becomes perfectly Gaussian",
+        "Training becomes stable and converges quickly",
+        "The generator starts producing sharper samples",
+        "The generator receives almost no useful gradient"
+      ],
+      "correct": 3,
+      "explanation": "A very strong discriminator makes its output confident, which saturates the generator's signal. The lesson suggests lowering D's learning rate or adding noise."
+    },
+    {
+      "stage": "post",
+      "question": "Why use the non-saturating loss -log D(G(z)) for the generator?",
+      "options": [
+        "It makes the discriminator's job easier to learn",
+        "It blows up when D is confident, giving a strong signal",
+        "It bounds the generator loss between zero and one",
+        "It removes the need to sample any noise vectors"
+      ],
+      "correct": 1,
+      "explanation": "The non-saturating loss grows when D is confident, so the generator still receives a useful gradient. The original form saturates in exactly that case."
+    }
+  ]
+}

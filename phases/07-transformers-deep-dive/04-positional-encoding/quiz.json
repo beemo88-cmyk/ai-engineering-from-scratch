@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why must a transformer be given positional information?",
+      "options": [
+        "Because attention itself is permutation-invariant over its inputs",
+        "Because layer normalization removes all order cues from the input",
+        "Because the value projection mixes tokens in a fixed random order",
+        "Because the softmax over scores collapses equal input rows together"
+      ],
+      "correct": 0,
+      "explanation": "Attention is computed from pairwise similarities only. Shuffle the input rows and the output rows shuffle the same way, so order must be injected some other way."
+    },
+    {
+      "stage": "pre",
+      "question": "What does RoPE rotate, and by what angle?",
+      "options": [
+        "Q and K vectors, by an angle proportional to position",
+        "The value vectors, by an angle derived from the key position",
+        "The token embeddings, by a fixed angle shared by all positions",
+        "The attention scores, by a learned scalar for each head"
+      ],
+      "correct": 0,
+      "explanation": "RoPE rotates the query and key vectors, not the embeddings or scores. Each dimension pair gets a different frequency, so the rotation pattern encodes position."
+    },
+    {
+      "stage": "post",
+      "question": "What does the RoPE dot product between a query at m and a key at n depend on?",
+      "options": [
+        "The relative distance m minus n, not the absolute positions",
+        "Only the absolute position of the query, m, and never on n",
+        "The sum m plus n, so longer contexts rotate faster",
+        "The head index, since each head uses its own frequency set"
+      ],
+      "correct": 0,
+      "explanation": "Applying the same rotation to Q at m and K at n leaves a cos((m-n) * theta) factor in the dot product. The score therefore depends only on the relative gap."
+    },
+    {
+      "stage": "post",
+      "question": "How does ALiBi inject position into attention?",
+      "options": [
+        "It adds sinusoidal codes to the token embeddings before layer one",
+        "It rotates the query and key vectors by a position-scaled angle",
+        "It learns a lookup table of one vector per position index",
+        "It subtracts a head-specific slope times the token distance"
+      ],
+      "correct": 3,
+      "explanation": "ALiBi skips embeddings entirely. It adds a per-head linear penalty based on distance to the attention scores, which gives it strong length extrapolation."
+    },
+    {
+      "stage": "post",
+      "question": "Which scheme does the lesson call historical because it extrapolates poorly?",
+      "options": [
+        "RoPE with YaRN scaling, which needs a fine-tuning stage",
+        "RoPE with a rescaled base, which drifts on very long inputs",
+        "Absolute sinusoidal encoding, which has no signal past max_len",
+        "ALiBi, which degrades past its trained window on retrieval"
+      ],
+      "correct": 2,
+      "explanation": "Sinusoidal absolute encoding is precomputed only up to max_len. Nothing tells the model what position 2048 should look like when it only saw positions 0 to 2047."
+    }
+  ]
+}

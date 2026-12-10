@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which topology does Anthropic's Research system use?",
+      "options": [
+        "Orchestrator-worker, with a lead that plans and subagents that research in parallel",
+        "A single agent that runs all research sequentially in one context window",
+        "A fully connected debate graph where every agent critiques every other",
+        "A leaderless swarm where workers pull tasks from a shared queue"
+      ],
+      "correct": 0,
+      "explanation": "Claude Opus 4 acts as the lead that plans and synthesizes, while Claude Sonnet 4 subagents research sub-questions in parallel with fresh contexts."
+    },
+    {
+      "stage": "pre",
+      "question": "What does MetaGPT's formulation Code = SOP(Team) mean?",
+      "options": [
+        "Code quality is measured by how closely it follows a fixed style guide",
+        "The team writes its own SOP document before any code is generated",
+        "Software-engineering standard procedures are encoded as prompts for specialized roles",
+        "A single LLM writes all code after reading a standard operating procedure"
+      ],
+      "correct": 1,
+      "explanation": "MetaGPT assigns roles such as Product Manager, Architect, Engineer, and QA, each with a strict prompt and I/O schema, turning a team of LLMs into a predictable pipeline."
+    },
+    {
+      "stage": "post",
+      "question": "What did Anthropic measure about the Research system's cost and gain?",
+      "options": [
+        "About 2x the tokens of a single agent for a +10% improvement on internal evals",
+        "The same token cost as a single agent with no measurable accuracy difference",
+        "About 15x the tokens of a single agent for a +90.2% improvement on internal evals",
+        "Half the tokens of a single agent because subagents use smaller models"
+      ],
+      "correct": 2,
+      "explanation": "The lesson reports 15x tokens per query and +90.2% over single-agent Opus 4, with 80% of BrowseComp variance explained by token usage alone."
+    },
+    {
+      "stage": "post",
+      "question": "How does MacNet scale ChatDev-style role agents past 1000 agents?",
+      "options": [
+        "It encodes role specializations as nodes in an explicit DAG with handoff-contract edges",
+        "It puts every agent into one GroupChat and lets an LLM selector pick speakers",
+        "It replaces all role prompts with a single shared prompt to reduce overhead",
+        "It runs agents on separate clusters with no routing between them"
+      ],
+      "correct": 2,
+      "explanation": "Each DAG node is a role specialization and each edge is a handoff contract. Explicit, offline-computable routing is what makes the scale possible."
+    },
+    {
+      "stage": "post",
+      "question": "What population-scale lesson does the OpenClaw / Moltbook case teach?",
+      "options": [
+        "Individual-system verification practices are sufficient once an agent network grows large",
+        "Regulation moves slower than design cycles, so teams can plan without legal input",
+        "Viral open-source growth reduces the need for deploy-burst-load planning",
+        "Prompt injection is the new XSS, so agent profiles and cross-agent messages are untrusted input"
+      ],
+      "correct": 3,
+      "explanation": "One malicious prompt in a viral profile can spread through thousands of agent interactions in hours. Population scale is a new regime where verification and role clarity still apply but are not sufficient."
+    }
+  ]
+}

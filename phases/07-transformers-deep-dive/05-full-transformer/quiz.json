@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does a residual connection contribute to a deep transformer stack?",
+      "options": [
+        "It masks future positions so the block stays causal during training",
+        "It doubles the parameter count to give each layer more capacity",
+        "It normalizes the sublayer output before it rejoins the stream",
+        "It carries the input forward so gradients can flow through depth"
+      ],
+      "correct": 3,
+      "explanation": "The residual path x + sublayer(x) gives gradients a direct route back through the stack. Without it, gradients vanish past roughly six layers."
+    },
+    {
+      "stage": "pre",
+      "question": "In cross-attention, where do queries, keys and values come from?",
+      "options": [
+        "Queries from the decoder, keys and values from the encoder",
+        "Queries, keys and values all come from the encoder output",
+        "Queries and keys come from the decoder, values from the encoder",
+        "Queries from the encoder, keys and values from the decoder"
+      ],
+      "correct": 0,
+      "explanation": "The decoder supplies the queries and the encoder output supplies keys and values. This is the only place encoder information enters the decoder."
+    },
+    {
+      "stage": "post",
+      "question": "Which ordering describes pre-norm?",
+      "options": [
+        "Normalize the input, run the sublayer, then add the residual",
+        "Normalize once after the whole block, then add the residual",
+        "Normalize the input and the output, skipping the residual add",
+        "Add the sublayer output to the input, then normalize the sum"
+      ],
+      "correct": 0,
+      "explanation": "Pre-norm is x + sublayer(LN(x)): the normalization sits before the sublayer. It is the modern default because it trains deeply without careful warmup."
+    },
+    {
+      "stage": "post",
+      "question": "What does RMSNorm drop compared with LayerNorm?",
+      "options": [
+        "The learnable scale, leaving only a fixed unit normalization",
+        "The mean-centering step, dividing only by the root mean square",
+        "The variance estimate, normalizing by the raw input magnitude",
+        "The residual add, applying normalization after the skip path"
+      ],
+      "correct": 1,
+      "explanation": "RMSNorm divides by the root mean square and skips the mean subtraction. That removes one operation and is empirically at least as stable."
+    },
+    {
+      "stage": "post",
+      "question": "Why does a SwiGLU feed-forward block use an expansion ratio near 2.6 instead of 4?",
+      "options": [
+        "It drops the output projection, which frees capacity for width",
+        "Its activation saturates sooner, so a narrow hidden layer suffices",
+        "It uses three weight matrices, so a smaller ratio matches total params",
+        "It shares weights with attention, so the FFN can stay smaller"
+      ],
+      "correct": 2,
+      "explanation": "SwiGLU has three matrices rather than two. Dropping the ratio to about 2.6 keeps the total parameter count comparable to a 4x ReLU FFN."
+    }
+  ]
+}

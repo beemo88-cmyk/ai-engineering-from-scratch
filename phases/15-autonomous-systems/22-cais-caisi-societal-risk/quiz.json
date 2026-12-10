@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which CAIS risk covers a lab's safety culture?",
+      "options": [
+        "Organizational risk",
+        "Malicious use",
+        "AI races",
+        "Rogue AIs"
+      ],
+      "correct": 0,
+      "explanation": "Organizational risk covers safety culture, audit rigor, layered defenses, and information security."
+    },
+    {
+      "stage": "pre",
+      "question": "What is CAISSI?",
+      "options": [
+        "A San Francisco non-profit founded in 2022",
+        "An independent evaluator like METR",
+        "A California state regulation",
+        "A NIST center for standards and evaluation"
+      ],
+      "correct": 3,
+      "explanation": "It runs voluntary lab agreements and unclassified capability evaluations, and was called CAISI until 2026."
+    },
+    {
+      "stage": "post",
+      "question": "Why is organizational risk the most actionable category?",
+      "options": [
+        "It removes the need for audits",
+        "It is the layer practitioners directly control",
+        "It is the only risk in the whole framework",
+        "It is enforced by federal law"
+      ],
+      "correct": 1,
+      "explanation": "Safety culture, audit, defenses, and infosec decide whether controls are real or checklist items."
+    },
+    {
+      "stage": "post",
+      "question": "What would SB-53 be if signed?",
+      "options": [
+        "A federal AI safety agency with rulemaking power",
+        "A voluntary lab agreement",
+        "The first US state catastrophic-risk law",
+        "An international treaty on AI"
+      ],
+      "correct": 2,
+      "explanation": "The California bill addresses frontier-model catastrophic risk at state level."
+    },
+    {
+      "stage": "post",
+      "question": "What does the phase's final synthesis say?",
+      "options": [
+        "Defense in depth beats any single layer",
+        "Lab policies alone close the risk",
+        "One strong regulator is sufficient",
+        "External evals remove the need for controls"
+      ],
+      "correct": 0,
+      "explanation": "Labs, evaluators, civil society, government, and practitioners each supply one layer."
+    }
+  ]
+}

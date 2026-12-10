@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What API shape do routing gateways expose to clients?",
+      "options": [
+        "An OpenAI-compatible API",
+        "A GraphQL endpoint",
+        "A provider-specific native API",
+        "A gRPC-only interface"
+      ],
+      "correct": 0,
+      "explanation": "Gateways accept the OpenAI request shape and translate it to any backend. The client keeps calling one endpoint such as /v1/chat/completions."
+    },
+    {
+      "stage": "pre",
+      "question": "Why use a model alias instead of a pinned model id?",
+      "options": [
+        "It disables the fallback chain entirely",
+        "It makes every request cheaper to run",
+        "It lets the gateway swap models server-side",
+        "It removes the need for any retries"
+      ],
+      "correct": 2,
+      "explanation": "Your code names an alias, and the gateway maps it to a concrete model. A new generation becomes a server-side change with no client edits."
+    },
+    {
+      "stage": "post",
+      "question": "In a static-priority fallback chain, which provider is tried after the primary fails?",
+      "options": [
+        "A random provider",
+        "The cheapest provider",
+        "The primary again",
+        "The next entry in the list"
+      ],
+      "correct": 3,
+      "explanation": "Static priority tries the list in order and falls back on error. Retries count against a budget so cascades do not explode cost."
+    },
+    {
+      "stage": "post",
+      "question": "What is the cache key in semantic caching?",
+      "options": [
+        "The provider name",
+        "The user's API key",
+        "An embedding of the prompt",
+        "The exact prompt string"
+      ],
+      "correct": 2,
+      "explanation": "Keys are embedding-based, so near-identical prompts share a cache slot. The lesson reports 30 to 60 percent savings on repeated agent loops."
+    },
+    {
+      "stage": "post",
+      "question": "Which gateway best fits a team that wants self-hosted data sovereignty?",
+      "options": [
+        "LiteLLM, because it is self-hosted",
+        "OpenRouter, because it is managed",
+        "None, because gateways cannot self-host",
+        "Portkey, because it is SaaS only"
+      ],
+      "correct": 0,
+      "explanation": "LiteLLM is the open-source, self-hosted option, which suits teams with an SRE function that want full control. OpenRouter suits rapid prototyping with no infrastructure."
+    }
+  ]
+}

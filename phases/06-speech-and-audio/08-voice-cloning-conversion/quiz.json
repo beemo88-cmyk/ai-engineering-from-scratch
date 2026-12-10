@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the difference between voice cloning and voice conversion?",
+      "options": [
+        "Cloning maps text to a voice; conversion rewrites speech",
+        "Cloning only works on English; conversion is multilingual",
+        "Both require 30 minutes of target audio",
+        "Cloning rewrites speech; conversion maps text to a voice"
+      ],
+      "correct": 0,
+      "explanation": "Cloning is TTS-side: text plus a reference voice produces audio in that voice. Conversion is speech-side: source audio is rewritten into another speaker's voice while keeping the words."
+    },
+    {
+      "stage": "pre",
+      "question": "What three factors do cloning and conversion separate and recombine?",
+      "options": [
+        "Pitch, loudness, and sample rate",
+        "Phonemes, graphemes, and morphemes",
+        "Content, speaker identity, and prosody",
+        "Tokens, codebooks, and frames"
+      ],
+      "correct": 2,
+      "explanation": "Both tasks factor a waveform into content, speaker, and prosody. They then combine content from the source with speaker identity from the target."
+    },
+    {
+      "stage": "post",
+      "question": "What does zero-shot cloning require?",
+      "options": [
+        "Word-level aligned transcripts for the target voice",
+        "A 5-minute recording and an hour of fine-tuning",
+        "A GAN discriminator trained on the target speaker",
+        "A pretrained model plus a short reference clip"
+      ],
+      "correct": 3,
+      "explanation": "A pretrained multi-speaker model maps a short reference clip to a speaker embedding. No training on the target speaker is needed."
+    },
+    {
+      "stage": "post",
+      "question": "How does KNN-VC perform voice conversion?",
+      "options": [
+        "Applies a pitch shift to match the target speaker",
+        "Trains a small autoencoder on the target speaker",
+        "Runs ASR and then re-synthesizes the transcript",
+        "Replaces each source frame with its nearest target frame"
+      ],
+      "correct": 3,
+      "explanation": "KNN-VC extracts per-frame WavLM embeddings for the source and a target pool. Each source frame is replaced by its nearest neighbor from the pool."
+    },
+    {
+      "stage": "post",
+      "question": "What does an audio watermark contribute to a cloning pipeline?",
+      "options": [
+        "Embeds an inaudible ID that survives re-encoding",
+        "Adds an audible beep at the start of each clip",
+        "Signs a manifest but leaves the audio untouched",
+        "Encrypts the audio so only the owner can play it"
+      ],
+      "correct": 0,
+      "explanation": "A watermark embeds an imperceptible payload such as a consent ID. The lesson notes it survives re-encoding, streaming, and common edits."
+    }
+  ]
+}

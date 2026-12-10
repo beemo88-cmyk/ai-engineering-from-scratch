@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does the AI R&D-4 threshold describe?",
+      "options": [
+        "The number of GPUs used in training",
+        "A benchmark for code completion",
+        "The model's maximum context length",
+        "Automating substantial AI research cheaply"
+      ],
+      "correct": 3,
+      "explanation": "Crossing it requires publishing an affirmative case on misalignment risks and mitigations."
+    },
+    {
+      "stage": "pre",
+      "question": "What happened to the pause commitment in v3.0?",
+      "options": [
+        "A new pause was added for all models",
+        "The policy banned all deployment",
+        "The explicit pause commitment was removed",
+        "Pausing became automatic at thresholds"
+      ],
+      "correct": 2,
+      "explanation": "Analysts called the removal the sharpest regression in the new document."
+    },
+    {
+      "stage": "post",
+      "question": "What is the two-tier mitigation structure?",
+      "options": [
+        "Unilateral actions vs industry recommendations",
+        "Training-time commitments versus deployment-time commitments",
+        "Open weights vs closed weights",
+        "Public tier vs private tier"
+      ],
+      "correct": 0,
+      "explanation": "Only the unilateral column is Anthropic's promise; the other is policy advocacy."
+    },
+    {
+      "stage": "post",
+      "question": "How did SaferAI's rating change?",
+      "options": [
+        "1.0 up to 2.2",
+        "2.2 down to 1.9",
+        "1.9 up to 2.2",
+        "4.0 down to 2.2"
+      ],
+      "correct": 1,
+      "explanation": "The downgrade moved Anthropic into SaferAI's weak RSP category."
+    },
+    {
+      "stage": "post",
+      "question": "What are Frontier Safety Roadmaps and Risk Reports?",
+      "options": [
+        "One-off deliverables for each model",
+        "Internal documents that are never published",
+        "Replacements for the RSP itself",
+        "Standing documents on a declared cadence"
+      ],
+      "correct": 3,
+      "explanation": "v3.0 elevated both to standing public artifacts updated on a schedule."
+    }
+  ]
+}

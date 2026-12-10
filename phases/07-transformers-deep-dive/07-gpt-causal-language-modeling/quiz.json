@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does the causal mask do to attention scores?",
+      "options": [
+        "It zeroes the diagonal so a token cannot attend to itself",
+        "It scales every score by the position index before softmax",
+        "It sets scores above the diagonal to -infinity before softmax",
+        "It removes padding positions from the key and value matrices"
+      ],
+      "correct": 2,
+      "explanation": "The upper triangle of the score matrix becomes -infinity, so after softmax those positions have zero weight. Each position can attend only to itself and earlier positions."
+    },
+    {
+      "stage": "pre",
+      "question": "Why is GPT training parallel while generation is serial?",
+      "options": [
+        "Training skips the causal mask, and inference applies it per step",
+        "Training uses a smaller model, and inference switches to the full one",
+        "Training uses no softmax, while generation needs normalized outputs",
+        "Training scores all positions at once; generation feeds tokens back"
+      ],
+      "correct": 3,
+      "explanation": "One forward pass over a sequence yields N next-token predictions at once because of the mask. Generation has no future tokens yet, so each output must be fed back as input."
+    },
+    {
+      "stage": "post",
+      "question": "For tokens [t1, t2, t3, t4], what are the shift-by-one input and targets?",
+      "options": [
+        "Input [t2, t3, t4] with targets [t1, t2, t3]",
+        "Input [t1, t2, t3, t4] with targets [t1, t2, t3, t4]",
+        "Input [t1, t2, t3] with targets [t1, t2, t3]",
+        "Input [t1, t2, t3] with targets [t2, t3, t4]"
+      ],
+      "correct": 3,
+      "explanation": "Each position predicts the token that follows it. Dropping the last token from the input and the first from the targets lines the two sequences up for cross-entropy."
+    },
+    {
+      "stage": "post",
+      "question": "How does min-p truncate the sampling distribution?",
+      "options": [
+        "It keeps the smallest set of tokens whose probabilities sum to p",
+        "It keeps the top k tokens, where k is derived from p each step",
+        "It divides the logits by p, then samples from the softened result",
+        "It keeps tokens whose probability exceeds p times the max probability"
+      ],
+      "correct": 3,
+      "explanation": "Min-p compares each token against a fraction of the largest probability. The cutoff therefore adapts to how sharp or flat the distribution is at that step."
+    },
+    {
+      "stage": "post",
+      "question": "Why does the mask use -infinity rather than a large negative number?",
+      "options": [
+        "Because softmax subtracts the max, so any large negative value cancels",
+        "Because exp(-infinity) is exactly zero, so future weight is exactly zero",
+        "Because the GPU cannot represent large negative floats in fp16",
+        "Because -infinity keeps the score matrix in a lower precision format"
+      ],
+      "correct": 1,
+      "explanation": "Causality needs exact zeros, not small weights. exp(-infinity) is exactly zero, so masked positions contribute nothing to the softmax denominator or the output."
+    }
+  ]
+}

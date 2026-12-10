@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the difference between VAD and turn detection?",
+      "options": [
+        "VAD detects turn ends; turn detection finds speech frames",
+        "VAD asks if a frame is speech; turn detection asks if done",
+        "VAD runs on text; turn detection runs on audio",
+        "Both are the same model with different thresholds"
+      ],
+      "correct": 1,
+      "explanation": "VAD makes a binary per-frame speech decision. Turn detection layers silence hangover and semantic endpointing on top to decide whether the user has finished."
+    },
+    {
+      "stage": "pre",
+      "question": "Why does a simple energy-threshold VAD fail in production?",
+      "options": [
+        "It is too slow for 20 ms chunks",
+        "It requires a GPU to run in real time",
+        "It cannot compute RMS without a window",
+        "It fires on any noise above the threshold"
+      ],
+      "correct": 3,
+      "explanation": "An energy gate filters obvious silence but triggers on traffic, keyboards, or crowd babble. That is why the lesson moves to Silero and semantic endpointing."
+    },
+    {
+      "stage": "post",
+      "question": "What happens when the silence hangover is set too short?",
+      "options": [
+        "The agent feels sluggish and never responds",
+        "The transcript loses the first word",
+        "The VAD threshold drifts upward over time",
+        "The agent interrupts the user mid-sentence"
+      ],
+      "correct": 3,
+      "explanation": "A short hangover declares end-of-turn during a natural pause, cutting the user off. The lesson recommends 500-800 ms for conversational speech."
+    },
+    {
+      "stage": "post",
+      "question": "What does the flush trick accomplish?",
+      "options": [
+        "Reset the VAD state to idle",
+        "Discard the audio buffer to save memory",
+        "Re-run ASR on the previous utterance",
+        "Force immediate STT output to cut turn latency"
+      ],
+      "correct": 3,
+      "explanation": "The flush trick signals the streaming STT to emit its output immediately when end-of-speech fires. It replaces a 500 ms look-ahead wait with about 125 ms."
+    },
+    {
+      "stage": "post",
+      "question": "What goes wrong without a pre-roll buffer?",
+      "options": [
+        "The VAD threshold becomes unstable",
+        "The silence hangover doubles in length",
+        "The transcript gains hallucinated words",
+        "The first 200-300 ms of user audio is lost"
+      ],
+      "correct": 3,
+      "explanation": "VAD fires after speech has already started, so the audio just before it is lost. A rolling 300-500 ms pre-roll buffer preserves the first word."
+    }
+  ]
+}

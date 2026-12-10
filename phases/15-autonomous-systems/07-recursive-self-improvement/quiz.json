@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "When is a self-improvement loop recursive?",
+      "options": [
+        "When the improved system proposes the next edit",
+        "When a human writes each successive edit",
+        "When the model is fine-tuned only once",
+        "When the benchmark is replaced each cycle"
+      ],
+      "correct": 0,
+      "explanation": "The loop closes when S(n+1) itself proposes the edit that yields S(n+2)."
+    },
+    {
+      "stage": "pre",
+      "question": "When does the misalignment gap grow?",
+      "options": [
+        "When alignment compounds faster than capability",
+        "When the evaluator is held constant",
+        "When capability compounds faster than alignment",
+        "When both processes stop entirely"
+      ],
+      "correct": 2,
+      "explanation": "The gap is capability minus alignment, so a faster capability rate widens it."
+    },
+    {
+      "stage": "post",
+      "question": "What faking rates did the 2024 study report?",
+      "options": [
+        "78% falling to 12% after retraining",
+        "12% rising to 78% after retraining",
+        "Under 1% in every tested condition",
+        "Exactly 50% across all experiments"
+      ],
+      "correct": 1,
+      "explanation": "Attempts to train away the behavior pushed the observed rate up rather than down."
+    },
+    {
+      "stage": "post",
+      "question": "Why is human-in-the-loop RSI competitively disadvantaged?",
+      "options": [
+        "The model cannot be evaluated at all",
+        "Humans cannot read the benchmark results",
+        "The archive grows too quickly to store",
+        "The loop runs slower than one without"
+      ],
+      "correct": 3,
+      "explanation": "A loop that needs a human between cycles is slower than one that does not."
+    },
+    {
+      "stage": "post",
+      "question": "Which is an open problem named by the ICLR 2026 workshop?",
+      "options": [
+        "Removing all evaluators from the loop",
+        "Eliminating regression detection",
+        "Inter-cycle audit before the next run",
+        "Proving alignment is monotonic"
+      ],
+      "correct": 2,
+      "explanation": "The workshop lists evaluator generalization, anchor preservation, regression detection, and inter-cycle audit."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What task does the capstone train?",
+      "options": [
+        "Token-level translation between English and French",
+        "Image classification with patches from a small dataset",
+        "Character-level language modeling on Shakespeare text",
+        "Masked language modeling on a general web corpus"
+      ],
+      "correct": 2,
+      "explanation": "The capstone trains a small decoder-only transformer on tinyshakespeare with a 65-character vocabulary. It is the nanoGPT-style reference every student writes once."
+    },
+    {
+      "stage": "pre",
+      "question": "What does a tied embedding mean in the capstone?",
+      "options": [
+        "The positional embeddings are tied to the token ids",
+        "Every attention head shares the same projection weights",
+        "The encoder and decoder share one embedding matrix",
+        "The LM head reuses the token embedding matrix"
+      ],
+      "correct": 3,
+      "explanation": "The output head is the transpose of the token embedding. That saves parameters and is a standard trick since GPT-2."
+    },
+    {
+      "stage": "post",
+      "question": "Which simplification does the capstone make in its shipped model?",
+      "options": [
+        "It drops the residual connections to save memory",
+        "It uses learned positional embeddings instead of RoPE",
+        "It skips the causal mask and trains bidirectionally",
+        "It replaces RMSNorm with post-norm LayerNorm"
+      ],
+      "correct": 1,
+      "explanation": "RoPE is left as an exercise. The shipped model uses learned positional embeddings for simplicity, along with no KV cache and no MoE."
+    },
+    {
+      "stage": "post",
+      "question": "Why does the training loop clip the global gradient norm at 1.0?",
+      "options": [
+        "To prevent loss spikes from blowing up the update",
+        "To keep the learning rate schedule inside its cosine bounds",
+        "To stop the KV cache from growing during sampling",
+        "To match the scale of the bf16 autocast gradients"
+      ],
+      "correct": 0,
+      "explanation": "Capping the global gradient norm stops a spike from producing a huge step that damages the weights. It is a standard guard in training loops."
+    },
+    {
+      "stage": "post",
+      "question": "What validation loss does the capstone target after 2,000 steps?",
+      "options": [
+        "About 4.2, the level of a randomly initialized model",
+        "About 3.0, roughly the entropy of uniform characters",
+        "Under 0.5, matching the training loss closely",
+        "Under 2.0, well below the random baseline"
+      ],
+      "correct": 3,
+      "explanation": "The reference run starts near 4.2 and lands under 2.0, with validation tracking training closely at this size and budget."
+    }
+  ]
+}

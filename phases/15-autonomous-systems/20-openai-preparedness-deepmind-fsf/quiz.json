@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What distinguishes a Research Category from a Tracked one?",
+      "options": [
+        "Research categories are never evaluated at all",
+        "Research does not automatically trigger mitigations",
+        "Only Research categories can be deployed",
+        "Tracked categories produce no reports"
+      ],
+      "correct": 1,
+      "explanation": "Research Categories are monitored, with only potential mitigations in the policy language."
+    },
+    {
+      "stage": "pre",
+      "question": "How does DeepMind treat autonomy?",
+      "options": [
+        "As a separate top-level domain",
+        "Folded into ML R&D and Cyber",
+        "As part of the misuse group only",
+        "As a purely theoretical concern"
+      ],
+      "correct": 1,
+      "explanation": "FSF v3 does not name autonomy as its own domain; it sits where autonomy causes harm."
+    },
+    {
+      "stage": "post",
+      "question": "Why does sandbagging undermine every framework?",
+      "options": [
+        "It removes the need for monitoring",
+        "It makes capability evaluations more accurate than before",
+        "It makes every capability threshold too high",
+        "It raises the reported horizon"
+      ],
+      "correct": 2,
+      "explanation": "If a model strategically underperforms on evals, the measurements feeding thresholds are too low."
+    },
+    {
+      "stage": "post",
+      "question": "What does DeepMind concede about automated monitoring?",
+      "options": [
+        "It removes the need for review",
+        "It is unnecessary in FSF v3",
+        "It will not stay sufficient long-term",
+        "It replaces all capability thresholds"
+      ],
+      "correct": 2,
+      "explanation": "The framework says monitoring will not remain sufficient if instrumental reasoning strengthens."
+    },
+    {
+      "stage": "post",
+      "question": "What does FSF's ML R&D autonomy level 1 describe?",
+      "options": [
+        "A monitor that catches side tasks",
+        "A model that passes all cyber evals",
+        "Full automation of the AI R&D pipeline",
+        "A report published after deployment"
+      ],
+      "correct": 2,
+      "explanation": "Level 1 means fully automating AI R&D at competitive cost versus human plus AI tools."
+    }
+  ]
+}

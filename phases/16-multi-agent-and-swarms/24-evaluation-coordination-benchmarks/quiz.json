@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does MultiAgentBench (MARBLE) evaluate?",
+      "options": [
+        "The token price of each model provider under different batch sizes",
+        "The raw inference latency of frontier models on a single coding task",
+        "Coordination topologies such as star, chain, tree, and graph, using milestone KPIs",
+        "The accuracy of medical diagnosis systems against rule-based baselines"
+      ],
+      "correct": 0,
+      "explanation": "MARBLE compares coordination topologies on research, coding, and planning tasks, and tracks partial progress through milestone-based metrics."
+    },
+    {
+      "stage": "pre",
+      "question": "Why was SWE-bench Pro created?",
+      "options": [
+        "To measure multimodal coordination rather than code-generation ability",
+        "To replace Verified with a larger set of easier problems for frontier models",
+        "To provide an uncontaminated reality check after Verified leaked into training data",
+        "To benchmark enterprise tool use, memory, and orchestration layers"
+      ],
+      "correct": 2,
+      "explanation": "Verified became partially contaminated by mid-2025, inflating scores. Pro uses later, held-out repositories; frontier models score about 23% on Pro versus 70%+ on Verified."
+    },
+    {
+      "stage": "post",
+      "question": "What uncomfortable result does COMMA report?",
+      "options": [
+        "Asymmetric information makes coordination easier because agents specialize",
+        "Multi-agent systems always beat single models when observations are multimodal",
+        "Random baselines are too strong to be useful and should be removed from benchmarks",
+        "Frontier models including GPT-4o barely beat a random collaboration baseline"
+      ],
+      "correct": 2,
+      "explanation": "COMMA tests multimodal, asymmetric-information coordination. The null result warns that multi-agent multimodal coordination is under-trained and should be measured, not assumed."
+    },
+    {
+      "stage": "post",
+      "question": "What does MedAgentBoard find about multi-agent versus single-LLM systems?",
+      "options": [
+        "Multi-agent dominates every category because task decomposition always helps",
+        "Single-LLM systems cannot perform diagnosis without a rule-based fallback",
+        "Report generation benefits most because coordination overhead is lowest there",
+        "Multi-agent does not dominate on most medical categories, and its advantage is narrow"
+      ],
+      "correct": 3,
+      "explanation": "Decomposition helps when subtasks are clearly separable, such as diagnosis plus treatment. It hurts when coordination overhead exceeds the specialization gain, as in report generation."
+    },
+    {
+      "stage": "post",
+      "question": "Which question belongs on the lesson's benchmark-claims checklist?",
+      "options": [
+        "Which benchmark and split, and was it released after the model's training cutoff?",
+        "Was the result announced at a conference before the paper was published?",
+        "How many GitHub stars does the paper's repository have?",
+        "Did the authors use the largest model that was available at the time?"
+      ],
+      "correct": 3,
+      "explanation": "The checklist asks about benchmark and split, contamination, baselines, statistical significance, task diversity, and cost disclosure."
+    }
+  ]
+}

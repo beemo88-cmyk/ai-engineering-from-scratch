@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does a needle-in-a-haystack test measure?",
+      "options": [
+        "Whether the tokenizer reconstructs pixels exactly",
+        "How many frames per second the model can encode",
+        "Whether it recalls a marker placed in a long context",
+        "How quickly the model trains on robot actions"
+      ],
+      "correct": 2,
+      "explanation": "A unique marker is inserted at a random point, and the test checks whether the model can retrieve it from the surrounding context."
+    },
+    {
+      "stage": "pre",
+      "question": "What does ring attention do to handle a long sequence?",
+      "options": [
+        "Distributes sequence chunks across devices in a ring",
+        "Drops half the tokens before attention",
+        "Retrieves only the relevant clips from storage",
+        "Compresses the sequence into one summary token"
+      ],
+      "correct": 0,
+      "explanation": "Each device holds a chunk and passes keys and values around a ring, so per-device memory scales with the chunk rather than the whole sequence."
+    },
+    {
+      "stage": "post",
+      "question": "What does token compression trade away for scalability?",
+      "options": [
+        "Exact recall at specific timestamps",
+        "The ability to process video at all",
+        "The language model's text reasoning skill",
+        "The ability to use rotary position encodings"
+      ],
+      "correct": 0,
+      "explanation": "Summary tokens shrink the context but can blur precise temporal detail, so the model knows the gist and sometimes misses exact frames."
+    },
+    {
+      "stage": "post",
+      "question": "How does VideoAgent answer a question about a long video?",
+      "options": [
+        "It feeds the full video to the model in one pass",
+        "It summarizes every frame into a single caption",
+        "It trains a new VLM on the video before answering",
+        "It has the LLM query a retrieval tool for relevant clips"
+      ],
+      "correct": 3,
+      "explanation": "VideoAgent treats the video as a database: the LLM plans retrieval, reads matching clips with a VLM, and composes the answer."
+    },
+    {
+      "stage": "post",
+      "question": "A 30-minute clip at 1 FPS with 81 tokens per frame produces how many tokens?",
+      "options": [
+        "291600",
+        "583200",
+        "145800",
+        "64800"
+      ],
+      "correct": 2,
+      "explanation": "1800 frames x 81 tokens = 145,800 tokens."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does the critic give the actor in actor-critic?",
+      "options": [
+        "A frozen copy of the policy network",
+        "A deterministic action selector",
+        "A low-variance baseline for the advantage",
+        "A replay buffer of past actions"
+      ],
+      "correct": 2,
+      "explanation": "The critic estimates V(s), which is subtracted from the return to form an advantage with the same expectation but lower variance."
+    },
+    {
+      "stage": "pre",
+      "question": "What does the advantage measure?",
+      "options": [
+        "The change in entropy per update",
+        "The total discounted reward of an episode",
+        "The probability of the greedy action",
+        "How much better an action is than average"
+      ],
+      "correct": 3,
+      "explanation": "The advantage A(s, a) = G - V(s), or a TD estimate of it, says whether an action beat the expected return."
+    },
+    {
+      "stage": "post",
+      "question": "In GAE, what do the two extreme values of lambda mean?",
+      "options": [
+        "Lambda has no effect on the estimator",
+        "Both endpoints equal the TD residual",
+        "Lambda zero is MC and lambda one is TD",
+        "Lambda zero is TD and lambda one is MC"
+      ],
+      "correct": 3,
+      "explanation": "GAE with lambda = 0 is the one-step TD residual; with lambda = 1 it is the full Monte Carlo advantage."
+    },
+    {
+      "stage": "post",
+      "question": "How do A2C and A3C differ in parallelism?",
+      "options": [
+        "A2C is synchronous and A3C is asynchronous",
+        "A2C uses replay and A3C does not",
+        "A3C is batched and A2C is threaded",
+        "Both require a target network"
+      ],
+      "correct": 0,
+      "explanation": "A2C batches parallel environments in one process. A3C runs worker threads that push gradients to a shared model asynchronously."
+    },
+    {
+      "stage": "post",
+      "question": "Why warm up the critic before trusting the actor gradient?",
+      "options": [
+        "A random critic gives an uninformative baseline",
+        "The actor cannot run before the replay buffer",
+        "The entropy bonus must decay first",
+        "A random critic makes the policy greedy"
+      ],
+      "correct": 0,
+      "explanation": "An untrained critic produces advantages close to noise, so the actor would be trained on noise until the critic improves."
+    }
+  ]
+}

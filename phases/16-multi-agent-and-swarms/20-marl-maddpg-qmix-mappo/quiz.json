@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does Centralized Training, Decentralized Execution mean?",
+      "options": [
+        "Train one central agent to control everyone, then split its policy after training",
+        "Train every agent independently, then give all of them the global state at runtime",
+        "Train with local observations only, then add a central critic during deployment",
+        "Train with global state and joint actions, then deploy each agent on its local observation"
+      ],
+      "correct": 0,
+      "explanation": "CTDE uses global information during training to reduce variance, while execution stays decentralized so each agent only calls its own local policy."
+    },
+    {
+      "stage": "pre",
+      "question": "What is the non-stationarity problem in multi-agent RL?",
+      "options": [
+        "Each agent's observation space grows as the episode gets longer",
+        "Each agent's environment changes as the other agents keep learning",
+        "The replay buffer becomes stale when the batch size changes",
+        "The reward signal is delayed until the end of every episode"
+      ],
+      "correct": 1,
+      "explanation": "Other agents' policies are part of each agent's environment. As they learn, the environment shifts, so single-agent convergence proofs no longer apply."
+    },
+    {
+      "stage": "post",
+      "question": "Why does QMIX's monotonic mixing let agents act decentrally?",
+      "options": [
+        "The mixer removes the need for any per-agent observation during training",
+        "The mixing network shares one Q value across every agent at execution time",
+        "Each agent's argmax over its own Q also maximizes the joint Q because the mixer is monotone",
+        "A central controller sends each agent its action after solving the joint argmax"
+      ],
+      "correct": 3,
+      "explanation": "Monotonicity means increasing any per-agent Q cannot lower Q_tot, so independent argmax choices compose into the joint argmax. That is the decentralized execution property."
+    },
+    {
+      "stage": "post",
+      "question": "What is MADDPG's main scaling failure mode?",
+      "options": [
+        "The value function must be centralized at execution time as well as training",
+        "The monotonicity constraint becomes impossible to satisfy past two agents",
+        "Each actor needs a copy of every other agent's replay buffer during training",
+        "Each critic's input includes all agents' observations and actions, so it grows with N"
+      ],
+      "correct": 3,
+      "explanation": "MADDPG's centralized critic sees the joint state and joint action. That is powerful for small teams but does not scale past roughly ten agents without approximations."
+    },
+    {
+      "stage": "post",
+      "question": "Why does the ship checklist say to start with MAPPO?",
+      "options": [
+        "It removes the need for per-agent observations because the value function is global",
+        "It is the only algorithm that supports competitive environments with mixed rewards",
+        "It is the established cooperative baseline and needs minimal tuning",
+        "It trains without a reward signal, which makes it cheaper than MADDPG or QMIX"
+      ],
+      "correct": 0,
+      "explanation": "Yu et al. found MAPPO matched or beat off-policy MARL across five benchmarks with stable, reproducible training. Reproducing it first saves weeks."
+    }
+  ]
+}

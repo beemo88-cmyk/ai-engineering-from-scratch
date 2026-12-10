@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the correct order of the seven assistant components?",
+      "options": [
+        "Mic, LLM, VAD, TTS, STT, playback",
+        "Mic, TTS, LLM, STT, playback, VAD",
+        "Mic, VAD, STT, LLM, TTS, playback",
+        "VAD, mic, TTS, LLM, STT, playback"
+      ],
+      "correct": 2,
+      "explanation": "Audio is captured, gated by VAD, transcribed, passed to the LLM with tools, streamed to TTS, and played. An interruption handler watches the whole loop."
+    },
+    {
+      "stage": "pre",
+      "question": "What is the capstone's latency target on a laptop CPU?",
+      "options": [
+        "First TTS audio within 2 seconds of end of utterance",
+        "First TTS audio within 100 ms of end of utterance",
+        "First TTS audio within 800 ms of end of utterance",
+        "Full response finished within 800 ms"
+      ],
+      "correct": 2,
+      "explanation": "The target is the first TTS audio byte within 800 ms of the user finishing. That is looser than a real-time native model but achievable on a laptop CPU."
+    },
+    {
+      "stage": "post",
+      "question": "The user's first word keeps getting clipped. What is the fix?",
+      "options": [
+        "Lower VAD start threshold and keep a pre-roll buffer",
+        "Disable VAD and transcribe the whole session",
+        "Remove the pre-roll buffer to reduce latency",
+        "Raise the VAD threshold to avoid false triggers"
+      ],
+      "correct": 0,
+      "explanation": "A first-word clip means VAD started too late. Keeping 200-400 ms of pre-roll and starting the threshold lower recovers the missing audio."
+    },
+    {
+      "stage": "post",
+      "question": "The assistant keeps talking after the user interrupts. What should be wired up?",
+      "options": [
+        "Increase the TTS buffer to avoid gaps",
+        "Ask the user to wait for the current turn",
+        "Wire VAD to cancel the LLM and stop playback",
+        "Let the LLM finish and then play the rest"
+      ],
+      "correct": 2,
+      "explanation": "VAD firing during playback must cancel generation and playback. The lesson lists mid-response interrupt confusion as one of the three failure modes."
+    },
+    {
+      "stage": "post",
+      "question": "How do you prevent Whisper from hallucinating text on silence?",
+      "options": [
+        "VAD-gate the audio before calling Whisper",
+        "Remove the no_speech_threshold setting",
+        "Feed 30 seconds of padding before each clip",
+        "Increase Whisper's temperature to 0.8"
+      ],
+      "correct": 0,
+      "explanation": "Silence hallucination is a known Whisper failure, so VAD-gate before calling it. Padding a short clip makes the problem worse, not better."
+    }
+  ]
+}

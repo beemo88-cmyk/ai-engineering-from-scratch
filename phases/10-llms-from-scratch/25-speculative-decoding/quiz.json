@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What are the two models in speculative decoding?",
+      "options": [
+        "A reward model and a policy model",
+        "Two targets of identical size",
+        "A small draft and a large target",
+        "An encoder and a decoder stack"
+      ],
+      "correct": 2,
+      "explanation": "A small, fast draft model proposes tokens, and the large target model verifies them. The draft is typically 5-30x smaller than the target."
+    },
+    {
+      "stage": "pre",
+      "question": "The rejection rule is designed to preserve what?",
+      "options": [
+        "The target's sampling distribution",
+        "The greedy argmax path exactly",
+        "The KV cache size per sequence",
+        "The draft model's training loss"
+      ],
+      "correct": 0,
+      "explanation": "Accepting with probability p/q and sampling from the residual on rejection keeps the overall output distributed exactly as the target. That is why the speedup carries no quality tradeoff."
+    },
+    {
+      "stage": "post",
+      "question": "With acceptance rate alpha = 0.8 and draft length K = 4, how many tokens are expected per target forward?",
+      "options": [
+        "About 0.8 tokens per forward",
+        "About 1.0 token per forward",
+        "About 3.4 tokens per forward",
+        "About 5.0 tokens per forward"
+      ],
+      "correct": 2,
+      "explanation": "The expected count is (1 - alpha^(K+1)) / (1 - alpha). With alpha = 0.8 and K = 4 that is (1 - 0.8^5) / 0.2, about 3.36 tokens."
+    },
+    {
+      "stage": "post",
+      "question": "When a drafted token is rejected, which distribution is sampled for the replacement?",
+      "options": [
+        "The draft distribution q unchanged",
+        "The target distribution p unchanged",
+        "A uniform distribution over vocab",
+        "(p - q)+ renormalized"
+      ],
+      "correct": 3,
+      "explanation": "The correction comes from the positive part of p minus q, renormalized to sum to one. This construction is what makes the final sample exactly match the target distribution."
+    },
+    {
+      "stage": "post",
+      "question": "Where does speculative decoding usually fail to help?",
+      "options": [
+        "Chat with common phrasing",
+        "Structured JSON output with schemas",
+        "Code generation with predictable tokens",
+        "High-temperature creative writing"
+      ],
+      "correct": 3,
+      "explanation": "At high temperature the acceptance rate collapses toward 1 divided by the vocabulary size, so draft overhead outweighs any gain. Predictable text is where alpha stays high."
+    }
+  ]
+}

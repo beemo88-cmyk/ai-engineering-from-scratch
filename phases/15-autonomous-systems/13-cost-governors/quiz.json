@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is Denial of Wallet?",
+      "options": [
+        "A refund policy for failed calls",
+        "A cache that returns stale prompts",
+        "A provider raising its token prices",
+        "A loop that keeps spending with no cap"
+      ],
+      "correct": 3,
+      "explanation": "The agent keeps reasoning and billing because nothing was designed to stop it."
+    },
+    {
+      "stage": "pre",
+      "question": "Why is a single monthly cap insufficient?",
+      "options": [
+        "It resets on every session",
+        "It fires only after the budget is gone",
+        "It blocks every individual request",
+        "It cannot be configured per tool"
+      ],
+      "correct": 1,
+      "explanation": "Different failure modes need limits at different time scales."
+    },
+    {
+      "stage": "post",
+      "question": "Which failure does a velocity limit catch first?",
+      "options": [
+        "A bad release with higher prices",
+        "A slow multi-week cost leak",
+        "A fast runaway polling loop",
+        "A legitimate demand surge"
+      ],
+      "correct": 2,
+      "explanation": "A short-window spend cap fires in minutes, long before a monthly cap."
+    },
+    {
+      "stage": "post",
+      "question": "What did the e-commerce cost case add as a fix?",
+      "options": [
+        "A larger monthly budget",
+        "A longer context window",
+        "A per-tool cap and growth alert",
+        "A second model provider"
+      ],
+      "correct": 2,
+      "explanation": "The new order-tracking tool polled every session with no loop detection or per-tool cap."
+    },
+    {
+      "stage": "post",
+      "question": "Why use tiered model routing?",
+      "options": [
+        "Always use the largest model available",
+        "Route every request to a human",
+        "Cheap model first, escalate when needed",
+        "Disable caching to save tokens"
+      ],
+      "correct": 2,
+      "explanation": "A classifier decides when the task warrants the more expensive model."
+    }
+  ]
+}

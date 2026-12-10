@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does patch-n'-pack do with a batch of different-sized images?",
+      "options": [
+        "Encodes each image with a separate copy of the transformer",
+        "Pads every patch sequence to the longest one",
+        "Concatenates their variable-length patch sequences into one batch",
+        "Resizes every image to the same square before patching"
+      ],
+      "correct": 2,
+      "explanation": "Each image is split at native resolution, its patches are flattened, and the sequences are concatenated into one packed sequence."
+    },
+    {
+      "stage": "pre",
+      "question": "What is the block-diagonal attention mask for in a packed batch?",
+      "options": [
+        "It confines each image's patches to attend only within that image",
+        "It rotates patch positions by their row and column",
+        "It selects which tokens receive the language-modeling loss",
+        "It enforces causal ordering between frames of a video"
+      ],
+      "correct": 0,
+      "explanation": "Without the mask, patches from different images in the same pack could attend to each other and leak information."
+    },
+    {
+      "stage": "post",
+      "question": "For a 672x672 image at AnyRes 2x2 plus a thumbnail, how many visual tokens are produced?",
+      "options": [
+        "9800",
+        "3600",
+        "576",
+        "2880"
+      ],
+      "correct": 3,
+      "explanation": "Four tiles plus one thumbnail at 576 tokens each gives 5 x 576 = 2880 tokens."
+    },
+    {
+      "stage": "post",
+      "question": "What position does each patch carry under M-RoPE?",
+      "options": [
+        "A single 1D index along the flattened patch order",
+        "A three-axis (temporal, height, width) position",
+        "A fractional coordinate from patch dropping",
+        "A learned table entry tied to the training resolution"
+      ],
+      "correct": 1,
+      "explanation": "M-RoPE assigns temporal, row, and column positions and rotates query/key vectors per axis, so arbitrary H, W, and time need no position table."
+    },
+    {
+      "stage": "post",
+      "question": "Why is padding a batch to the longest side wasteful for portrait images?",
+      "options": [
+        "It changes the patch size and retrains the encoder",
+        "It breaks the rotary position encoding at inference",
+        "It forces the model to drop the global thumbnail",
+        "Padding spends tokens and quadratic attention"
+      ],
+      "correct": 3,
+      "explanation": "Padding fixes distortion but adds many pad tokens, and attention cost grows quadratically with the padded sequence length."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does acceptEdits auto-approve?",
+      "options": [
+        "Every action including shell execution",
+        "Only network calls to allowlisted hosts",
+        "File writes, while shell still prompts",
+        "Nothing, it asks before each action"
+      ],
+      "correct": 2,
+      "explanation": "acceptEdits removes confirmation clicks for writes but keeps shell and network prompts."
+    },
+    {
+      "stage": "pre",
+      "question": "What does auto mode use instead of per-action approval?",
+      "options": [
+        "A fixed time limit per action",
+        "A separate classifier reviewing actions",
+        "A human reviewer on every action",
+        "A signature check on the model"
+      ],
+      "correct": 1,
+      "explanation": "Auto mode delegates per-action approval to a separate classifier model."
+    },
+    {
+      "stage": "post",
+      "question": "What does the classifier tend to miss?",
+      "options": [
+        "Obvious prompt injection payloads",
+        "Harmful compositions of allowed actions",
+        "Out-of-scope shell commands",
+        "Repeated identical tool calls"
+      ],
+      "correct": 1,
+      "explanation": "Every action can look safe while the composed trajectory is harmful."
+    },
+    {
+      "stage": "post",
+      "question": "Which mode fits a disposable environment?",
+      "options": [
+        "plan mode on production-adjacent code",
+        "default mode during onboarding",
+        "acceptEdits on a shared repository",
+        "bypassPermissions inside ephemeral containers"
+      ],
+      "correct": 3,
+      "explanation": "The docs restrict bypassPermissions to containers you are willing to throw away."
+    },
+    {
+      "stage": "post",
+      "question": "Why is auto shipped as a research preview?",
+      "options": [
+        "It bypasses the permission ladder",
+        "It cannot be enabled by any plan",
+        "It removes all budget controls",
+        "Its failure modes are still being mapped"
+      ],
+      "correct": 3,
+      "explanation": "Anthropic frames the classifier as one layer, not a solution, with gated availability."
+    }
+  ]
+}

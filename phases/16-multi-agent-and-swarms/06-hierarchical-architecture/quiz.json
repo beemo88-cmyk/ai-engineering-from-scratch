@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is a hierarchical architecture in this lesson?",
+      "options": [
+        "A flat group chat where every agent reads every message and votes",
+        "A single supervisor with workers that never delegate further",
+        "A queue-based swarm where workers pull tasks without any manager",
+        "Supervisors over sub-supervisors over workers, with only leaves doing work"
+      ],
+      "correct": 1,
+      "explanation": "Hierarchical is supervisor nested. Every internal node plans, delegates, and synthesizes, and only the leaf workers perform the actual task."
+    },
+    {
+      "stage": "pre",
+      "question": "What is the main benefit of local summarization in a hierarchy?",
+      "options": [
+        "Sub-managers run in parallel with no need to coordinate their findings",
+        "The top manager can skip synthesis because sub-managers already decided",
+        "Each sub-manager condenses its team's output before the top manager sees it",
+        "Every worker's raw output is forwarded upward so nothing is lost"
+      ],
+      "correct": 2,
+      "explanation": "The top manager sees a few sub-manager summaries instead of many worker outputs, which keeps its context focused on the decision it must make."
+    },
+    {
+      "stage": "post",
+      "question": "What deciding question separates hierarchical from sequential?",
+      "options": [
+        "Does the task need more than three agents to finish within the time budget?",
+        "Sub-managers condense their team's output before the top manager sees it",
+        "Are the workers running on different models or on the same base model?",
+        "Does the top manager have a larger context window than the sub-managers?"
+      ],
+      "correct": 2,
+      "explanation": "If the work is really a linear flow, sequential is simpler and avoids the hierarchy's failure modes. Hierarchy fits genuinely departmental work."
+    },
+    {
+      "stage": "post",
+      "question": "How does CrewAI's hierarchical process guard against consensus loops?",
+      "options": [
+        "It removes the top manager and lets workers vote directly on the result",
+        "It requires every sub-manager to return the same answer before synthesis",
+        "It applies step limits, though the limit itself becomes a hyperparameter",
+        "It forbids sub-managers from ever re-delegating work to their workers"
+      ],
+      "correct": 2,
+      "explanation": "Consensus loops can re-delegate and re-run workers repeatedly. CrewAI caps steps, but the cap has to be tuned, so it is another design decision."
+    },
+    {
+      "stage": "post",
+      "question": "What is a canary worker used for in a hierarchy?",
+      "options": [
+        "It duplicates every sub-manager's plan so the two can be compared offline",
+        "It is always asked the original question unchanged, to detect decomposition drift",
+        "It runs the cheapest model to measure the cost of each manager level",
+        "It monitors worker latency and kills any worker that runs too slowly"
+      ],
+      "correct": 3,
+      "explanation": "The canary acts as ground truth at every level. If its answer disagrees with the synthesized answer, the manager's decomposition may no longer cover the user's question."
+    }
+  ]
+}

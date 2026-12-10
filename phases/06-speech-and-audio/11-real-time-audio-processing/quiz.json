@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is human conversational turn-taking latency, roughly?",
+      "options": [
+        "Around 230 ms of silence-to-response",
+        "About 2500 ms of silence-to-response",
+        "About 1500 ms of silence-to-response",
+        "About 800 ms of silence-to-response"
+      ],
+      "correct": 0,
+      "explanation": "The lesson cites about 230 ms of silence-to-response for human conversation. Above 500 ms feels robotic and above 1500 ms feels broken."
+    },
+    {
+      "stage": "pre",
+      "question": "What is the ring buffer's job in a real-time audio pipeline?",
+      "options": [
+        "Resampling the audio to the model's expected rate",
+        "Reordering out-of-order network packets",
+        "Fixed-size circular buffer avoiding hot-path allocations",
+        "Cancelling echo from the speaker to the microphone"
+      ],
+      "correct": 2,
+      "explanation": "A ring buffer is a fixed-size circular FIFO between producer and consumer threads. It keeps allocations out of the hot path and bounds buffering latency."
+    },
+    {
+      "stage": "post",
+      "question": "What must happen when the user barges in while the assistant is speaking?",
+      "options": [
+        "Detect speech, stop TTS, discard remaining output",
+        "Lower the TTS volume and keep generating",
+        "Buffer the user audio until the bot finishes",
+        "Switch to a larger model for the next turn"
+      ],
+      "correct": 0,
+      "explanation": "Barge-in handling detects the user's speech, stops the TTS, and discards the remaining LLM output. The lesson sets a 100 ms budget before the user perceives a deaf assistant."
+    },
+    {
+      "stage": "post",
+      "question": "What does a jitter buffer do?",
+      "options": [
+        "Increases the sample rate of network audio",
+        "Cancels the speaker-to-mic feedback path",
+        "Stores the whole conversation for replay",
+        "Reorders late packets and smooths arrival timing"
+      ],
+      "correct": 3,
+      "explanation": "Network packets arrive late or out of order, so the jitter buffer reorders and smooths them. Too small causes gaps; too large adds latency."
+    },
+    {
+      "stage": "post",
+      "question": "What streaming TTS chunk size does the lesson call the sweet spot?",
+      "options": [
+        "About 40 ms chunks",
+        "About 320 ms chunks",
+        "About 2 seconds chunks",
+        "About 20 ms chunks"
+      ],
+      "correct": 1,
+      "explanation": "Sub-200 ms chunks make vocoder artifacts audible, while 320 ms is described as the sweet spot. Chunk size trades latency against audio quality."
+    }
+  ]
+}

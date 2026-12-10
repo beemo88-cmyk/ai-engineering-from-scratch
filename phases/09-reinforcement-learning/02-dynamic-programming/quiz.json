@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does dynamic programming assume that model-free RL does not?",
+      "options": [
+        "A separate target network for bootstrapping",
+        "A neural network for the value function",
+        "A known model of transitions and rewards",
+        "A replay buffer of past transitions"
+      ],
+      "correct": 2,
+      "explanation": "DP can query P(s_next | s, a) and R for any pair. Model-free methods only get samples from the environment."
+    },
+    {
+      "stage": "pre",
+      "question": "Policy iteration alternates between which two steps?",
+      "options": [
+        "Backpropagation and normalization",
+        "Exploration and clipping",
+        "Sampling and replay",
+        "Evaluation and improvement"
+      ],
+      "correct": 3,
+      "explanation": "It evaluates the current policy to get V, then makes the policy greedy with respect to that V, repeating until the policy stops changing."
+    },
+    {
+      "stage": "post",
+      "question": "Why does gamma < 1 guarantee that value iteration converges?",
+      "options": [
+        "The value function is linear in the states",
+        "The Bellman operator is a gamma-contraction",
+        "The policy space is continuous and convex",
+        "Rewards are always positive and bounded"
+      ],
+      "correct": 1,
+      "explanation": "The Bellman operator shrinks distances by gamma in the sup-norm, so it has a unique fixed point and converges geometrically."
+    },
+    {
+      "stage": "post",
+      "question": "Which quantity should the stopping check use for value iteration?",
+      "options": [
+        "The sum of squared value changes",
+        "The maximum absolute change in V",
+        "The number of policy ties broken",
+        "The average absolute change in V"
+      ],
+      "correct": 1,
+      "explanation": "The convergence guarantee is stated in the sup-norm, so stop when the max over states of |V_new - V| falls below epsilon."
+    },
+    {
+      "stage": "post",
+      "question": "How do in-place updates compare with synchronous updates in DP?",
+      "options": [
+        "Synchronous updates never reach a fixed point",
+        "In-place updates usually converge faster",
+        "Synchronous updates use only one state",
+        "In-place updates require a known model"
+      ],
+      "correct": 1,
+      "explanation": "In-place (Gauss-Seidel) updates reuse fresh values within a sweep, so they typically converge faster than Jacobi-style synchronous sweeps."
+    }
+  ]
+}

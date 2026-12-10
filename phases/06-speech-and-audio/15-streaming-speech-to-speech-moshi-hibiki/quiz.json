@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does full-duplex mean for a speech model?",
+      "options": [
+        "It hears and speaks at the same time",
+        "It uses two GPUs for lower latency",
+        "It transcribes and translates in one pass",
+        "It runs two ASR models in parallel"
+      ],
+      "correct": 0,
+      "explanation": "Full-duplex means two audio streams are active simultaneously on the same model. Moshi can hear the user while it is speaking and can be interrupted."
+    },
+    {
+      "stage": "pre",
+      "question": "What replaces the ASR to LLM to TTS pipeline in Moshi?",
+      "options": [
+        "A retrieval system over cached responses",
+        "A faster cascade with three smaller models",
+        "A single Whisper model with a TTS head",
+        "One model over Mimi tokens with inner monologue"
+      ],
+      "correct": 3,
+      "explanation": "Moshi is one model over Mimi codec tokens with a text inner-monologue stream. It removes the pipeline stages and their individual latency floors."
+    },
+    {
+      "stage": "post",
+      "question": "What does Moshi's depth transformer do?",
+      "options": [
+        "Predicts the 8 codebooks sequentially in a frame",
+        "Encodes the user audio into Mimi tokens",
+        "Runs the VAD and turn detection",
+        "Aligns text tokens to acoustic frames"
+      ],
+      "correct": 0,
+      "explanation": "The eight codebooks within a frame have dependencies, so a small depth transformer predicts them in sequence. This is the standard factorization for AR codec LMs."
+    },
+    {
+      "stage": "post",
+      "question": "Why does emitting inner-monologue text help Moshi?",
+      "options": [
+        "It removes the need for a depth transformer",
+        "It doubles the audio quality of the codec",
+        "It allows the model to call external tools",
+        "It improves coherence and gives free transcripts"
+      ],
+      "correct": 3,
+      "explanation": "Forcing text tokens alongside audio improves semantic coherence. It also makes the language head swappable and yields transcripts for free."
+    },
+    {
+      "stage": "post",
+      "question": "Where does Moshi explicitly not win?",
+      "options": [
+        "Running without pipeline glue code",
+        "Natural back-channels and interruptions",
+        "Sub-250 ms conversational latency",
+        "Tool calling and long reasoning tasks"
+      ],
+      "correct": 3,
+      "explanation": "Moshi is a dialogue model, not an agent framework, and it is not trained for tool calling. Enterprise tool-using agents still use a pipeline."
+    }
+  ]
+}

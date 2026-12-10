@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is an A2A Agent Card?",
+      "options": [
+        "A local configuration file that sets the agent's system prompt and model",
+        "A dashboard that plots task latency, cost, and failure rate over time",
+        "A JSON document at a well-known URL describing skills, interfaces, and auth",
+        "A signed credential that the client must present on every task request"
+      ],
+      "correct": 0,
+      "explanation": "The Agent Card lives at /.well-known/agent-card.json and carries the agent's name, skills, supported interfaces, media types, and security schemes."
+    },
+    {
+      "stage": "pre",
+      "question": "How do MCP and A2A split responsibility?",
+      "options": [
+        "MCP is synchronous; A2A is synchronous but uses a different JSON schema",
+        "MCP connects two agents; A2A connects an agent to its local file system",
+        "MCP handles authentication; A2A handles artifact serialization only",
+        "MCP connects an agent to tools; A2A connects an agent to another agent"
+      ],
+      "correct": 3,
+      "explanation": "MCP is vertical, agent to tool. A2A is horizontal, peer agent to peer agent. Production systems often use both, with each A2A peer calling MCP tools on its side."
+    },
+    {
+      "stage": "post",
+      "question": "Which sequence describes the A2A task lifecycle in the lesson?",
+      "options": [
+        "OPEN, then CLAIMED, then ACKED, then DELETED",
+        "DISCOVERED, then ASSIGNED, then SYNCED, then CLOSED",
+        "PENDING, then QUEUED, then RUNNING, then ARCHIVED",
+        "SUBMITTED, then WORKING, then COMPLETED, FAILED, or CANCELED"
+      ],
+      "correct": 1,
+      "explanation": "A2A defines an async, stateful task that moves from submitted to working and then to a terminal state such as completed, failed, or canceled."
+    },
+    {
+      "stage": "post",
+      "question": "Why does a polling A2A client set configuration.returnImmediately?",
+      "options": [
+        "By default SendMessage blocks until the task reaches a terminal or interrupted state",
+        "It switches the connection from HTTP+JSON to the Server-Sent Events binding",
+        "Without it the server rejects the message because the task id is missing",
+        "It disables authentication so the client can discover the Agent Card first"
+      ],
+      "correct": 0,
+      "explanation": "The default SendMessage call blocks until the task finishes. returnImmediately hands the task back at once so the client can poll /tasks/{id}."
+    },
+    {
+      "stage": "post",
+      "question": "For which case does A2A add unnecessary overhead?",
+      "options": [
+        "Two agents owned by different organizations crossing a trust boundary",
+        "A long-running task that takes hours and reports progress by polling",
+        "A heterogeneous mix of LangGraph, CrewAI, and custom Python agents",
+        "Two tightly coupled agents running in the same Python process"
+      ],
+      "correct": 1,
+      "explanation": "In-process agents do not need an HTTP round trip. A2A also struggles with latency-sensitive micro-calls, where direct RPC is a better fit."
+    }
+  ]
+}

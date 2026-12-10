@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does Monte Carlo need instead of a model of the environment?",
+      "options": [
+        "A learned transition model and reward function",
+        "The ability to sample episodes from the environment",
+        "A differentiable policy and value network",
+        "A replay buffer with prioritized sampling"
+      ],
+      "correct": 1,
+      "explanation": "Monte Carlo replaces the model with rollouts: run the policy, record trajectories, and average the observed returns."
+    },
+    {
+      "stage": "pre",
+      "question": "Which statement about first-visit Monte Carlo is correct?",
+      "options": [
+        "Every-visit MC is never consistent",
+        "First-visit MC is unbiased",
+        "Every-visit MC ignores the first visit",
+        "First-visit MC needs a learned model"
+      ],
+      "correct": 1,
+      "explanation": "First-visit MC averages one return per episode, giving iid samples. Every-visit MC can be slightly biased for finite samples but remains consistent."
+    },
+    {
+      "stage": "post",
+      "question": "Why compute episode returns with a reverse sweep?",
+      "options": [
+        "It removes the need for discounting",
+        "It guarantees the policy is optimal",
+        "It avoids re-summing rewards at every step",
+        "It makes episodes always terminate"
+      ],
+      "correct": 2,
+      "explanation": "The backward recurrence G_t = r_next + gamma * G_next computes every return in one O(T) pass."
+    },
+    {
+      "stage": "post",
+      "question": "Greedy Monte Carlo control on a fresh Q-table stalls. Why?",
+      "options": [
+        "Unvisited state-action pairs keep zero value",
+        "The discount factor becomes unstable",
+        "Returns are no longer discounted",
+        "The environment model stops being Markov"
+      ],
+      "correct": 0,
+      "explanation": "A deterministic greedy policy only ever tries one action, so pairs it never visits keep their initial value and are never improved."
+    },
+    {
+      "stage": "post",
+      "question": "Why does off-policy importance sampling have exploding variance?",
+      "options": [
+        "Weights multiply over the whole trajectory",
+        "The behavior policy must equal the target",
+        "Episodes must be shorter than one step",
+        "Returns are always positive in this setting"
+      ],
+      "correct": 0,
+      "explanation": "The per-step likelihood ratios multiply across a trajectory, so their variance grows quickly with horizon."
+    }
+  ]
+}

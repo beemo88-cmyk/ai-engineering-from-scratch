@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is Emu3's core training objective?",
+      "options": [
+        "A diffusion noise-prediction loss on image latents",
+        "A contrastive loss between image and text encoders",
+        "Next-token prediction over a unified vocabulary",
+        "Masked-token reconstruction only for images"
+      ],
+      "correct": 2,
+      "explanation": "Emu3 trains one decoder-only transformer with next-token prediction across text, image, and video tokens."
+    },
+    {
+      "stage": "pre",
+      "question": "What does classifier-free guidance do during Emu3 sampling?",
+      "options": [
+        "It forces the model to emit text before any image",
+        "It trains the model on unlabeled data only",
+        "It mixes conditional and unconditional logits",
+        "It removes the tokenizer from the generation path"
+      ],
+      "correct": 2,
+      "explanation": "CFG generates with and without the caption, then mixes logits with a guidance weight, the same trick diffusion models use."
+    },
+    {
+      "stage": "post",
+      "question": "What does one Emu3 3D VQ token cover?",
+      "options": [
+        "A full 256x256 frame",
+        "A single pixel at one frame",
+        "Four frames by an 8x8 pixel patch",
+        "A one-second audio segment"
+      ],
+      "correct": 2,
+      "explanation": "The spatiotemporal codebook indexes a patch spanning four frames and an 8x8 spatial block."
+    },
+    {
+      "stage": "post",
+      "question": "Why is Emu3 slower than SDXL per 512x512 image at inference?",
+      "options": [
+        "It decodes thousands of image tokens autoregressively",
+        "It must run a separate text encoder first",
+        "It performs more denoising steps than diffusion",
+        "It encodes the image at a higher resolution"
+      ],
+      "correct": 0,
+      "explanation": "Emu3 emits 4096 image tokens one at a time, so at tens of tokens per second an image takes minutes rather than seconds."
+    },
+    {
+      "stage": "post",
+      "question": "How many image tokens does a 512x512 image produce at an 8x8 reduction?",
+      "options": [
+        "4096",
+        "2048",
+        "1024",
+        "8192"
+      ],
+      "correct": 0,
+      "explanation": "512/8 = 64 per side, and 64 x 64 = 4096 tokens."
+    }
+  ]
+}

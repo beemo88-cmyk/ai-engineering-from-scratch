@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the difference between speaker verification and identification?",
+      "options": [
+        "Verification is 1:N, identification is 1:1",
+        "Verification needs text, identification does not",
+        "Both compare the test clip against every enrolled speaker",
+        "Verification is 1:1, identification is 1:N"
+      ],
+      "correct": 3,
+      "explanation": "Verification asks whether this is the claimed speaker, a one-to-one comparison. Identification asks which enrolled speaker it is, a one-to-N search."
+    },
+    {
+      "stage": "pre",
+      "question": "What does Equal Error Rate measure?",
+      "options": [
+        "The number of speakers the model can enroll",
+        "The latency of embedding extraction per second",
+        "The threshold where false accept equals false reject",
+        "The average cosine similarity of same-speaker pairs"
+      ],
+      "correct": 2,
+      "explanation": "EER is the operating point where the false accept rate and false reject rate cross. It is the headline metric in speaker recognition papers and procurement."
+    },
+    {
+      "stage": "post",
+      "question": "What does AAM-softmax do during training?",
+      "options": [
+        "Replaces cosine scoring with a likelihood ratio",
+        "Adds an angular margin to separate speaker classes",
+        "Reduces the embedding dimension from 192 to 64",
+        "Normalizes the embedding to unit length before scoring"
+      ],
+      "correct": 1,
+      "explanation": "AAM-softmax adds a margin m in angular space, using cos(theta + m) for the correct class. That forces inter-class angular separation between speakers."
+    },
+    {
+      "stage": "post",
+      "question": "What does PLDA add on top of cosine scoring?",
+      "options": [
+        "Clusters segments during diarization",
+        "A likelihood-ratio score that often reduces EER",
+        "Replaces the neural embedding with MFCC statistics",
+        "Removes the need for score normalization entirely"
+      ],
+      "correct": 1,
+      "explanation": "PLDA projects embeddings into a latent space with a closed-form same-vs-different likelihood ratio. The lesson cites a 10-20% EER reduction."
+    },
+    {
+      "stage": "post",
+      "question": "What happens to speaker verification accuracy on very short test utterances?",
+      "options": [
+        "EER degrades sharply below about 3 seconds",
+        "EER improves because there is less channel noise",
+        "The embedding dimension doubles automatically",
+        "Cosine similarity becomes exactly one"
+      ],
+      "correct": 0,
+      "explanation": "The pitfalls section says EER degrades sharply below 3 seconds of test audio. Enrollment should also use at least three clean samples and average them."
+    }
+  ]
+}

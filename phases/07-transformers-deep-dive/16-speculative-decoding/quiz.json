@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the core loop of speculative decoding?",
+      "options": [
+        "Two models vote on each token and a third breaks ties",
+        "The verifier runs once per token while the draft runs in batches",
+        "A cheap draft proposes N tokens and the big model verifies them",
+        "A single model samples several candidates and reranks them"
+      ],
+      "correct": 2,
+      "explanation": "The draft generates N tokens quickly. The verifier then scores all N in one forward pass, so one big-model call can yield several accepted tokens."
+    },
+    {
+      "stage": "pre",
+      "question": "Does speculative decoding change the output distribution?",
+      "options": [
+        "Yes, it slightly sharpens the distribution toward the draft",
+        "No, but only when greedy decoding is used on both models",
+        "No, the accepted output stays identically distributed",
+        "Yes, it flattens the tail to make verification cheaper"
+      ],
+      "correct": 2,
+      "explanation": "The acceptance rule plus residual sampling preserves the verifier's distribution exactly. The speedup comes with no quality tradeoff."
+    },
+    {
+      "stage": "post",
+      "question": "What is the acceptance probability for a drafted token?",
+      "options": [
+        "min(1, p(d)/q(d)), where q is the verifier and p the draft",
+        "q(d) times p(d), normalized over the draft vocabulary",
+        "min(1, q(d)/p(d)), where q is the verifier and p the draft",
+        "1 whenever the draft and verifier agree on the top token"
+      ],
+      "correct": 2,
+      "explanation": "The ratio compares the verifier's probability for the drafted token to the draft's probability. If the verifier likes it at least as much, acceptance is certain."
+    },
+    {
+      "stage": "post",
+      "question": "What happens on the first rejected draft token?",
+      "options": [
+        "The whole step is discarded and the prefix is left unchanged",
+        "A token is sampled from the residual (q-p)+ and later drafts dropped",
+        "The verifier resamples all N drafts from scratch in one pass",
+        "The drafted token is kept and the next one is verified again"
+      ],
+      "correct": 1,
+      "explanation": "Sampling from the normalized positive difference restores the verifier's distribution at that position. Everything the draft proposed after that point is thrown away."
+    },
+    {
+      "stage": "post",
+      "question": "How does Medusa avoid a separate draft model?",
+      "options": [
+        "It adds extra heads to the verifier that predict later positions",
+        "It distills the verifier into a smaller copy before serving",
+        "It caches the verifier's logits and samples them twice",
+        "It reruns the verifier with a shorter context per token"
+      ],
+      "correct": 0,
+      "explanation": "Medusa attaches additional LM heads to the verifier, each predicting a further-ahead position. Candidates come from those heads and are verified together with tree attention."
+    }
+  ]
+}

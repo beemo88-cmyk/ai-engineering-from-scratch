@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the core mechanism of BLIP-2's Q-Former?",
+      "options": [
+        "A VQ-VAE tokenizes the image into a shared text vocabulary",
+        "Fixed learnable queries cross-attend to ViT patch features",
+        "A diffusion head denoises image patches into captions",
+        "A frozen LLM attends directly to raw image pixels"
+      ],
+      "correct": 1,
+      "explanation": "Thirty-two learnable query vectors attend over the frozen ViT's patch tokens, producing a compact visual summary."
+    },
+    {
+      "stage": "pre",
+      "question": "Why keep the vision encoder and LLM frozen during BLIP-2 pretraining?",
+      "options": [
+        "Frozen weights let the model skip the language-modeling loss",
+        "Only the bridge trains, cutting cost and stabilizing it",
+        "It removes the need for any image-caption training data",
+        "It makes the visual token count independent of resolution"
+      ],
+      "correct": 1,
+      "explanation": "Training only the Q-Former and projection keeps training cost at a small fraction of the full stack and avoids disturbing pretrained capabilities."
+    },
+    {
+      "stage": "post",
+      "question": "Which three losses make up BLIP-2 stage 1 representation learning?",
+      "options": [
+        "NTP, diffusion MSE, and classifier-free guidance",
+        "CTC, cross-entropy, and contrastive ranking",
+        "Reconstruction, commitment, and codebook loss",
+        "ITC, ITM, and ITG"
+      ],
+      "correct": 3,
+      "explanation": "Stage 1 trains the Q-Former with image-text contrastive, image-text matching, and image-grounded text generation losses, with no LLM attached."
+    },
+    {
+      "stage": "post",
+      "question": "What does BLIP-2 stage 2 train after attaching a frozen LLM?",
+      "options": [
+        "The full vision encoder and the full LLM",
+        "Only a new VQ tokenizer for images",
+        "The linear projection and the Q-Former on LM loss",
+        "Only the frozen LLM's final output head"
+      ],
+      "correct": 2,
+      "explanation": "Stage 2 projects the query outputs into the LLM's embedding space and trains the projection plus Q-Former on the language-modeling objective."
+    },
+    {
+      "stage": "post",
+      "question": "What trade-off did LLaVA accept by replacing the Q-Former with an MLP projector?",
+      "options": [
+        "More visual tokens, but the LLM sees raw patches",
+        "It dropped image input entirely to improve text reasoning",
+        "It required training a separate VQ codebook per image",
+        "It made multi-image and video inputs impossible to batch"
+      ],
+      "correct": 0,
+      "explanation": "The MLP emits all patch tokens, so the context fills faster, but the LLM sees raw patch detail and the design scales naturally to multi-image and video."
+    }
+  ]
+}

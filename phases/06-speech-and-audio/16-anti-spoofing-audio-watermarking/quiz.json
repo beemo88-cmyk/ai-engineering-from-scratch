@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What three defense layers does the lesson name?",
+      "options": [
+        "ASR, TTS, and voice conversion",
+        "Encryption, hashing, and access control",
+        "VAD, diarization, and speaker verification",
+        "Deepfake detection, watermarking, and provenance"
+      ],
+      "correct": 3,
+      "explanation": "The three defenses are anti-spoofing detection, audio watermarking, and authenticated provenance such as C2PA. Detection handles adversaries; watermarking handles compliance."
+    },
+    {
+      "stage": "pre",
+      "question": "What does an audio watermark do?",
+      "options": [
+        "Encrypts the audio so it cannot be copied",
+        "Adds an audible tone marking AI generation",
+        "Signs a manifest that travels with the file",
+        "Embeds an inaudible signal a detector can extract"
+      ],
+      "correct": 3,
+      "explanation": "A watermark embeds an inaudible payload that a detector can later recover. It is different from a signed provenance manifest, which is metadata."
+    },
+    {
+      "stage": "post",
+      "question": "What payload and localization does AudioSeal provide?",
+      "options": [
+        "Unlimited payload embedded in metadata",
+        "16-bit localized payload per utterance",
+        "32 bits per second from an invertible network",
+        "A single bit marking synthetic or real"
+      ],
+      "correct": 1,
+      "explanation": "AudioSeal embeds a 16-bit payload and detects it per-frame at 16 kHz resolution. The lesson notes it survives MP3/AAC, EQ, speed shifts, and noise."
+    },
+    {
+      "stage": "post",
+      "question": "Which attack is described as universal against 2026 watermarks?",
+      "options": [
+        "Re-encoding at a higher bitrate",
+        "Trimming the last 100 ms of audio",
+        "Adding a silent lead-in before the audio",
+        "Aggressive pitch shift removes most watermarks"
+      ],
+      "correct": 3,
+      "explanation": "The lesson cites AudioMarkBench finding bit recovery below 0.6 under pitch shift. No 2026 watermark is fully robust to aggressive pitch modification."
+    },
+    {
+      "stage": "post",
+      "question": "Why ship a detector alongside a watermark?",
+      "options": [
+        "Detection alone satisfies all disclosure laws",
+        "C2PA metadata cannot be stripped by re-encoding",
+        "Watermarks are illegal in the EU after 2026",
+        "Pitch shift defeats watermarks, so keep detection"
+      ],
+      "correct": 3,
+      "explanation": "Watermarks can be removed by temporal or pitch attacks, so detection is the fallback. C2PA metadata is also easily stripped by re-encoding."
+    }
+  ]
+}

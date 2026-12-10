@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the message sequence of the Contract Net Protocol?",
+      "options": [
+        "Manager sends subscribe, bidders send inform, manager sends cancel",
+        "Manager sends cfp, bidders send propose, manager sends accept or reject",
+        "Bidders send cfp, manager sends propose, bidders send accept or reject",
+        "Manager sends request, one bidder sends agree, manager sends confirm"
+      ],
+      "correct": 2,
+      "explanation": "The manager broadcasts a call for proposals, bidders respond with offers, and the manager awards the task to winners and rejects the rest."
+    },
+    {
+      "stage": "pre",
+      "question": "What are the two components of the OG-Narrator decomposition?",
+      "options": [
+        "A persona generator and a chain-of-thought concealer for each side",
+        "A buyer agent that sets the price and a seller agent that accepts it",
+        "A deterministic offer generator and an LLM that narrates the offer",
+        "An LLM that computes the price and a verifier that checks the price"
+      ],
+      "correct": 2,
+      "explanation": "The offer generator computes numeric moves from negotiation state; the LLM only writes the human-style accompaniment. This separates mechanism from narration."
+    },
+    {
+      "stage": "post",
+      "question": "Why does OG-Narrator raise the deal rate over an all-LLM bargainer?",
+      "options": [
+        "Prices stay inside the bargaining zone and anchors are strategic rather than emotional",
+        "The narrator hides the reservation price, so the counterpart cannot exploit it",
+        "The LLM is removed entirely, so the two sides never misinterpret each other",
+        "The deterministic generator always concedes to the midpoint on the first turn"
+      ],
+      "correct": 3,
+      "explanation": "LLMs often anchor poorly and offer outside the ZOPA. Computing the offer deterministically keeps it in range, while the LLM does what it is good at: writing."
+    },
+    {
+      "stage": "post",
+      "question": "What did the Large-Scale Autonomous Negotiation Competition find about reasoning visibility?",
+      "options": [
+        "Revealing a reservation price increased deal rate by building trust",
+        "Winners concealed their reasoning and kept private scratchpads out of the public channel",
+        "Winners published full chain-of-thought so counterparts could verify their fairness",
+        "Reasoning visibility had no measurable effect on payoff across strategies"
+      ],
+      "correct": 1,
+      "explanation": "Across roughly 180k negotiations, winners computed strategy privately and sent only the offer plus minimal narration. Leaked reservations cost payoff."
+    },
+    {
+      "stage": "post",
+      "question": "What is the lesson's narration-versus-mechanism rule?",
+      "options": [
+        "Let the LLM compute every offer, then have a second LLM narrate it back",
+        "Let the LLM narrate, but generate numeric offers deterministically from state",
+        "Use the LLM only for validation and let a schema generate all messages",
+        "Never let the LLM speak, because natural language leaks the reservation price"
+      ],
+      "correct": 3,
+      "explanation": "For prices, quantities, and ETAs, compute the number and let the LLM frame it. For proposal structures, let the LLM draft but validate against a schema."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "How does VAR order its generation?",
+      "options": [
+        "It denoises the full image over many time steps",
+        "It predicts one pixel at a time in raster order",
+        "It predicts coarse-to-fine grids of increasing resolution",
+        "It generates all tokens at once with no conditioning"
+      ],
+      "correct": 2,
+      "explanation": "VAR predicts a 1x1 token, then 2x2, then 4x4, up to the final grid. Each scale conditions on all earlier scales."
+    },
+    {
+      "stage": "pre",
+      "question": "What does a multi-scale VQ tokenizer produce?",
+      "options": [
+        "A single continuous latent vector per image",
+        "A depth map plus a segmentation mask",
+        "Several grids of tokens at increasing resolution",
+        "One token per image describing the whole scene"
+      ],
+      "correct": 2,
+      "explanation": "The tokenizer produces K token grids of increasing resolution using a shared codebook. The decoder sums the embeddings of all scales."
+    },
+    {
+      "stage": "post",
+      "question": "What is parallel-within-scale in VAR?",
+      "options": [
+        "Every scale is predicted at the same time",
+        "The tokenizer runs in parallel with the transformer",
+        "All pixels of the image are decoded simultaneously",
+        "All tokens of one scale are predicted in a single pass"
+      ],
+      "correct": 3,
+      "explanation": "Within a scale all tokens are predicted in one transformer pass. There is no raster-order autoregression inside the scale."
+    },
+    {
+      "stage": "post",
+      "question": "How is attention masked in VAR?",
+      "options": [
+        "Causal across scales, with no ordering inside a scale",
+        "Causal in raster order across all spatial positions",
+        "Causal across scales and also within each scale",
+        "Fully bidirectional with no mask at all"
+      ],
+      "correct": 0,
+      "explanation": "Attention is causal across scales but block-wise inside a scale, so a token sees all of scales 1 through k. That removes intra-scale ordering bias."
+    },
+    {
+      "stage": "post",
+      "question": "Why did VAR scale better than pixel-by-pixel autoregressive models?",
+      "options": [
+        "It removes the raster-order bias against a 2D grid",
+        "It trains without any tokenizer or encoder",
+        "It avoids discrete tokens and works on raw pixels",
+        "It uses more parameters than any other model"
+      ],
+      "correct": 0,
+      "explanation": "Pixel and token AR must commit to an early corner before the image is known. VAR predicts whole scales, so it avoids that raster-order bias."
+    }
+  ]
+}

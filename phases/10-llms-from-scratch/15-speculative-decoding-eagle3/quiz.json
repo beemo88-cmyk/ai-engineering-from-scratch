@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does the Leviathan rejection rule guarantee about speculative decoding?",
+      "options": [
+        "The verifier runs fewer forward passes per token",
+        "Output distribution matches the verifier exactly",
+        "The draft model becomes as accurate as the verifier",
+        "Latency drops with a small quality tradeoff"
+      ],
+      "correct": 1,
+      "explanation": "Accepting with probability min(1, q(d)/p(d)) and sampling from the residual on rejection yields samples distributed exactly as the verifier. Speculative decoding is therefore a pure latency optimization."
+    },
+    {
+      "stage": "pre",
+      "question": "In the speedup math, what does c represent?",
+      "options": [
+        "The number of tokens drafted per step",
+        "Draft cost divided by verifier cost",
+        "Total KV cache bytes per sequence",
+        "The verifier's acceptance rate per token"
+      ],
+      "correct": 1,
+      "explanation": "c is the cost ratio of one draft step to one verifier forward. The wall time per accepted token is (N * c + 1) divided by the expected number of accepted tokens."
+    },
+    {
+      "stage": "post",
+      "question": "The verifier rejects the draft at position j. What should the loop do next?",
+      "options": [
+        "Restart the whole draft from the prefix",
+        "Accept the rest of the drafted tokens",
+        "Sample from the residual and stop",
+        "Emit a bonus token from q at position N+1"
+      ],
+      "correct": 2,
+      "explanation": "On the first rejection, the correction is sampled from the normalized positive part of q minus p, and the step ends. The bonus token is only emitted when all N drafts are accepted."
+    },
+    {
+      "stage": "post",
+      "question": "What train/test mismatch does EAGLE-3's training-time test address?",
+      "options": [
+        "Train and test input mismatch",
+        "The draft tree's branching factor",
+        "The verifier's KV cache rollback cost",
+        "The residual sampling normalization"
+      ],
+      "correct": 0,
+      "explanation": "Naive draft training feeds ground-truth tokens, while inference feeds the draft's own predictions, so errors accumulate. Training the draft autoregressively on its own outputs aligns the two distributions."
+    },
+    {
+      "stage": "post",
+      "question": "Which workload is the weakest fit for speculative decoding?",
+      "options": [
+        "Very small models and high-temperature sampling",
+        "Code generation with highly predictable output",
+        "Long-form chat where p50 latency matters",
+        "Structured JSON output with strict schemas"
+      ],
+      "correct": 0,
+      "explanation": "Tiny models make the draft only marginally cheaper than the verifier, and high temperature collapses the acceptance rate. Predictable code and structured output are the strong cases because alpha stays high."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does Whisper's encoder consume as input?",
+      "options": [
+        "Discrete audio codes produced by a separate neural codec",
+        "A log-mel spectrogram of a 30-second audio window",
+        "Raw waveform samples at the model's native sample rate",
+        "Phoneme labels aligned to the audio by a forced aligner"
+      ],
+      "correct": 1,
+      "explanation": "Whisper treats audio as an image of frequency over time. The encoder reads 80 mel bins across roughly 3,000 frames from a padded 30-second clip."
+    },
+    {
+      "stage": "pre",
+      "question": "How does Whisper decide whether to transcribe or translate?",
+      "options": [
+        "The audio is preprocessed differently before the encoder",
+        "Control tokens at the start of the decoder prompt set the task",
+        "A separate model is loaded for each of the two tasks",
+        "A classifier head on the encoder output picks the task"
+      ],
+      "correct": 1,
+      "explanation": "The decoder prompt starts with special tokens such as a language tag and <|transcribe|> or <|translate|>. Task control is a prefix, not a separate model or head."
+    },
+    {
+      "stage": "post",
+      "question": "What do Whisper's two Conv1D layers do to the sequence?",
+      "options": [
+        "They halve 3,000 frames to 1,500 with stride two",
+        "They expand 1,500 frames back to 3,000 before the encoder",
+        "They compress the 80 mel bins into a single feature channel",
+        "They replace positional encoding with a learned convolution"
+      ],
+      "correct": 0,
+      "explanation": "Kernel 3 with stride 2 halves the frame count. That cuts the encoder's sequence length without adding many parameters."
+    },
+    {
+      "stage": "post",
+      "question": "What change defines Whisper large-v3-turbo?",
+      "options": [
+        "Both stacks are halved, giving roughly the same total params",
+        "The decoder is cut to four layers while the encoder stays full",
+        "The mel bins are reduced, which speeds up the encoder",
+        "The encoder is cut to four layers while the decoder stays full"
+      ],
+      "correct": 1,
+      "explanation": "Turbo keeps the 32-layer encoder and cuts the decoder to four layers. Decoding gets about 8x faster with under one WER point of regression."
+    },
+    {
+      "stage": "post",
+      "question": "Which capability does Whisper explicitly lack?",
+      "options": [
+        "Translation of speech into English text",
+        "Speaker diarization, identifying who is speaking",
+        "Multilingual transcription across dozens of languages",
+        "Timestamp prediction for segments of the audio"
+      ],
+      "correct": 1,
+      "explanation": "Whisper does not do diarization. The lesson suggests pairing it with pyannote to answer who is speaking."
+    }
+  ]
+}

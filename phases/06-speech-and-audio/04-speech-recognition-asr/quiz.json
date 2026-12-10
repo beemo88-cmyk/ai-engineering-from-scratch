@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why is ASR structurally hard beyond just classifying frames?",
+      "options": [
+        "Audio frames do not align one-to-one with output tokens",
+        "Microphones cannot capture frequencies above 4 kHz",
+        "Text tokenizers cannot represent punctuation marks",
+        "Neural networks cannot process variable-length input"
+      ],
+      "correct": 0,
+      "explanation": "The same word can take 200 ms or 1200 ms, and silence punctuates speech, so the number of output tokens is unknown in advance. CTC, RNN-T, and attention each solve that alignment problem differently."
+    },
+    {
+      "stage": "pre",
+      "question": "What does the CTC blank token signal?",
+      "options": [
+        "An unknown character outside the vocabulary",
+        "The start of a new utterance",
+        "No emission at this frame",
+        "A word boundary between two tokens"
+      ],
+      "correct": 2,
+      "explanation": "Blank means the model emits nothing for that frame. Decoding collapses repeats and removes blanks to recover the target string."
+    },
+    {
+      "stage": "post",
+      "question": "A greedy CTC decode sees the frame sequence a a _ _ a b b _ c. What is the output?",
+      "options": [
+        "a b b c",
+        "a a a b c",
+        "a a b b c",
+        "a a b c"
+      ],
+      "correct": 3,
+      "explanation": "Collapse consecutive repeats, then drop blanks: a a _ _ a b b _ c becomes a a b c. The blank separates the two runs of a."
+    },
+    {
+      "stage": "post",
+      "question": "What does RNN-T add over CTC?",
+      "options": [
+        "It is non-autoregressive and always lower latency",
+        "It models token history and adds an internal LM",
+        "It removes the need for any encoder network",
+        "It requires no alignment information during training"
+      ],
+      "correct": 1,
+      "explanation": "RNN-T adds a predictor over token history and a joiner, so it explicitly models conditional dependence. That gives it an internal language model while staying streamable."
+    },
+    {
+      "stage": "post",
+      "question": "How is Word Error Rate computed?",
+      "options": [
+        "(S + D + I) / N",
+        "I / (S + D + N)",
+        "(N - S) / N",
+        "(S + D) / (S + I)"
+      ],
+      "correct": 0,
+      "explanation": "WER is substitutions plus deletions plus insertions, divided by the reference word count N. It matches word-level Levenshtein edit distance."
+    }
+  ]
+}

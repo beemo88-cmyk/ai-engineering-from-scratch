@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why do audio models work on codec tokens instead of raw samples?",
+      "options": [
+        "Raw audio cannot be stored as a numeric array",
+        "A five-second clip has far too many samples for attention",
+        "Transformers cannot process one-dimensional signals",
+        "Codec tokens are the only way to hear the output"
+      ],
+      "correct": 1,
+      "explanation": "A few seconds of audio is tens of thousands of samples, too long for attention. Neural codecs reduce it to tokens at 50-75 Hz."
+    },
+    {
+      "stage": "pre",
+      "question": "What does residual vector quantization (RVQ) produce?",
+      "options": [
+        "A mel spectrogram with fixed frequency bins",
+        "A cascade of codebook indices for each residual",
+        "A single scalar per audio frame",
+        "A continuous latent with no discretization"
+      ],
+      "correct": 2,
+      "explanation": "RVQ applies a cascade of quantizers, each coding the residual left by the previous one. The decoder sums the codebook vectors."
+    },
+    {
+      "stage": "post",
+      "question": "Which approach tends to win for streaming speech in this lesson?",
+      "options": [
+        "Training a separate GAN per phoneme",
+        "Batch flow matching over the whole clip",
+        "Pixel-space diffusion applied to waveforms",
+        "Token-autoregressive generation over codec tokens"
+      ],
+      "correct": 3,
+      "explanation": "Token-autoregressive models are naturally causal and stream well, which suits live speech. Flow matching renders a fixed clip in one pass."
+    },
+    {
+      "stage": "post",
+      "question": "What limits output quality even when the generator is strong?",
+      "options": [
+        "The number of GPUs used for sampling",
+        "The choice of random seed",
+        "The quality of the neural audio codec",
+        "The length of the text prompt"
+      ],
+      "correct": 2,
+      "explanation": "The codec caps fidelity: if it cannot represent a sound, no generator can recover it. DAC is noted as the current open best."
+    },
+    {
+      "stage": "post",
+      "question": "Why can flow-matching audio models not stream trivially?",
+      "options": [
+        "They output tokens slower than real time",
+        "They render a fixed clip length in a single pass",
+        "They require paired audio and text at inference",
+        "They cannot condition on text prompts"
+      ],
+      "correct": 1,
+      "explanation": "Flow-matching audio models render a fixed clip length in a single pass. Streaming requires chunking with overlap, which adds latency."
+    }
+  ]
+}

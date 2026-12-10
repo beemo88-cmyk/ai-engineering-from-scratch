@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does a signal's sample rate measure?",
+      "options": [
+        "How many samples the ADC records per second",
+        "How many channels the audio file carries",
+        "How many bits are used to store each individual sample",
+        "How loud the loudest sample in the clip can be"
+      ],
+      "correct": 0,
+      "explanation": "Sample rate is the number of samples per second. It sets the highest frequency the recording can represent."
+    },
+    {
+      "stage": "pre",
+      "question": "What happens to energy above the Nyquist frequency when a signal is sampled?",
+      "options": [
+        "It is preserved exactly and reconstructed later",
+        "It is boosted and appears at even higher frequencies",
+        "It folds down into lower frequencies as aliasing",
+        "It is silently discarded by the analog-to-digital converter"
+      ],
+      "correct": 2,
+      "explanation": "The Nyquist frequency is sr/2, and energy above it aliases back down into the representable band. That is why anti-aliasing low-pass filters are required before downsampling."
+    },
+    {
+      "stage": "post",
+      "question": "At 16 kHz, what does a 1024-sample FFT give you?",
+      "options": [
+        "512 bins at 15.6 Hz resolution",
+        "512 bins at 31.25 Hz resolution",
+        "256 bins at 15.6 Hz resolution",
+        "1024 bins at 31.25 Hz resolution"
+      ],
+      "correct": 0,
+      "explanation": "A 1024-sample FFT yields 512 usable bins spanning 0-8 kHz at 15.6 Hz resolution. Bin k maps to k * sr / N Hz."
+    },
+    {
+      "stage": "post",
+      "question": "You sample a 7 kHz tone at 10 kHz. Where does the FFT peak appear?",
+      "options": [
+        "7 kHz, because the tone itself is unchanged",
+        "17 kHz, because the harmonics add together",
+        "3 kHz, because 10 - 7 kHz folds down",
+        "5 kHz, exactly at the Nyquist boundary"
+      ],
+      "correct": 2,
+      "explanation": "A 10 kHz sample rate has a 5 kHz Nyquist limit, so the 7 kHz tone folds to 10 - 7 = 3 kHz. This is the classic aliasing demonstration."
+    },
+    {
+      "stage": "post",
+      "question": "Whisper expects 16 kHz mono float32, but you pass 44.1 kHz stereo and get garbage. What is the correct diagnosis?",
+      "options": [
+        "A bit-depth mismatch between int16 and float32",
+        "An aliasing bug caused by the FFT window function",
+        "A tokenizer bug in the Whisper decoder vocabulary",
+        "A sample-rate and channel mismatch, not a model bug"
+      ],
+      "correct": 3,
+      "explanation": "The lesson's decision rule is to match the sample rate before anything else. Whisper needs 16 kHz mono float32, so resample and downmix first."
+    }
+  ]
+}

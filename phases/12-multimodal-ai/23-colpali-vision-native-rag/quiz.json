@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is late-interaction retrieval in the ColBERT sense?",
+      "options": [
+        "Many vectors per document scored with MaxSim",
+        "One vector per document scored by cosine similarity",
+        "A keyword index scored by term frequency",
+        "A cross-encoder that reads query and document together"
+      ],
+      "correct": 0,
+      "explanation": "Late interaction stores one vector per token or patch and scores with MaxSim, giving finer granularity than a single document vector."
+    },
+    {
+      "stage": "pre",
+      "question": "What does the MaxSim operation compute?",
+      "options": [
+        "The maximum score across all retrieved documents",
+        "Best matching document token per query token, summed",
+        "The mean similarity over all query-document pairs",
+        "The maximum document length allowed by the encoder"
+      ],
+      "correct": 1,
+      "explanation": "MaxSim takes, for every query token, the highest cosine similarity to any document token, then sums those maxima into one page score."
+    },
+    {
+      "stage": "post",
+      "question": "What is the main cost of ColPali's multi-vector representation?",
+      "options": [
+        "Storage grows with patches and vector dimension",
+        "The image encoder must be retrained per query",
+        "It cannot represent tables or charts",
+        "Retrieval requires running OCR at query time"
+      ],
+      "correct": 0,
+      "explanation": "Every page stores hundreds of patch vectors, so raw storage is far larger than text chunks; product quantization is used to shrink it."
+    },
+    {
+      "stage": "post",
+      "question": "How does VisRAG differ from ColPali?",
+      "options": [
+        "It pools each page into one vector for retrieval",
+        "It generates answers without any retrieval",
+        "It uses MaxSim over text tokens only",
+        "It requires per-word bounding boxes at indexing"
+      ],
+      "correct": 0,
+      "explanation": "VisRAG pools a page into a single vector, trading some recall for faster indexing and much smaller storage."
+    },
+    {
+      "stage": "post",
+      "question": "When does text-RAG still make sense over vision-native RAG?",
+      "options": [
+        "When the corpus is legal contracts with signatures",
+        "When documents are pure text with no layout signal",
+        "When the documents are financial reports full of charts",
+        "When pages contain annotated medical images"
+      ],
+      "correct": 1,
+      "explanation": "Text-only documents with little layout signal, and very large archives where storage dominates, remain good fits for text-RAG."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does Qwen2-VL's M-RoPE encode for each visual token?",
+      "options": [
+        "A learned table row fixed at pretraining",
+        "A scalar confidence for each patch",
+        "Three positions: temporal, height, and width",
+        "A single flattened index in reading order"
+      ],
+      "correct": 2,
+      "explanation": "M-RoPE splits the hidden dimension into temporal, height, and width bands and rotates each by its axis position."
+    },
+    {
+      "stage": "pre",
+      "question": "What is the point of dynamic-FPS sampling in a video VLM?",
+      "options": [
+        "It encodes every frame at the maximum possible resolution",
+        "It removes the need for a video encoder entirely",
+        "It chooses frame rate from motion, duration, and token budget",
+        "It replaces rotary positions with frame indices"
+      ],
+      "correct": 2,
+      "explanation": "Dynamic FPS samples faster during action and slower during static footage, so frames are spent where they carry signal."
+    },
+    {
+      "stage": "post",
+      "question": "Which connector did Qwen2-VL use in place of a Q-Former?",
+      "options": [
+        "A 2-layer MLP on merged patch tokens",
+        "A Perceiver resampler with 64 latents",
+        "A diffusion head over continuous patches",
+        "A VQ-VAE codebook"
+      ],
+      "correct": 0,
+      "explanation": "Qwen2-VL dropped the Q-Former and projected merged patch tokens into the LLM with a two-layer MLP."
+    },
+    {
+      "stage": "post",
+      "question": "What advantage does Qwen2.5-VL's absolute time encoding give over frame indices?",
+      "options": [
+        "Temporal IDs follow real timestamps, adding no tokens",
+        "It reduces the number of visual tokens per frame",
+        "It forces every video to a fixed frame rate",
+        "It lets the model skip temporal position entirely"
+      ],
+      "correct": 0,
+      "explanation": "M-RoPE's temporal axis uses each frame's actual timestamp, so the model can reason about seconds without any added text time markers."
+    },
+    {
+      "stage": "post",
+      "question": "Why does structured JSON output make Qwen2.5-VL easier to use as an agent?",
+      "options": [
+        "It removes the need for a vision encoder",
+        "It lets the model generate images as well as text",
+        "It guarantees the model never makes a mistake",
+        "It is parsed deterministically into tool calls"
+      ],
+      "correct": 3,
+      "explanation": "JSON output can be parsed directly with a JSON parser, avoiding the regex and ambiguity of free-form action text."
+    }
+  ]
+}

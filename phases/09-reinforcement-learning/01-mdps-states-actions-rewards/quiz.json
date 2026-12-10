@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What five objects make up a Markov Decision Process?",
+      "options": [
+        "Policies, values, returns, and a replay buffer",
+        "States, observations, labels, and a loss function",
+        "States, actions, transitions, rewards, and a discount",
+        "States, actions, rewards, and a fixed learning rate"
+      ],
+      "correct": 2,
+      "explanation": "An MDP is the tuple (S, A, P, R, gamma). Every algorithm in this phase optimizes over that shape."
+    },
+    {
+      "stage": "pre",
+      "question": "What does the Markov property say about the next state?",
+      "options": [
+        "The next state depends only on the current state and action",
+        "The policy is fixed and never changes during training",
+        "The next state depends on the full history of past states",
+        "The reward depends only on the action that was just taken"
+      ],
+      "correct": 0,
+      "explanation": "The Markov property states that P(s_next | s, a) equals P(s_next | full history). If it fails, the state representation is incomplete."
+    },
+    {
+      "stage": "post",
+      "question": "A discount of gamma = 0.99 gives an effective horizon of roughly how many steps?",
+      "options": [
+        "Infinite steps",
+        "About 100 steps",
+        "About 10 steps",
+        "About 1000 steps"
+      ],
+      "correct": 1,
+      "explanation": "Effective horizon is about 1 / (1 - gamma). With gamma = 0.99 that is roughly 100 steps."
+    },
+    {
+      "stage": "post",
+      "question": "Why is gamma = 1 dangerous on an infinite-horizon task?",
+      "options": [
+        "Values become infinite or unbounded",
+        "Transitions stop being stochastic",
+        "The agent becomes too myopic",
+        "Rewards are clipped to a small range"
+      ],
+      "correct": 0,
+      "explanation": "With no discounting and no terminal state, the summed reward can grow without bound. Cap the horizon or use gamma < 1."
+    },
+    {
+      "stage": "post",
+      "question": "Your agent needs the last three observations to decide. What is the standard fix?",
+      "options": [
+        "Increase the learning rate each episode",
+        "Lower the discount factor toward zero",
+        "Stack frames or use a recurrent state",
+        "Clip all rewards to plus or minus one"
+      ],
+      "correct": 2,
+      "explanation": "Frame stacking, as DQN does with 4 Atari frames, or a recurrent state supplies the missing history so the state becomes Markov."
+    }
+  ]
+}

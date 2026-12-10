@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is self-consistency as defined in the lesson?",
+      "options": [
+        "Running N different models once each and taking the highest-confidence answer",
+        "Asking one agent to critique its own answer repeatedly until it stops changing",
+        "Sampling one model N times at nonzero temperature and majority-voting the answers",
+        "Training a reward model on N human preferences and selecting the best output"
+      ],
+      "correct": 2,
+      "explanation": "Wang et al. 2022 sampled the same model many times and voted on reasoning-path answers. It is the single-agent precursor to multi-agent voting."
+    },
+    {
+      "stage": "pre",
+      "question": "Which debate topology connects every agent to every other agent?",
+      "options": [
+        "Graph, which allows any-to-any information flow",
+        "Star, where all agents talk only to one hub",
+        "Tree, where agents are arranged in a hierarchy",
+        "Chain, where each agent sees only the prior output"
+      ],
+      "correct": 3,
+      "explanation": "Graph topology is any-to-any, including fully connected cliques and arbitrary DAGs. Star, chain, and tree restrict who can talk to whom."
+    },
+    {
+      "stage": "post",
+      "question": "What did MultiAgentBench find about topology and agent count?",
+      "options": [
+        "Graph wins on research, star on fast factual tasks, and a coordination tax appears past about four agents",
+        "Chain wins on research, graph on pipelines, and cost falls as more agents are added",
+        "Topology makes no measurable difference once all agents use the same base model",
+        "Tree wins every task category, and quality keeps improving without limit as agents are added"
+      ],
+      "correct": 0,
+      "explanation": "Graph lets agents critique each other and wins on research. Star's hub filters fast factual answers. Beyond roughly four agents on graph, cost grows faster than quality."
+    },
+    {
+      "stage": "post",
+      "question": "Why does swapping in a different base model often beat adding another copy of the same model?",
+      "options": [
+        "A different model adds an independent error source, while a copy adds a correlated sample",
+        "A different model removes the need for a judge or verifier in the ensemble",
+        "Copies of one model cannot vote, because they produce identical message ids",
+        "Different models always use fewer tokens, so the ensemble becomes cheaper per answer"
+      ],
+      "correct": 2,
+      "explanation": "Monoculture makes consensus meaningless: copies share the same systematic bias. Heterogeneity decorrelates errors, so three different models can beat five copies of one."
+    },
+    {
+      "stage": "post",
+      "question": "What is AgentVerse's conformity behavior, and how is it mitigated?",
+      "options": [
+        "An agent volunteers for work it is not assigned; add a strict task-assignment schema",
+        "An agent refuses to vote without confidence scores; require a calibrated probe",
+        "An agent aligns with a critic even when the critic is wrong; bound rounds and use a separate judge",
+        "An agent repeats the question back to the group; add a question re-injection rule"
+      ],
+      "correct": 2,
+      "explanation": "Conformity is the debate equivalent of sycophancy, which is why debate-until-agreement rewards bullies. Bounded rounds with a separate judge limit it."
+    }
+  ]
+}

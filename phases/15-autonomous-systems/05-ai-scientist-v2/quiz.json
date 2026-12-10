@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why is research harder to close than AlphaEvolve's loop?",
+      "options": [
+        "It lacks a machine-checkable correctness criterion",
+        "It runs without any language model",
+        "It has a much smaller space of hypotheses",
+        "It requires no code execution at all"
+      ],
+      "correct": 0,
+      "explanation": "A paper is judged by reviewers, not by a unit test, so the loop is harder to close."
+    },
+    {
+      "stage": "pre",
+      "question": "What was v2's key technical addition over v1?",
+      "options": [
+        "Vision-language critique of figures",
+        "A fully human-written literature review",
+        "A formal proof of each hypothesis",
+        "A fixed template for every experiment"
+      ],
+      "correct": 0,
+      "explanation": "v2 removed the template requirement and added a VLM critique loop over figures."
+    },
+    {
+      "stage": "post",
+      "question": "Beel et al. found 42% of experiments failed from what?",
+      "options": [
+        "Peer reviewers rejecting the paper",
+        "Figures being too low resolution",
+        "Sandboxes blocking all network access",
+        "Coding errors in generated code"
+      ],
+      "correct": 3,
+      "explanation": "Bad imports, shape mismatches, and undefined variables were the measured failures."
+    },
+    {
+      "stage": "post",
+      "question": "Why is polish masking a serious risk?",
+      "options": [
+        "It reduces novelty-check accuracy",
+        "Convincing output hides weak experiments",
+        "It slows the execution sandbox down",
+        "It makes the paper longer to review"
+      ],
+      "correct": 1,
+      "explanation": "Presentation quality exceeding experimental quality is more dangerous than obvious failure."
+    },
+    {
+      "stage": "post",
+      "question": "What isolation does Sakana's README recommend at minimum?",
+      "options": [
+        "Docker isolation for LLM-written code",
+        "A separate GPU for each experiment",
+        "Running everything as root for speed",
+        "No isolation because code is reviewed"
+      ],
+      "correct": 0,
+      "explanation": "The codebase executes LLM-written code, and the README warns that safety cannot be guaranteed."
+    }
+  ]
+}

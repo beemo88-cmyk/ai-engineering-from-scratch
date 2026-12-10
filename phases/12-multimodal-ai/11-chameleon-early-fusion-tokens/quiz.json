@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What defines early fusion in Chameleon?",
+      "options": [
+        "Text is transcribed from images before training",
+        "Images become discrete tokens in a shared vocabulary",
+        "The model uses two independent output decoders",
+        "Images enter through a separate cross-attention bridge"
+      ],
+      "correct": 1,
+      "explanation": "A VQ tokenizer turns an image into discrete indices, and text and image share one token vocabulary and one autoregressive loss."
+    },
+    {
+      "stage": "pre",
+      "question": "What does the VQ-VAE tokenizer produce for an image?",
+      "options": [
+        "Integer indices from a learned codebook",
+        "A text caption written by the encoder",
+        "A set of bounding boxes and labels",
+        "A continuous latent vector with no quantization"
+      ],
+      "correct": 0,
+      "explanation": "Each spatial feature is replaced by the index of its nearest codebook entry, yielding a discrete token sequence."
+    },
+    {
+      "stage": "post",
+      "question": "Which set of tricks did Chameleon use to stabilize early-fusion training?",
+      "options": [
+        "QK-Norm, extra dropout, and LayerNorm ordering",
+        "Beam search, top-k sampling, and temperature decay",
+        "Classifier-free guidance and random masking",
+        "Frozen encoders, LoRA adapters, and gradient clipping"
+      ],
+      "correct": 0,
+      "explanation": "QK-Norm controls attention logit magnitude, dropout after each residual add regularizes, and extra LayerNorm ordering stabilizes deep gradient flow."
+    },
+    {
+      "stage": "post",
+      "question": "Why can Chameleon generate text and images in a single inference call?",
+      "options": [
+        "It decodes image tokens with an external VAE only",
+        "It switches to a different vocabulary for each modality",
+        "One shared vocabulary and decoder predict either modality",
+        "It runs a separate diffusion model beside the LLM"
+      ],
+      "correct": 2,
+      "explanation": "With image tokens in the same ID space as text, the same next-token decoder can emit an interleaved sequence of text and image tokens."
+    },
+    {
+      "stage": "post",
+      "question": "What ultimately caps Chameleon's image-generation quality?",
+      "options": [
+        "The VQ tokenizer's reconstruction ceiling",
+        "The absence of a modality separator token",
+        "The size of the text BPE vocabulary",
+        "The number of attention heads in the LLM"
+      ],
+      "correct": 0,
+      "explanation": "At 8192 codebook entries and 1024 tokens per image, the tokenizer's lossy reconstruction bounds achievable PSNR and visual fidelity."
+    }
+  ]
+}

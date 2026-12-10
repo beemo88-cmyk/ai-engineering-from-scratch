@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What are the two stages of a latent diffusion model?",
+      "options": [
+        "A text encoder that writes captions, then a decoder that reads them",
+        "A GAN that generates images, then a classifier that filters them",
+        "A tokenizer that makes codes, then a codec that plays them back",
+        "A VAE that compresses images, then diffusion in its latent space"
+      ],
+      "correct": 3,
+      "explanation": "Stage one trains a VAE that compresses images to latents. Stage two runs diffusion on those latents, and the decoder turns samples back into images."
+    },
+    {
+      "stage": "pre",
+      "question": "Why run diffusion in a VAE latent space instead of pixel space?",
+      "options": [
+        "Latents are much smaller, so each step is cheaper",
+        "Latents make the adversarial training loss unnecessary",
+        "Latents allow exact likelihood evaluation",
+        "Latents remove the need for a text encoder"
+      ],
+      "correct": 0,
+      "explanation": "Working in the latent space shrinks the spatial size dramatically, so each denoising step is much cheaper. The diffusion loss itself is unchanged."
+    },
+    {
+      "stage": "post",
+      "question": "What does classifier-free guidance do at inference?",
+      "options": [
+        "Replaces cross-attention with self-attention layers",
+        "Drops the label to train the model unconditionally",
+        "Trains a separate classifier to grade each sample",
+        "Mixes conditional and unconditional noise predictions"
+      ],
+      "correct": 1,
+      "explanation": "CFG combines conditional and unconditional noise predictions as (1+w) eps_cond - w eps_uncond. Higher w strengthens prompt adherence at the cost of diversity."
+    },
+    {
+      "stage": "post",
+      "question": "What does the VAE scaling factor such as 0.18215 correct?",
+      "options": [
+        "The resolution of the VAE decoder output",
+        "The learning rate used during diffusion training",
+        "The variance gap between latents and unit scale",
+        "The number of channels in the text encoder output"
+      ],
+      "correct": 2,
+      "explanation": "Encoded latents have a different variance from unit scale. The scaling factor, about 0.18215 for SD 1.x, corrects it before diffusion."
+    },
+    {
+      "stage": "post",
+      "question": "How does text conditioning enter a Stable Diffusion U-Net?",
+      "options": [
+        "By concatenating the prompt text to the image tensor",
+        "Through cross-attention where text tokens are keys and values",
+        "By adding the prompt embedding to every output pixel",
+        "By retraining the VAE decoder on captions"
+      ],
+      "correct": 1,
+      "explanation": "Text tokens enter through cross-attention, where image features are queries and text tokens are keys and values. That is the only way text influences the image."
+    }
+  ]
+}

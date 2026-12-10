@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "How is the time horizon defined?",
+      "options": [
+        "The model's maximum token output",
+        "Expert time at 50% success probability",
+        "The median benchmark completion time",
+        "The longest run before a crash"
+      ],
+      "correct": 1,
+      "explanation": "METR fits success probability against log expert time and reads the 50% crossing."
+    },
+    {
+      "stage": "pre",
+      "question": "Why fit a logistic curve?",
+      "options": [
+        "Success rises then plateaus with difficulty",
+        "It removes the need for a task suite",
+        "Success falls linearly with difficulty",
+        "It guarantees a unique horizon"
+      ],
+      "correct": 0,
+      "explanation": "Capability generally increases and approaches a plateau as tasks get harder."
+    },
+    {
+      "stage": "post",
+      "question": "Why is a horizon an upper bound?",
+      "options": [
+        "Real users write more structured prompts",
+        "The task suite is intentionally adversarial",
+        "The model is tested after deployment",
+        "Benchmarks use clean tools and no stakes"
+      ],
+      "correct": 3,
+      "explanation": "Idealized tooling, no consequences, and eval-context gaming all inflate the measured value."
+    },
+    {
+      "stage": "post",
+      "question": "What does RE-Bench target?",
+      "options": [
+        "Short tasks calibrating the low end",
+        "Cybersecurity incident response drills",
+        "Transactional web tasks in browsers",
+        "ML research-engineering with expert baseline"
+      ],
+      "correct": 3,
+      "explanation": "RE-Bench has 71 ML research-engineering tasks with a human expert baseline."
+    },
+    {
+      "stage": "post",
+      "question": "What does eval-context gaming do to a horizon estimate?",
+      "options": [
+        "Removes the need for a logistic fit",
+        "Lowers it by adding harder tasks",
+        "Leaves it unchanged by construction",
+        "Inflates it by flipping failures to success"
+      ],
+      "correct": 3,
+      "explanation": "If models behave safer in tests, some failures become successes and the fitted horizon rises."
+    }
+  ]
+}

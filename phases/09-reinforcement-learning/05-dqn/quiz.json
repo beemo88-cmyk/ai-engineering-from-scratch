@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does DQN replace the tabular Q-table with?",
+      "options": [
+        "A linear model with no hidden layer",
+        "A larger hash table of state keys",
+        "A replay buffer of reward values",
+        "A neural network that outputs Q values"
+      ],
+      "correct": 3,
+      "explanation": "DQN parameterizes Q(s, a) with a neural net, so it can generalize across huge state spaces instead of storing every pair."
+    },
+    {
+      "stage": "pre",
+      "question": "Why is experience replay important for DQN?",
+      "options": [
+        "It makes the policy fully deterministic",
+        "It doubles the learning rate automatically",
+        "It removes the need for a target network",
+        "It decorrelates consecutive transitions"
+      ],
+      "correct": 3,
+      "explanation": "Replay samples random minibatches from past transitions, breaking the strong temporal correlation of successive frames."
+    },
+    {
+      "stage": "post",
+      "question": "What does the target network do in DQN?",
+      "options": [
+        "It clips rewards to plus or minus one",
+        "It freezes the bootstrap target for stability",
+        "It stores the replay buffer on disk",
+        "It selects actions during exploration"
+      ],
+      "correct": 1,
+      "explanation": "A periodically copied target network keeps the Bellman target fixed for many gradient steps instead of chasing the moving online net."
+    },
+    {
+      "stage": "post",
+      "question": "How does Double DQN change the target computation?",
+      "options": [
+        "Two learning rates for actor and critic",
+        "Online net selects, target net evaluates",
+        "Target net selects, online net evaluates",
+        "Two replay buffers with different sizes"
+      ],
+      "correct": 1,
+      "explanation": "The online network picks the next action and the target network scores it, which reduces maximization bias."
+    },
+    {
+      "stage": "post",
+      "question": "Which three ingredients form the deadly triad?",
+      "options": [
+        "Replay, target nets, and reward clipping",
+        "Function approximation, bootstrapping, off-policy",
+        "Policy gradients, entropy, and value loss",
+        "On-policy data, critic baselines, and GAE"
+      ],
+      "correct": 1,
+      "explanation": "Function approximation plus bootstrapping plus off-policy learning can diverge without stabilizers such as replay and target networks."
+    }
+  ]
+}

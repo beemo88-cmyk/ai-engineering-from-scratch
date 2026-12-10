@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why does RLHF learn from pairwise comparisons rather than direct scores?",
+      "options": [
+        "Comparisons need no human labeling effort",
+        "Comparisons give an exact numeric reward",
+        "Comparisons remove the need for a policy",
+        "Humans can rank outputs but not write a reward"
+      ],
+      "correct": 3,
+      "explanation": "Helpfulness has no closed-form formula, but people can cheaply choose the better of two responses at scale."
+    },
+    {
+      "stage": "pre",
+      "question": "Which loss trains the reward model on preference pairs?",
+      "options": [
+        "Mean squared error on token counts",
+        "Contrastive triplet margin loss",
+        "Cross-entropy over the next token",
+        "Bradley-Terry pairwise logistic loss"
+      ],
+      "correct": 3,
+      "explanation": "The Bradley-Terry loss maximizes the log-sigmoid of the score gap between the preferred and rejected responses."
+    },
+    {
+      "stage": "post",
+      "question": "What is the purpose of the KL penalty during RLHF?",
+      "options": [
+        "Keep the policy near the SFT reference",
+        "Speed up PPO by reducing epochs",
+        "Remove length bias from the RM",
+        "Make the reward model larger"
+      ],
+      "correct": 0,
+      "explanation": "The KL term regularizes the policy toward the reference so it does not drift into regions where the reward model is unreliable."
+    },
+    {
+      "stage": "post",
+      "question": "Which pattern is a symptom of reward hacking?",
+      "options": [
+        "Reward climbs while human eval stalls",
+        "KL stays flat at exactly zero",
+        "Clip fraction stays near zero",
+        "Reward falls while human eval rises"
+      ],
+      "correct": 0,
+      "explanation": "Over-optimization shows as the reward-model score rising while blind human evaluation plateaus or drops."
+    },
+    {
+      "stage": "post",
+      "question": "How large should the reward model be relative to the policy?",
+      "options": [
+        "At least as large as the policy",
+        "Independent of the policy size",
+        "Exactly the same tokenizer only",
+        "Smaller than the policy model"
+      ],
+      "correct": 0,
+      "explanation": "A reward model smaller than the policy cannot faithfully score its outputs, so it should be at least as large."
+    }
+  ]
+}

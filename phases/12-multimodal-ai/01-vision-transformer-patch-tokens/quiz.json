@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does the ViT patch embedding step do to an image?",
+      "options": [
+        "It applies global average pooling over the full image grid",
+        "It converts pixel values into text vocabulary identifiers",
+        "It reconstructs the image through a convolutional decoder",
+        "It maps each flattened patch into a hidden-dimension vector"
+      ],
+      "correct": 3,
+      "explanation": "Each P x P x 3 patch is flattened and passed through one shared linear projection, which is equivalent to a strided convolution."
+    },
+    {
+      "stage": "pre",
+      "question": "Which pooling choice produces an image-level vector by averaging patch-token states?",
+      "options": [
+        "Mean pooling over the patch-token outputs",
+        "Adding register tokens that absorb attention artifacts",
+        "Prepending a learnable CLS token to the sequence",
+        "Skipping pooling and feeding every patch to the LLM"
+      ],
+      "correct": 0,
+      "explanation": "Mean pooling averages the output hidden states of the patch tokens. CLS pooling uses the prepended token instead, and registers are discarded scaffolding."
+    },
+    {
+      "stage": "post",
+      "question": "At resolution 224 with patch size 16, what is the ViT-B/16 sequence length including the CLS token?",
+      "options": [
+        "768",
+        "256",
+        "197",
+        "196"
+      ],
+      "correct": 2,
+      "explanation": "A 224/16 grid is 14x14 = 196 patches, and adding the CLS token gives 197 positions."
+    },
+    {
+      "stage": "post",
+      "question": "Why are register tokens discarded before the patch tokens are handed to an LLM?",
+      "options": [
+        "They carry the image-level class logits",
+        "They encode the positional rotation angles",
+        "They store the patch projection weights",
+        "They are attention scaffolding, not image content"
+      ],
+      "correct": 3,
+      "explanation": "Registers absorb high-norm attention artifacts during pretraining. They are not content tokens, so VLMs drop them before LLM handoff."
+    },
+    {
+      "stage": "post",
+      "question": "Which positional scheme lets a ViT handle a different grid size at inference without interpolating a table?",
+      "options": [
+        "A learnable 1D position embedding per index",
+        "A per-patch scalar added after the final layer",
+        "2D-RoPE that rotates queries and keys by row and column",
+        "A fixed sinusoidal table tied to training resolution"
+      ],
+      "correct": 2,
+      "explanation": "2D-RoPE derives relative position from rotation angles, so no position table is bound to the training grid."
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What are the two stages of the 2026 3D generation stack?",
+      "options": [
+        "Render a depth map, then invert it with a VAE",
+        "Encode text, then decode it into voxels directly",
+        "Train a GAN, then train a discriminator on meshes",
+        "Generate multi-view images, then fit a 3D representation"
+      ],
+      "correct": 3,
+      "explanation": "The stack first generates consistent 2D views with diffusion, then fits a 3D representation such as Gaussian splatting. Reconstruction is a separate problem from generation."
+    },
+    {
+      "stage": "pre",
+      "question": "What does 3D Gaussian Splatting represent a scene as?",
+      "options": [
+        "A dense voxel grid at 512 cubed resolution",
+        "A cloud of 3D Gaussians with position and colour",
+        "A triangle mesh with a fixed topology",
+        "A single neural network mapping rays to colour"
+      ],
+      "correct": 1,
+      "explanation": "3DGS represents a scene as about a million 3D Gaussians with position, covariance, opacity and colour. Rendering projects and alpha-composites them."
+    },
+    {
+      "stage": "post",
+      "question": "Why is view consistency critical for multi-view diffusion?",
+      "options": [
+        "Inconsistent views increase the render frame rate",
+        "Disagreeing views produce a blurry 3D fit",
+        "Consistent views remove the need for any 3D fit",
+        "View consistency is only needed for video output"
+      ],
+      "correct": 1,
+      "explanation": "If independently generated views disagree about structure, the 3D fit averages the conflict into a blur. Shared attention in multi-view diffusion reduces this."
+    },
+    {
+      "stage": "post",
+      "question": "Why is NeRF slower to render than Gaussian splatting?",
+      "options": [
+        "It uses alpha compositing instead of ray marching",
+        "It requires a GAN discriminator at render time",
+        "It stores the scene as an explicit voxel grid",
+        "It needs many MLP evaluations along each ray"
+      ],
+      "correct": 3,
+      "explanation": "NeRF integrates an MLP along every ray, so a render needs millions of network evaluations. Gaussian splatting projects explicit primitives and is much faster."
+    },
+    {
+      "stage": "post",
+      "question": "What is densification in 3DGS training?",
+      "options": [
+        "Downsampling the input photos before fitting",
+        "Replacing Gaussians with a polygon mesh",
+        "Merging all Gaussians into a single opaque blob",
+        "Splitting or cloning splats in high-gradient regions"
+      ],
+      "correct": 3,
+      "explanation": "Densification splits or clones Gaussians in high-gradient regions during fitting. Pruning removes excess splats so the model does not explode."
+    }
+  ]
+}

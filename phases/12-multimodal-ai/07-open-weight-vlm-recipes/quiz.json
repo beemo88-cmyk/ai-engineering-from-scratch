@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "According to the Prismatic controlled comparison, which factor explains the most variance?",
+      "options": [
+        "Learning-rate schedule",
+        "Encoder choice",
+        "Connector architecture",
+        "Per-image visual-token count"
+      ],
+      "correct": 3,
+      "explanation": "Prismatic attributes roughly 60% of variance to the per-image visual-token count, versus about 20% for encoder choice and 5% for connector architecture."
+    },
+    {
+      "stage": "pre",
+      "question": "What did the MM1 and Idefics2 ablations find about encoder versus connector?",
+      "options": [
+        "Encoder choice matters more than connector architecture",
+        "Both axes have essentially no effect on benchmarks",
+        "Only the LLM size affects any benchmark score",
+        "Connector architecture matters more than encoder choice"
+      ],
+      "correct": 0,
+      "explanation": "Swapping to a stronger encoder moved MMMU by several points, while swapping connector types at a fixed token count moved it by less than one."
+    },
+    {
+      "stage": "post",
+      "question": "What distinguishes Molmo's PixMo training data?",
+      "options": [
+        "It uses no image-caption pairs at all",
+        "It uses detailed human captions without distillation",
+        "It contains only short web alt-text captions",
+        "It is generated entirely by GPT-4V distillation"
+      ],
+      "correct": 1,
+      "explanation": "PixMo contains dense human-written captions collected from speech; Molmo's gains are attributed to caption density and factual grounding rather than synthetic distillation."
+    },
+    {
+      "stage": "post",
+      "question": "What is the practical conclusion about connector design at a fixed visual-token budget?",
+      "options": [
+        "Only convolutional connectors can handle high resolution",
+        "A Q-Former is always several points better than an MLP",
+        "The connector must match the LLM's parameter count",
+        "Architecture is roughly a wash; token count matters more"
+      ],
+      "correct": 3,
+      "explanation": "MM1, Idefics2, Prismatic, and MM-Interleaved all found connector architecture within about one point at equal token count."
+    },
+    {
+      "stage": "post",
+      "question": "What visual-token range does the lesson call the sweet spot for most open VLMs?",
+      "options": [
+        "4096 or more tokens per image",
+        "576 to 1024 tokens per image",
+        "16 to 32 tokens per image",
+        "64 to 128 tokens per image"
+      ],
+      "correct": 1,
+      "explanation": "The lesson states 64 tokens is too few for OCR, 576 to 1024 is the sweet spot, and 2048+ helps mainly documents and charts."
+    }
+  ]
+}

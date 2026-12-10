@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why is indirect prompt injection hard to patch fully?",
+      "options": [
+        "Models cannot read page content",
+        "Browsers block all HTML sanitizers",
+        "URL fragments are never parsed",
+        "Reading and acting share one token stream"
+      ],
+      "correct": 3,
+      "explanation": "Any content the agent reads could carry instructions, so defenses reduce blast radius rather than close the class."
+    },
+    {
+      "stage": "pre",
+      "question": "What does a read/write boundary do?",
+      "options": [
+        "Gates side effects that follow outside content",
+        "Sanitizes every fetched page before it reaches the model",
+        "Encrypts the agent's cookie jar",
+        "Blocks all outbound HTTP requests"
+      ],
+      "correct": 0,
+      "explanation": "Reading is never consequential; writing after out-of-trust content needs fresh approval."
+    },
+    {
+      "stage": "post",
+      "question": "How does Tainted Memories work?",
+      "options": [
+        "Crashing the browser sandbox",
+        "Overloading the model's context window",
+        "Replacing the benchmark scorer",
+        "Binding instructions into durable memory"
+      ],
+      "correct": 3,
+      "explanation": "A crafted page gets the agent to store a payload that fires in a later session."
+    },
+    {
+      "stage": "post",
+      "question": "Why are browser benchmark scores not interchangeable?",
+      "options": [
+        "Each measures a different task axis",
+        "BrowseComp tests desktop control",
+        "They all use the same task set",
+        "OSWorld measures only fact lookup"
+      ],
+      "correct": 0,
+      "explanation": "BrowseComp measures fact finding; OSWorld measures desktop control; WebArena measures transactional flows."
+    },
+    {
+      "stage": "post",
+      "question": "What did WebArena-Verified fix?",
+      "options": [
+        "The complete absence of any harder tasks in the set",
+        "A too-small BrowseComp suite",
+        "False negatives in the original scoring",
+        "Missing multilingual support"
+      ],
+      "correct": 2,
+      "explanation": "It regraded with human-curated criteria and added a 258-task Hard subset."
+    }
+  ]
+}

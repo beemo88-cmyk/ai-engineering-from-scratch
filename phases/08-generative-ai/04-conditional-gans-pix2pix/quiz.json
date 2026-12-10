@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does a conditional GAN add to the standard GAN setup?",
+      "options": [
+        "A second generator that reverses the mapping",
+        "A condition fed to both the generator and discriminator",
+        "An extra discriminator for every training class",
+        "A pretrained classifier used as the loss function"
+      ],
+      "correct": 2,
+      "explanation": "A conditional GAN feeds a condition such as a class label or image to both G and D. D then judges whether the output is consistent with that condition."
+    },
+    {
+      "stage": "pre",
+      "question": "Why does Pix2Pix use a U-Net generator?",
+      "options": [
+        "U-Nets are the only architecture that can be conditioned",
+        "Skip connections preserve high-frequency detail from the input",
+        "It compresses the image to a single latent vector",
+        "It removes the need for any adversarial loss term"
+      ],
+      "correct": 1,
+      "explanation": "U-Net skip connections carry high-frequency input detail across the bottleneck. Without them, fine structure such as edges disappears."
+    },
+    {
+      "stage": "post",
+      "question": "What does the PatchGAN discriminator output?",
+      "options": [
+        "A latent vector that can be decoded back to pixels",
+        "A single real or fake score for the whole image",
+        "A segmentation map of every object in the image",
+        "A grid of scores, one per local receptive field"
+      ],
+      "correct": 1,
+      "explanation": "PatchGAN outputs a grid of scores, each judging a local receptive field. Averaging them encodes the assumption that realism is local."
+    },
+    {
+      "stage": "post",
+      "question": "Why is the L1 term included in the Pix2Pix generator loss?",
+      "options": [
+        "It guarantees the output is pixel-identical to the input",
+        "It makes the discriminator's patches larger",
+        "It stabilizes training and pulls output toward the target",
+        "It replaces the adversarial loss entirely in practice"
+      ],
+      "correct": 2,
+      "explanation": "The L1 term anchors the generator to the paired target and stabilizes adversarial training. It also gives sharper edges than L2."
+    },
+    {
+      "stage": "post",
+      "question": "What does CycleGAN add so it can train without paired data?",
+      "options": [
+        "A second discriminator per image category",
+        "A cycle-consistency loss between two generators",
+        "A larger PatchGAN with more output cells",
+        "A pretrained depth estimator as a condition"
+      ],
+      "correct": 1,
+      "explanation": "CycleGAN uses two generators and a cycle-consistency loss, so F(G(x)) approximates x. This removes the need for paired examples."
+    }
+  ]
+}

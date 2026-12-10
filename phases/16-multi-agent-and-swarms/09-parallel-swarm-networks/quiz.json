@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "How is work assigned in a swarm architecture?",
+      "options": [
+        "Each worker is statically bound to one task before the run starts",
+        "A human operator dispatches every task to a named worker thread",
+        "A supervisor agent assigns each task to a specific worker in turn",
+        "Workers pull tasks from a shared queue with no central orchestrator"
+      ],
+      "correct": 3,
+      "explanation": "Swarm replaces the central planner with a shared event bus or queue. Each worker repeatedly pulls a task, processes it, and writes the result back."
+    },
+    {
+      "stage": "pre",
+      "question": "For which workload is swarm a good fit?",
+      "options": [
+        "A single complex research question that needs one coherent plan",
+        "A linear workflow where each step needs the previous step's output",
+        "A task that must be reproduced exactly from a central log after a bug",
+        "Many independent tasks with variable durations and no strict ordering"
+      ],
+      "correct": 0,
+      "explanation": "Swarm suits independent, variable-duration work where throughput matters more than determinism. Ordered workflows and global-plan tasks need a planner."
+    },
+    {
+      "stage": "post",
+      "question": "Why can a swarm break an ordered workflow?",
+      "options": [
+        "Workers refuse to enqueue follow-up tasks after writing a result",
+        "A later step can be pulled and run before the step it depends on finishes",
+        "The queue always processes tasks in the exact reverse order they arrived",
+        "The shared queue serializes every task through a single worker thread"
+      ],
+      "correct": 1,
+      "explanation": "Without a coordinator enforcing dependencies, step 3 may fire before step 2 is done. Swarm is for independent tasks, not pipelines."
+    },
+    {
+      "stage": "post",
+      "question": "What causes starvation in a swarm, and what mitigation does the lesson give?",
+      "options": [
+        "The producer outpaces the workers; add back-pressure to slow the producer down",
+        "Long tasks are never picked while fast tasks keep arriving; use priority queues with aging",
+        "Workers crash mid-run and lose their task; use a durable queue and idempotent workers",
+        "One worker gets most of the tasks; add a hot-spot detector and rebalance the queue"
+      ],
+      "correct": 3,
+      "explanation": "If workers always pull the fastest-available task, long jobs wait until they are the only ones left. Aging raises a waiting task's priority over time."
+    },
+    {
+      "stage": "post",
+      "question": "What does the Matrix framework contribute to swarm design?",
+      "options": [
+        "It stores all agent state in one shared context window for easy debugging",
+        "It reintroduces a central supervisor to make swarm execution deterministic",
+        "It replaces queues with direct function calls between worker threads",
+        "It serializes both control and data flow as messages on distributed queues"
+      ],
+      "correct": 3,
+      "explanation": "Matrix removes the central coordinator and makes coordination a question of which message topic an agent subscribes to. Fault tolerance comes from message durability."
+    }
+  ]
+}

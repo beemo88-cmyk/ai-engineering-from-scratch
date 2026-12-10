@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What links several spans into one trace?",
+      "options": [
+        "A shared model name",
+        "A shared exporter",
+        "A shared trace id",
+        "A shared API key"
+      ],
+      "correct": 2,
+      "explanation": "All spans in a trace share one trace id, and span ids encode parent-child links. That nesting is what gives you one end-to-end view."
+    },
+    {
+      "stage": "pre",
+      "question": "Which span kind fits an outbound call to an LLM provider?",
+      "options": [
+        "INTERNAL",
+        "PRODUCER",
+        "CLIENT",
+        "SERVER"
+      ],
+      "correct": 2,
+      "explanation": "CLIENT is used for calls that cross a process boundary, such as an LLM provider or an MCP server. INTERNAL covers the agent's own loop steps and tool execution."
+    },
+    {
+      "stage": "post",
+      "question": "Which attribute identifies one specific tool call on a tool span?",
+      "options": [
+        "gen_ai.tool.call.id",
+        "gen_ai.agent.name",
+        "gen_ai.tool.name",
+        "gen_ai.response.id"
+      ],
+      "correct": 0,
+      "explanation": "gen_ai.tool.call.id carries the specific call id, while gen_ai.tool.name names the tool. Both appear on tool spans in the convention."
+    },
+    {
+      "stage": "post",
+      "question": "What do GenAI spans capture by default?",
+      "options": [
+        "Only metrics and timing",
+        "Every tool argument",
+        "Prompts and completions",
+        "The full request body"
+      ],
+      "correct": 0,
+      "explanation": "Content capture is off by default because payloads can be large and contain PII. Prompts and completions need an opt-in environment variable."
+    },
+    {
+      "stage": "post",
+      "question": "How do you propagate trace context to an MCP server over stdio today?",
+      "options": [
+        "Query the server for a trace id",
+        "Put traceparent in the request _meta",
+        "Send a traceparent HTTP header",
+        "Rely on the process id"
+      ],
+      "correct": 1,
+      "explanation": "Stdio does not carry HTTP headers, so the lesson puts the traceparent in the _meta of each request. A future spec may add a dedicated field."
+    }
+  ]
+}

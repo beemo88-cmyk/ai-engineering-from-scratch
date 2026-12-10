@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What two ingredients does AlphaZero combine?",
+      "options": [
+        "Preference data with DPO training",
+        "Supervised labels with a fixed dataset",
+        "Random rollouts with no network",
+        "Self-play with Monte Carlo tree search"
+      ],
+      "correct": 3,
+      "explanation": "AlphaZero trains a policy-value network on self-play games, using MCTS visit counts as the policy target."
+    },
+    {
+      "stage": "pre",
+      "question": "What does MuZero add beyond AlphaZero?",
+      "options": [
+        "Human expert demonstration data",
+        "A separate reward model network",
+        "A learned latent dynamics model",
+        "A larger fixed game simulator"
+      ],
+      "correct": 2,
+      "explanation": "MuZero learns to encode observations and predict next latent states and rewards, then searches inside that learned space."
+    },
+    {
+      "stage": "post",
+      "question": "What does GRPO use in place of a critic baseline?",
+      "options": [
+        "A learned critic value function",
+        "The maximum reward in the batch",
+        "A single global reward baseline",
+        "Group mean and std of rewards"
+      ],
+      "correct": 3,
+      "explanation": "GRPO normalizes each reward by the mean and standard deviation of the sampled group, which replaces the learned critic."
+    },
+    {
+      "stage": "post",
+      "question": "Why does GRPO save memory compared with PPO for reasoning?",
+      "options": [
+        "No value network is needed",
+        "It uses a larger critic network",
+        "It replaces the verifier with a critic",
+        "It requires more memory per model"
+      ],
+      "correct": 0,
+      "explanation": "Dropping the value network roughly halves memory, and the group baseline suits sparse end-of-trajectory rewards."
+    },
+    {
+      "stage": "post",
+      "question": "What happens when the GRPO group size is too small?",
+      "options": [
+        "The advantage signal becomes noisy",
+        "The verifier stops returning rewards",
+        "The policy becomes deterministic",
+        "The KL penalty disappears entirely"
+      ],
+      "correct": 0,
+      "explanation": "The group-mean baseline's standard error scales like 1/sqrt(G), so below G = 4 the advantage is too noisy to trust."
+    }
+  ]
+}

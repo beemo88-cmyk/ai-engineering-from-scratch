@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the core architectural swap in a mixture-of-experts block?",
+      "options": [
+        "The residual connection is replaced by a learned gating sum",
+        "The FFN becomes E experts plus a router that picks k per token",
+        "The attention layer is replaced by several independent routers",
+        "The normalization is applied per expert instead of per token"
+      ],
+      "correct": 1,
+      "explanation": "MoE leaves attention and the rest of the block alone. It replaces the single FFN with many expert FFNs and a router that activates k of them for each token."
+    },
+    {
+      "stage": "pre",
+      "question": "What does sparsity mean in an MoE model?",
+      "options": [
+        "The router outputs are sparse vectors with one nonzero entry",
+        "The experts share weights, so storage is smaller than it looks",
+        "Most experts receive zero gradient and never update",
+        "Active parameters per token are fewer than total parameters"
+      ],
+      "correct": 3,
+      "explanation": "Sparsity is the gap between stored and used capacity. DeepSeek-V3 activates about 37B of 671B parameters per token, so compute scales with k while storage scales with E."
+    },
+    {
+      "stage": "post",
+      "question": "In auxiliary-loss-free balancing, what does the per-expert bias change?",
+      "options": [
+        "The capacity limit that caps tokens per expert per batch",
+        "The learning rate applied to each expert's parameters",
+        "The top-k selection only, leaving gate weights on raw scores",
+        "Both the selection and the gate weights used for mixing"
+      ],
+      "correct": 2,
+      "explanation": "The bias is added for the top-k decision but the gates are computed from the unbiased scores. That corrects load without steering the model's predictions."
+    },
+    {
+      "stage": "post",
+      "question": "Why is MoE a poor fit for edge deployment?",
+      "options": [
+        "Experts cannot be quantized, so they need fp16 storage",
+        "You pay storage for every expert but use only a few per token",
+        "Routing overhead grows with the number of experts on device",
+        "Top-k selection is not supported by mobile inference runtimes"
+      ],
+      "correct": 1,
+      "explanation": "Every expert must be resident even though only k fire per token. On a device with tight memory, paying full storage for a small active compute is a bad trade."
+    },
+    {
+      "stage": "post",
+      "question": "What is a shared expert?",
+      "options": [
+        "An always-on expert that every token passes through",
+        "A router fallback used when no expert clears a threshold",
+        "An expert whose weights are copied to every routed expert",
+        "An expert reserved for the first token of each sequence"
+      ],
+      "correct": 0,
+      "explanation": "Shared experts process every token, while routed experts are selected by top-k. DeepSeek-V3 runs one shared expert alongside top-8 of 256 routed ones."
+    }
+  ]
+}

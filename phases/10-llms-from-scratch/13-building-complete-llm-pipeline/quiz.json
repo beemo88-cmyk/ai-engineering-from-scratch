@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the purpose of a pipeline manifest?",
+      "options": [
+        "Enough detail to replay the run",
+        "The GPU serial numbers of every node used",
+        "A prose summary written by the lead engineer",
+        "Only the final benchmark scores of the run"
+      ],
+      "correct": 0,
+      "explanation": "The manifest records the pipeline version, seed, git commit, per-stage config, and gate thresholds. Nothing the pipeline produces should depend on state that is not in it."
+    },
+    {
+      "stage": "pre",
+      "question": "What is an eval gate?",
+      "options": [
+        "Numeric thresholds required before shipping",
+        "The order in which stages are dispatched",
+        "The cost of each stage in the run",
+        "A subjective sign-off from a named reviewer"
+      ],
+      "correct": 0,
+      "explanation": "The gate is a set of numeric thresholds on benchmarks, safety scores, KL, and cost, defined before the run starts. Passing every gate is what marks an artifact shippable."
+    },
+    {
+      "stage": "post",
+      "question": "A run fails at stage 06, the SFT checkpoint. Which artifacts are invalidated?",
+      "options": [
+        "06 through 12, its descendants",
+        "Stages 01-05, the upstream dependencies",
+        "Only the eval and quantization stages",
+        "Only stage 06, since each stage is independent"
+      ],
+      "correct": 0,
+      "explanation": "Because stage outputs are typed and hashed, a failure invalidates the failed stage plus every descendant. The rollback set for SFT is stages 06 through 12."
+    },
+    {
+      "stage": "post",
+      "question": "Modern distributed LLM training is described as reproducible but not deterministic. What does that mean?",
+      "options": [
+        "Same artifact hash for training stages",
+        "Bit-identical output on identical hardware",
+        "Identical loss curves at every single step",
+        "Same metrics, not bit-identical weights"
+      ],
+      "correct": 3,
+      "explanation": "Reduce order, kernel non-determinism, and mixed precision make floats differ slightly between runs. The headline metrics still match, so a replay is called reproduced even though the weights are not bit-identical."
+    },
+    {
+      "stage": "post",
+      "question": "Why does the lesson insist on running the plan step before the run step?",
+      "options": [
+        "It trains a small proxy model to estimate cost",
+        "It pre-downloads every dataset shard",
+        "It is free and catches manifest bugs",
+        "It locks the artifact store for the run"
+      ],
+      "correct": 2,
+      "explanation": "Plan validates the manifest, computes the cost estimate, and prints the DAG without executing stages. Missing gates, stale hashes, and budget overruns show up cheaply before GPU money is spent."
+    }
+  ]
+}

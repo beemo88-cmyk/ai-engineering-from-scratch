@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is cross-modal retrieval?",
+      "options": [
+        "Retrieving text chunks using text queries only",
+        "Fusing several language models into one answer",
+        "Generating a new modality from scratch",
+        "Querying one modality and retrieving another"
+      ],
+      "correct": 3,
+      "explanation": "Cross-modal retrieval uses a query in one modality, such as text, to retrieve items in another, such as images or audio."
+    },
+    {
+      "stage": "pre",
+      "question": "What is score fusion in multimodal RAG?",
+      "options": [
+        "A weighted sum of normalized per-modality scores",
+        "A language model that rewrites the query",
+        "A single shared embedding for every modality",
+        "A rule that always trusts images over text"
+      ],
+      "correct": 0,
+      "explanation": "Each retriever produces scores, scores are normalized within modality, and a weighted sum combines them into one ranking."
+    },
+    {
+      "stage": "post",
+      "question": "What failure mode does MoE fusion avoid that plain score fusion has?",
+      "options": [
+        "It eliminates the latency of the generator step",
+        "It guarantees retrieval never returns irrelevant items",
+        "It can weight modalities differently per query type",
+        "It removes the need to normalize retrieval scores"
+      ],
+      "correct": 2,
+      "explanation": "A gating network routes to modality-specific experts, so a visual question can trust image scores more than a text-heavy query would."
+    },
+    {
+      "stage": "post",
+      "question": "What does grounded generation require from the model?",
+      "options": [
+        "It must retrieve only from one modality",
+        "It must tag each claim with its source item",
+        "It must answer without using retrieved context",
+        "It must produce an image for every answer"
+      ],
+      "correct": 1,
+      "explanation": "Grounding means citations such as a text index, an image tag, or an audio timestamp attach to the claims they support."
+    },
+    {
+      "stage": "post",
+      "question": "What is the main cost of agentic multi-hop multimodal RAG?",
+      "options": [
+        "It cannot use more than one retrieval modality",
+        "It cannot cite the sources it used",
+        "Each reformulation and retrieval round adds latency",
+        "It always returns lower accuracy than single-shot"
+      ],
+      "correct": 2,
+      "explanation": "Multi-hop adds round-trips for reformulation and retrieval, so the accuracy gain must justify the extra latency."
+    }
+  ]
+}

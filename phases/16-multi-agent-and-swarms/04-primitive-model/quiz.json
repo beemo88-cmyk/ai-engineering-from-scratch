@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which of the four multi-agent primitives is the only stateful one?",
+      "options": [
+        "The handoff, because it records the reason for the transfer",
+        "The agent, because its system prompt persists across runs",
+        "Shared state, because agents and orchestrators are stateless",
+        "The orchestrator, because it remembers who spoke last"
+      ],
+      "correct": 1,
+      "explanation": "Agent is a function of prompt and tools, handoff is a function call, and orchestrator is a scheduler. Shared state is where all the state actually lives."
+    },
+    {
+      "stage": "pre",
+      "question": "What is a handoff in the primitive model?",
+      "options": [
+        "A retry policy applied when an agent call times out",
+        "A copy of the shared message pool given to each new agent",
+        "A structured transfer of control from one agent to another",
+        "A schema that validates the content of an agent message"
+      ],
+      "correct": 2,
+      "explanation": "A handoff names the next agent and an optional payload. It can be implemented as a function return, a graph edge, or speaker selection."
+    },
+    {
+      "stage": "post",
+      "question": "In the OpenAI Swarm pattern, what decides which agent runs next?",
+      "options": [
+        "A fixed graph that was declared when the workflow was built",
+        "The current agent's handoff tool call",
+        "A central queue that workers poll for the next task",
+        "A round-robin scheduler inside the runtime"
+      ],
+      "correct": 0,
+      "explanation": "Swarm is handoff-driven: the current agent carries routing in its tool schema and returns the next agent. The caller is responsible for shared state."
+    },
+    {
+      "stage": "post",
+      "question": "What is the tradeoff between a full message pool and a projected view of shared state?",
+      "options": [
+        "A projected view stores messages on disk while a full pool keeps them in memory",
+        "A full pool is the only option that supports more than two agents in one run",
+        "A full pool is simple but scales badly; projection scales but needs schema design",
+        "A projected view removes the need for any orchestrator or handoff mechanism"
+      ],
+      "correct": 2,
+      "explanation": "Full pools let every agent see every message, which is easy to reason about but does not scale. Projected views are role-scoped and scalable, at the cost of upfront schema work."
+    },
+    {
+      "stage": "post",
+      "question": "Which orchestrator flavor does a deterministic LangGraph graph represent?",
+      "options": [
+        "LLM-selected, where a model reads the pool and picks the speaker",
+        "Queue-driven, where workers pull tasks from a shared queue",
+        "Static, where the routing is fixed at build time",
+        "Handoff-driven, where the current agent returns the next one"
+      ],
+      "correct": 2,
+      "explanation": "LangGraph pins routing in graph edges and conditions, so the orchestrator is static and deterministic rather than chosen by an LLM at runtime."
+    }
+  ]
+}

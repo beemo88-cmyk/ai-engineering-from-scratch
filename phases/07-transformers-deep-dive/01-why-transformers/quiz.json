@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What did the 2017 paper \"Attention Is All You Need\" remove from the sequence model?",
+      "options": [
+        "The feed-forward layer, leaving attention as the only block computation",
+        "Recurrence, so every position can attend to every other one in parallel",
+        "The softmax, replacing it with a linear normalization over raw scores",
+        "Positional information, so the model could treat the input as a pure set"
+      ],
+      "correct": 1,
+      "explanation": "The paper dropped recurrence entirely. Every position attends to every other position, so the whole N x N attention matrix fills in one batched matmul instead of N sequential steps."
+    },
+    {
+      "stage": "pre",
+      "question": "What does serial depth measure in a computation graph?",
+      "options": [
+        "The number of parameters that must be loaded before the first operation runs",
+        "The total count of floating-point operations the graph performs overall",
+        "The longest chain of dependent operations that must run one after another",
+        "The number of layers stacked between the input and the final output"
+      ],
+      "correct": 2,
+      "explanation": "Serial depth is the longest chain of dependent ops. It bounds wall-clock time even on infinite hardware, which is why depth, not op count, decides GPU time."
+    },
+    {
+      "stage": "post",
+      "question": "Why do transformers train much faster than RNNs on the same GPU hardware?",
+      "options": [
+        "They use fewer parameters per layer, so each step reads less memory",
+        "They remove the backward pass, since attention needs no gradient computation",
+        "They compute all positions in parallel instead of one step per token",
+        "They replace softmax with a cheaper normalization that avoids exponentials"
+      ],
+      "correct": 2,
+      "explanation": "An RNN cannot compute the state at token t+1 before token t, so a long sequence is many serial steps. Attention has no such dependency and fills its matrix in one batched operation."
+    },
+    {
+      "stage": "post",
+      "question": "What does the lesson say attention costs in memory as sequence length N grows?",
+      "options": [
+        "O(log N), because attention uses a tree reduction over the sequence",
+        "O(1), because Flash Attention keeps the whole computation in SRAM",
+        "O(N), because each token stores one hidden state of fixed width",
+        "O(N^2), because the score matrix holds one value per position pair"
+      ],
+      "correct": 3,
+      "explanation": "Attention memory is quadratic in sequence length: the score matrix holds an entry for every pair of positions. That is the wall long-context techniques like Flash Attention try to work around."
+    },
+    {
+      "stage": "post",
+      "question": "Per the lesson's table, which workload still favors a recurrent or state-space model in 2026?",
+      "options": [
+        "Streaming inference one token at a time with constant memory",
+        "Batched inference with a context window of 32K tokens or less",
+        "Training a new model on more than a trillion tokens of text",
+        "Translation of long documents where the source is a fixed sequence"
+      ],
+      "correct": 0,
+      "explanation": "Streaming inference with constant memory is the case where recurrence still wins, because an RNN or state-space model keeps a fixed-size state instead of a growing KV cache."
+    }
+  ]
+}

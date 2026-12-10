@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does constrained decoding do during generation?",
+      "options": [
+        "It validates the reply after generation",
+        "It asks the model to be more careful",
+        "It masks tokens that would violate the schema",
+        "It retries the request until JSON parses"
+      ],
+      "correct": 2,
+      "explanation": "Constrained decoding masks invalid next-tokens out of the sampling distribution. The output is therefore guaranteed to parse and validate against the schema."
+    },
+    {
+      "stage": "pre",
+      "question": "Which failure mode cannot happen under strict mode?",
+      "options": [
+        "A refusal",
+        "An empty response",
+        "A rate limit",
+        "A parse error"
+      ],
+      "correct": 3,
+      "explanation": "Strict mode makes parse errors and schema violations impossible. Failure collapses to the refusal mode, where the model declines because the input does not fit."
+    },
+    {
+      "stage": "post",
+      "question": "Which requirement does OpenAI strict mode add to a JSON Schema?",
+      "options": [
+        "Every tool must set a temperature",
+        "Every field must be a string",
+        "Every schema must include an example",
+        "Every property must be listed in required"
+      ],
+      "correct": 3,
+      "explanation": "Strict mode requires every property in required, additionalProperties false everywhere, and no unresolved $ref. Violations return a 400 at request time."
+    },
+    {
+      "stage": "post",
+      "question": "What does needing more than three retries usually indicate?",
+      "options": [
+        "The model is too small for the task",
+        "The provider is temporarily unavailable",
+        "The output exceeded the token limit",
+        "The schema or prompt needs fixing"
+      ],
+      "correct": 3,
+      "explanation": "The retry pattern allows up to three attempts. Beyond that, the model likely cannot satisfy the schema, so the prompt or the schema needs rework."
+    },
+    {
+      "stage": "post",
+      "question": "How should a refusal from a strict-mode extraction call be handled?",
+      "options": [
+        "Retry with the same prompt",
+        "Convert it to an empty object",
+        "Treat it as a typed outcome and log it",
+        "Raise a parse error"
+      ],
+      "correct": 2,
+      "explanation": "A refusal is a first-class outcome, not a failure, and the lesson's code does not retry it. It is also useful as a safety signal when the input cannot fit the schema."
+    }
+  ]
+}

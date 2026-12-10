@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why persist the proposal before commit?",
+      "options": [
+        "It reduces the token cost of review",
+        "Approvals outlive the agent process",
+        "It removes the need for a verifier",
+        "It makes the action reversible"
+      ],
+      "correct": 1,
+      "explanation": "A durable waiting state lets an approval days later resume the same workflow."
+    },
+    {
+      "stage": "pre",
+      "question": "What does an idempotency key prevent?",
+      "options": [
+        "Double execution after a retry",
+        "The proposal from ever expiring",
+        "Unauthorized users from approving",
+        "Logs from being written twice"
+      ],
+      "correct": 0,
+      "explanation": "A retry after a transient failure must not fire the approved side effect twice."
+    },
+    {
+      "stage": "post",
+      "question": "How is rubber-stamp approval mitigated?",
+      "options": [
+        "A single prominent approve button",
+        "A shorter approval timeout",
+        "A challenge-and-response checklist",
+        "Removing the rollback plan"
+      ],
+      "correct": 2,
+      "explanation": "The reviewer must positively acknowledge specific questions before approving."
+    },
+    {
+      "stage": "post",
+      "question": "Why is post-action verification needed?",
+      "options": [
+        "The commit step must run faster",
+        "Idempotency keys can collide",
+        "The reviewer must see the request logs",
+        "A 200 response is not proof of effect"
+      ],
+      "correct": 3,
+      "explanation": "Network and race conditions can leave a workflow thinking it succeeded when the backend did not persist."
+    },
+    {
+      "stage": "post",
+      "question": "Which action always needs HITL?",
+      "options": [
+        "Calling a read-only status API",
+        "Listing available cloud resources",
+        "Irreversible financial transactions",
+        "Reading a local configuration file"
+      ],
+      "correct": 2,
+      "explanation": "Irreversible writes, payments, outbound messages, and prod changes are always consequential."
+    }
+  ]
+}

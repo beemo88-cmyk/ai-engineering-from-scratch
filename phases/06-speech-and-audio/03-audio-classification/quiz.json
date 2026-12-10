@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is audio classification?",
+      "options": [
+        "Generating a waveform from a text description",
+        "Transcribing speech into written words with timestamps",
+        "Assigning a label such as siren or language to a clip",
+        "Separating a mixture into individual instrument stems"
+      ],
+      "correct": 2,
+      "explanation": "Audio classification maps a clip to a label, whether that is an urban sound, a speech command, a language, or an emotion. It is the task behind everything from keyword spotting to AudioSet tagging."
+    },
+    {
+      "stage": "pre",
+      "question": "Why does the lesson call data, not the network, the core difficulty?",
+      "options": [
+        "Audio files are too large to fit into GPU memory in one batch",
+        "The softmax layer is numerically unstable on audio",
+        "Class imbalance, domain shift, and label noise dominate",
+        "Spectrograms cannot represent polyphonic music"
+      ],
+      "correct": 2,
+      "explanation": "The lesson states that 80% of the problem is curation, augmentation, and evaluation. Audio datasets bring brutal imbalance, clean-vs-noisy shift, and ambiguous labels."
+    },
+    {
+      "stage": "post",
+      "question": "Which augmentation zeroes out random time and frequency bands of a spectrogram?",
+      "options": [
+        "Mixup",
+        "Balanced sampling",
+        "Cosine similarity",
+        "SpecAugment"
+      ],
+      "correct": 3,
+      "explanation": "SpecAugment masks random time and frequency bands, and the lesson calls it simple but critical. Mixup interpolates two clips and their labels instead."
+    },
+    {
+      "stage": "post",
+      "question": "Which metric is the main one for multi-label benchmarks such as AudioSet?",
+      "options": [
+        "word error rate",
+        "top-1 accuracy over exclusive classes",
+        "per-class recall only",
+        "mean average precision, mAP"
+      ],
+      "correct": 3,
+      "explanation": "AudioSet is multi-label, so mean average precision is the primary metric. Top-1 accuracy fits exclusive multiclass tasks such as Speech Commands."
+    },
+    {
+      "stage": "post",
+      "question": "For a medium dataset of 1K-100K clips, where should you start?",
+      "options": [
+        "Train a CNN from scratch on the full dataset",
+        "Use k-NN on MFCC means with no augmentation",
+        "Fine-tune a pretrained BEATs or AST backbone",
+        "Replace the softmax with a regression head"
+      ],
+      "correct": 2,
+      "explanation": "The 2026 stack table pairs medium datasets with a BEATs or AST fine-tune. The decision rule is to start from a frozen backbone, not a fresh model."
+    }
+  ]
+}

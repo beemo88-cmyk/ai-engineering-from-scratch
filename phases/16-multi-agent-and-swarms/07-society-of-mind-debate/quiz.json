@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is the core premise of Minsky's Society of Mind that LLM debate operationalizes?",
+      "options": [
+        "Intelligence can be modeled as interacting specialists rather than one monolithic reasoner",
+        "A single sufficiently large model always outperforms any collection of smaller models",
+        "Agents should never revise an answer once it has been written to shared memory",
+        "Reasoning quality depends mainly on the number of tokens in the system prompt"
+      ],
+      "correct": 0,
+      "explanation": "The lesson frames Society of Mind as intelligence emerging from a society of specialists, which multi-agent debate turns into a concrete algorithm."
+    },
+    {
+      "stage": "pre",
+      "question": "In the Du et al. debate algorithm, what happens during each round after the first?",
+      "options": [
+        "Each agent samples a completely fresh answer without seeing the others",
+        "The agents stop debating and return the first answer they produced",
+        "A judge model deletes every answer that disagrees with the majority",
+        "Each agent is shown the other agents' previous answers and updates its own"
+      ],
+      "correct": 2,
+      "explanation": "Each agent reads the other agents' round r-1 answers and is asked to give an updated answer considering them. After R rounds the final answers are majority-voted."
+    },
+    {
+      "stage": "post",
+      "question": "What did Du et al.'s ablations show about agent count and round count?",
+      "options": [
+        "Agent count alone plateaus, round count alone barely helps, and both together produce the big gains",
+        "Agent count alone is sufficient, and adding rounds only increases cost without changing answers",
+        "Neither agent count nor round count matters once the base model is strong enough",
+        "Round count alone produces the biggest gains while adding more agents makes results worse"
+      ],
+      "correct": 0,
+      "explanation": "The ablations separate the two knobs: many agents with one round beats a single agent but plateaus, reflection alone barely helps, and the multi-round exchange between agents drives the gain."
+    },
+    {
+      "stage": "post",
+      "question": "Why does debate reduce the correlated errors that make self-consistency saturate?",
+      "options": [
+        "The majority answer is recomputed after every token instead of once per question",
+        "Debate lowers the temperature to zero, which removes sampling variance entirely",
+        "Agents read each other's reasoning, so their samples are no longer independent",
+        "Each agent uses a separate context window that cannot see the original question"
+      ],
+      "correct": 0,
+      "explanation": "Self-consistency samples come from the same model and share correlated errors, so averaging can converge confidently wrong. Debate exposes agents to different reasoning and decorrelates them."
+    },
+    {
+      "stage": "post",
+      "question": "What is the sycophancy cascade, and what does the lesson recommend against it?",
+      "options": [
+        "Agents drift off the original question; re-inject the question at every round",
+        "Agents defer to the most confident voice; prompt one agent to argue the counter-position",
+        "Agents run out of context; cap each agent at a fixed token budget per round",
+        "Agents all use the same model; swap in a different model family for each agent"
+      ],
+      "correct": 1,
+      "explanation": "In a sycophancy cascade the debate collapses to the loudest voice. An adversarial slot, where one agent is prompted to disagree, helps break the deference."
+    }
+  ]
+}

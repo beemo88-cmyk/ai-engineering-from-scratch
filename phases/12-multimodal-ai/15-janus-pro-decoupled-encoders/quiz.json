@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Why does Janus-Pro use separate encoders for understanding and generation?",
+      "options": [
+        "The two tasks need different input aspect ratios",
+        "A single encoder cannot process color images",
+        "The text tokenizer requires a separate vocabulary",
+        "Semantic features and reconstruction codes conflict"
+      ],
+      "correct": 3,
+      "explanation": "Understanding wants semantic features such as SigLIP, while generation wants reconstruction-friendly VQ codes; one encoder cannot serve both well."
+    },
+    {
+      "stage": "pre",
+      "question": "Which encoder does Janus-Pro route through for the understanding path?",
+      "options": [
+        "SigLIP",
+        "A 3D video codebook",
+        "A VQ tokenizer",
+        "A diffusion noise predictor"
+      ],
+      "correct": 0,
+      "explanation": "Images for understanding pass through SigLIP and a two-layer MLP before entering the shared transformer body."
+    },
+    {
+      "stage": "post",
+      "question": "What is shared between Janus-Pro's understanding and generation paths?",
+      "options": [
+        "The SigLIP encoder",
+        "The transformer body",
+        "The VQ codebook",
+        "The image decoder"
+      ],
+      "correct": 1,
+      "explanation": "Only the transformer body is shared; the input encoders and output decoders stay task-specific."
+    },
+    {
+      "stage": "post",
+      "question": "What does JanusFlow change relative to Janus-Pro?",
+      "options": [
+        "It merges the two encoders into one",
+        "It removes the language model entirely",
+        "It drops the understanding path",
+        "It replaces the VQ path with rectified flow"
+      ],
+      "correct": 3,
+      "explanation": "JanusFlow keeps decoupled encoders but swaps the VQ generation path for continuous rectified-flow generation."
+    },
+    {
+      "stage": "post",
+      "question": "For which product is Janus-Pro over-engineered?",
+      "options": [
+        "One that only needs understanding, not generation",
+        "One that needs both editing and captioning",
+        "One that needs unified multimodal output",
+        "One that needs image generation and VQA together"
+      ],
+      "correct": 0,
+      "explanation": "A product that only needs understanding should use a LLaVA-family model rather than maintain two encoders and their failure modes."
+    }
+  ]
+}

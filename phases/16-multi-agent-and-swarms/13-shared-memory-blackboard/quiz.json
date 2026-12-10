@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is memory poisoning in a multi-agent system?",
+      "options": [
+        "A shared queue fills with duplicate tasks until workers can no longer drain it",
+        "An agent's context window overflows and silently drops its earliest messages",
+        "A model provider changes weights between runs and breaks stored embeddings",
+        "One agent's hallucination enters shared state and downstream agents treat it as fact"
+      ],
+      "correct": 3,
+      "explanation": "The error crosses from one agent's context into everyone's context through shared state, so accuracy decays without any crash or failed test."
+    },
+    {
+      "stage": "pre",
+      "question": "When does a full message pool beat a blackboard with subscription?",
+      "options": [
+        "When there are hundreds of homogeneous workers in long-running swarms",
+        "When agents must declare topic subscriptions before they can read anything",
+        "When there are fewer than about 10 heterogeneous agents in short conversations",
+        "When token cost matters more than transparency and inspectability"
+      ],
+      "correct": 3,
+      "explanation": "Full pools are simple and transparent but each agent's context fills with other agents' work. Blackboards route by topic and scale to many agents."
+    },
+    {
+      "stage": "post",
+      "question": "Which mitigation does the lesson call the most load-bearing?",
+      "options": [
+        "A summary agent that compresses the pool after every ten messages",
+        "A read-only verifier that re-fetches sources and cannot write to the pool",
+        "A round-robin writer that lets each agent update the pool in turn",
+        "A larger context window so every agent can re-read the full message history"
+      ],
+      "correct": 1,
+      "explanation": "Provenance and append-only versioning help, but the unwritable verifier is the role that independently checks entries against their sources."
+    },
+    {
+      "stage": "post",
+      "question": "Why must the verifier's output go to a separate channel instead of back into the shared pool?",
+      "options": [
+        "Otherwise a poisoned pool poisons the verifier and then its verifications",
+        "Otherwise the pool would exceed its append-only version limit",
+        "Otherwise the verifier could not read the entries it is checking",
+        "Otherwise the verifier would consume the same tokens as the workers"
+      ],
+      "correct": 1,
+      "explanation": "If verifier verdicts become new pool entries, a bad entry can corrupt the verifier's judgment and then everything downstream of it."
+    },
+    {
+      "stage": "post",
+      "question": "Which write-contention pattern do most 2026 frameworks default to, and why?",
+      "options": [
+        "A single sequential writer, because LLM calls are slow enough that contention is rare",
+        "Optimistic concurrency, because version mismatches are the main source of LLM errors",
+        "Topic partitioning, because every framework ships a schema for partition boundaries",
+        "Lock-free writes, because append-only logs cannot suffer from lost updates"
+      ],
+      "correct": 0,
+      "explanation": "Sequential writing serializes through one coordinator. It is a bottleneck in theory, but LLM latency makes contention rare in practice."
+    }
+  ]
+}

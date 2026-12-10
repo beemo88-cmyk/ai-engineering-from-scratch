@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does a durable-execution engine persist?",
+      "options": [
+        "Program state after each step, so a worker can resume a run after a crash",
+        "Every LLM response in a vector database for later retrieval",
+        "The full conversation transcript in the client's browser storage",
+        "A copy of each agent's system prompt in a version-control system"
+      ],
+      "correct": 3,
+      "explanation": "Checkpoints at super-step boundaries let another worker pick up the thread_id and resume from the last checkpoint rather than starting over."
+    },
+    {
+      "stage": "pre",
+      "question": "Why does the lesson prefer async fibers over thread-per-job for LLM calls?",
+      "options": [
+        "LLM calls are I/O-bound, and threads sit idle while each costs about 1MB of stack",
+        "Fibers eliminate the need for checkpoints or idempotent side effects",
+        "Threads cannot perform HTTP calls, so only async code can reach an API",
+        "Fibers make more parallel LLM requests than the provider's rate limit allows"
+      ],
+      "correct": 0,
+      "explanation": "A thread waiting for tokens is idle most of the time. At 10,000 concurrent calls, thread stacks alone would consume about 10GB, while fibers yield cooperatively."
+    },
+    {
+      "stage": "post",
+      "question": "Which three requirements make checkpoint resume work?",
+      "options": [
+        "Signed messages, quorum certificates, and bounded rounds",
+        "Serializable state, deterministic resume, and idempotent side effects",
+        "A vector database, a message broker, and a GPU pool",
+        "Provenance, append-only writes, and an unwritable verifier"
+      ],
+      "correct": 0,
+      "explanation": "The state must be persistable, replay must produce the same actions, and external calls must be idempotent or deduplicated so a resume does not repeat side effects."
+    },
+    {
+      "stage": "post",
+      "question": "What is Bedi's counterpoint about scaling agentic software?",
+      "options": [
+        "Thread-per-job is the right default because it isolates each agent run",
+        "Durable execution is unnecessary at any scale once requests are idempotent",
+        "Most teams should start with FastAPI plus Postgres and upgrade only after measuring failure",
+        "Every team should adopt Temporal before serving its first production request"
+      ],
+      "correct": 2,
+      "explanation": "Bedi argues teams over-engineer before measuring load. For loads under roughly 100 concurrent runs, a simple stack often suffices, and frameworks come later."
+    },
+    {
+      "stage": "post",
+      "question": "How do you get exactly-once effective semantics for paid agent runs?",
+      "options": [
+        "Retry every failed side effect without a dedup key so none are lost",
+        "Disable retries entirely so each payment is attempted only once",
+        "Use at-least-once delivery plus an idempotent consumer with a dedup key per run",
+        "Use exactly-once delivery, which message queues guarantee by default"
+      ],
+      "correct": 0,
+      "explanation": "Queues deliver at least once, so duplicates are possible. A dedup key per run and idempotent side effects, often via an outbox, make the consumer effective-once."
+    }
+  ]
+}

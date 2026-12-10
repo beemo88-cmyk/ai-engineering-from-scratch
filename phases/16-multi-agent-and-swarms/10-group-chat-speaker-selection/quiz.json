@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What are the two core parts of an AutoGen GroupChat?",
+      "options": [
+        "A supervisor agent and a queue of pre-assigned worker tasks",
+        "A shared message pool and a selector that picks the next speaker",
+        "A static graph of edges and a fixed entry node chosen at build time",
+        "A vector database and a retriever that ranks candidate agents"
+      ],
+      "correct": 0,
+      "explanation": "Every agent reads the shared pool, and a selector function is invoked each turn to decide who speaks next."
+    },
+    {
+      "stage": "pre",
+      "question": "Which selector flavor is deterministic but ignores conversation context?",
+      "options": [
+        "LLM-selected, because the model reads the recent messages first",
+        "Custom, because it can encode fallback rules for each role",
+        "Goal-reached, because a verifier stops the chat when work is done",
+        "Round-robin, because it cycles through agents in a fixed order"
+      ],
+      "correct": 3,
+      "explanation": "Round-robin follows a fixed cycle, so it scales linearly but may give the turn to a coder when the topic is legal review."
+    },
+    {
+      "stage": "post",
+      "question": "What is the main cost of LLM-selected speaker selection?",
+      "options": [
+        "Agents lose access to the conversation history between turns",
+        "Every turn adds an extra LLM call before an agent can speak",
+        "The chat can no longer terminate on a sentinel token",
+        "The shared pool must be rewritten after each agent takes a turn"
+      ],
+      "correct": 0,
+      "explanation": "LLM-selected routing is context-aware but slow because the selector itself is an LLM call on every turn. AutoGen uses it as the default."
+    },
+    {
+      "stage": "post",
+      "question": "Why does context bloat appear in GroupChat, and what is the recommended fix?",
+      "options": [
+        "The selector stores every rejected answer, so delete the selector log after each turn",
+        "The queue keeps old tasks, so purge finished tasks from the shared queue",
+        "Agents duplicate their system prompts, so shorten each prompt to one sentence",
+        "Every agent reads every message, so give each agent a scoped projection after about 10 messages"
+      ],
+      "correct": 3,
+      "explanation": "The full pool grows with every turn and every agent reads all of it. Projections give each agent a role-scoped view to keep context bounded."
+    },
+    {
+      "stage": "post",
+      "question": "How did the AutoGen lineage split in 2025 and 2026?",
+      "options": [
+        "AutoGen v0.4 became an event-driven actor model while AG2 preserved v0.2 GroupChat semantics",
+        "Both tracks abandoned GroupChat and adopted the supervisor pattern exclusively",
+        "AutoGen v0.4 kept the GroupChat API while AG2 rewrote it as a static LangGraph graph",
+        "AG2 became the commercial successor while AutoGen remained an open-source research project"
+      ],
+      "correct": 3,
+      "explanation": "The community forked v0.2 semantics as AG2, while Microsoft rewrote v0.4 around an event-driven actor model that later merged into Microsoft Agent Framework."
+    }
+  ]
+}

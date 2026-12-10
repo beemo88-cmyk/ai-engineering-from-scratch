@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What does classical PBFT tolerate?",
+      "options": [
+        "Any number of faulty nodes, provided a single leader stays honest",
+        "Fewer than one third of nodes behaving arbitrarily or maliciously",
+        "Up to half of the nodes lying, as long as messages stay signed",
+        "Correlated hallucinations across nodes that share a base model"
+      ],
+      "correct": 0,
+      "explanation": "Practical Byzantine Fault Tolerance assumes f < n/3 Byzantine nodes and needs n >= 3f + 1 to reach agreement."
+    },
+    {
+      "stage": "pre",
+      "question": "Which assumption of classical BFT do LLM agents routinely violate?",
+      "options": [
+        "That the network is asynchronous and that node clocks may drift",
+        "That messages can be signed and that nodes can count to a quorum",
+        "That a leader can be elected and that phases happen in a fixed order",
+        "That faults are independent, honest nodes are correct, and a ground truth exists"
+      ],
+      "correct": 3,
+      "explanation": "LLM agents share training data, hallucinate even when honest, and often answer ambiguous questions with no external oracle. All three BFT assumptions break."
+    },
+    {
+      "stage": "post",
+      "question": "Why does classical BFT fail against correlated-error monoculture?",
+      "options": [
+        "The Byzantine agents forge signatures that the honest nodes cannot verify",
+        "The protocol cannot reach a quorum when more than one leader is elected",
+        "The messages arrive out of order and the commit phase drops them",
+        "Several agents honestly share the same wrong answer because they share a base model"
+      ],
+      "correct": 1,
+      "explanation": "All the agents pass every signature check and agree, so there is no detectable fault. The majority is simply wrong."
+    },
+    {
+      "stage": "post",
+      "question": "How does DecentLLMs aggregate proposals, and what does that buy?",
+      "options": [
+        "It clusters agents into Core and Edge and lets only Core agents vote",
+        "It elects a leader and lets that leader's proposal override the workers",
+        "It takes the geometric median of scored proposals, which resists outliers",
+        "It weights votes by self-reported confidence and ignores semantic clusters"
+      ],
+      "correct": 2,
+      "explanation": "DecentLLMs is leaderless: workers propose in parallel, evaluators score, and the geometric median pulls toward the dense honest cluster rather than the mean."
+    },
+    {
+      "stage": "post",
+      "question": "Why does the ship checklist enforce bounded rounds?",
+      "options": [
+        "After three rounds the confidence probes are no longer calibrated",
+        "Unbounded rounds make semantic clustering impossible to implement",
+        "Agents mimic earlier answers and converge on agreement rather than truth",
+        "Each round doubles the number of nodes needed to reach a quorum"
+      ],
+      "correct": 1,
+      "explanation": "Open-ended debate rewards sycophancy: agents mimic earlier answers and converge on agreement rather than correctness. Rounds are capped at two or three."
+    }
+  ]
+}

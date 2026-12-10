@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "Which input scenarios does LLaVA-OneVision unify in one model?",
+      "options": [
+        "Robot actions, navigation, and manipulation",
+        "Text-only, audio, and speech",
+        "Depth, segmentation, and optical flow",
+        "Single-image, multi-image, and video"
+      ],
+      "correct": 3,
+      "explanation": "OneVision trains one model across single-image, multi-image, and video scenarios with a balanced visual-token budget."
+    },
+    {
+      "stage": "pre",
+      "question": "What is the order of LLaVA-OneVision's training curriculum?",
+      "options": [
+        "Video, then single-image, then multi-image",
+        "Multi-image, then video, then single-image",
+        "Single-image, then multi-image, then video",
+        "Video, then multi-image, then single-image"
+      ],
+      "correct": 2,
+      "explanation": "The three stages are single-image SFT, OneVision SFT mixing all scenarios, and optional task transfer."
+    },
+    {
+      "stage": "post",
+      "question": "Why does training single-image first help the unified model?",
+      "options": [
+        "It lets the model skip the multi-image training stage",
+        "It teaches cross-image reasoning before perception",
+        "It removes the need for any visual-token pooling",
+        "It builds the perceptual base before structural reasoning"
+      ],
+      "correct": 3,
+      "explanation": "Stage SI builds fine-grained perception and OCR; later stages add compositional and temporal structure on top of that base."
+    },
+    {
+      "stage": "post",
+      "question": "How many visual tokens does the lesson's video scenario use for 32 frames with 2x2 pooling?",
+      "options": [
+        "4096",
+        "6272",
+        "8748",
+        "1024"
+      ],
+      "correct": 1,
+      "explanation": "Pooling 384-resolution frames 2x2 gives 196 tokens per frame, and 32 x 196 = 6272."
+    },
+    {
+      "stage": "post",
+      "question": "Why does OneVision pool tokens in patch-grid space rather than token space?",
+      "options": [
+        "It guarantees the token count is a power of two",
+        "It avoids computing rotary position encodings",
+        "It lets the text tokenizer reuse the same vocabulary",
+        "It preserves spatial locality while reducing the count"
+      ],
+      "correct": 3,
+      "explanation": "Bilinear pooling on the 2D patch grid shrinks the token count while respecting which patches were neighbors."
+    }
+  ]
+}

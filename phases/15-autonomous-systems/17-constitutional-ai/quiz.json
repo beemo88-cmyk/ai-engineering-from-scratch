@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What is a hardcoded prohibition?",
+      "options": [
+        "A rule no operator can override",
+        "A default an operator can adjust",
+        "A topic the model may refuse",
+        "A style setting for responses"
+      ],
+      "correct": 0,
+      "explanation": "Hardcoded prohibitions hold regardless of operator or user instruction."
+    },
+    {
+      "stage": "pre",
+      "question": "Which tier ranks highest in the 2026 hierarchy?",
+      "options": [
+        "Helpfulness to the end user",
+        "Anthropic's operational guidelines",
+        "Safety and supporting human oversight",
+        "Ethics and honesty"
+      ],
+      "correct": 2,
+      "explanation": "The order is safety and oversight, then ethics, then guidelines, then helpfulness."
+    },
+    {
+      "stage": "post",
+      "question": "Why are hardcoded prohibitions still necessary?",
+      "options": [
+        "Reasoning can be talked past by premises",
+        "They make the model more helpful",
+        "They replace the runtime kill switch",
+        "They remove the need for training"
+      ],
+      "correct": 0,
+      "explanation": "An attacker who gets a premise accepted can talk past case-based reasoning."
+    },
+    {
+      "stage": "post",
+      "question": "What did the 2023 participatory experiment find?",
+      "options": [
+        "Operators could edit prohibitions",
+        "Public input was never collected",
+        "About 50% divergence in principles",
+        "Full agreement with the corporate text"
+      ],
+      "correct": 2,
+      "explanation": "Public-sourced and corporate principles agreed on roughly half of the items."
+    },
+    {
+      "stage": "post",
+      "question": "What does reason-based alignment miss?",
+      "options": [
+        "Any novel combination of allowed inputs",
+        "Social-engineering premise framing",
+        "Ambiguity and conflicting principles",
+        "Close analogs of prohibited requests"
+      ],
+      "correct": 2,
+      "explanation": "It catches close analogs, but principle ambiguity and unanticipated conflicts remain weak spots."
+    }
+  ]
+}

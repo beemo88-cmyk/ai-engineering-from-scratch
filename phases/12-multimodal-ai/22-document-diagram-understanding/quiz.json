@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "What distinguishes an OCR-free document model?",
+      "options": [
+        "It runs Tesseract first, then a layout model",
+        "It maps the page image directly to structured output",
+        "It requires per-word bounding boxes as input",
+        "It stores only extracted text and discards layout"
+      ],
+      "correct": 1,
+      "explanation": "OCR-free models such as Donut and Nougat skip explicit text detection and emit markup straight from the page image."
+    },
+    {
+      "stage": "pre",
+      "question": "What three input streams does LayoutLMv3 combine?",
+      "options": [
+        "Pixels, depth maps, and surface normals",
+        "Queries, keys, and values from one encoder",
+        "Audio, video, and text transcripts",
+        "Text tokens, bounding boxes, and image patches"
+      ],
+      "correct": 3,
+      "explanation": "LayoutLMv3 feeds OCR text, per-token 2D boxes, and image patches, with masked training across the three modalities."
+    },
+    {
+      "stage": "post",
+      "question": "When does an OCR pipeline still beat a VLM-native approach?",
+      "options": [
+        "When the page contains complex merged table cells",
+        "When the document mixes handwriting and printed text",
+        "At massive scan scale needing audit and deterministic failure",
+        "When equations must be transcribed to LaTeX"
+      ],
+      "correct": 2,
+      "explanation": "OCR pipelines win on very large pure-scan workloads, auditable regulated output, and deterministic rather than hallucinated failures."
+    },
+    {
+      "stage": "post",
+      "question": "What output format is Nougat trained to produce?",
+      "options": [
+        "Plain text with no structure",
+        "A single image caption",
+        "LaTeX and markdown",
+        "A JSON form schema"
+      ],
+      "correct": 2,
+      "explanation": "Nougat targets LaTeX and markdown so scientific papers, equations, and multi-column layout can be parsed downstream."
+    },
+    {
+      "stage": "post",
+      "question": "Why have VLM-native document models gained ground since 2024?",
+      "options": [
+        "They always produce auditable OCR text alongside answers",
+        "They are cheaper per page than every OCR pipeline",
+        "High-resolution input preserves layout, tables, and figures",
+        "They remove the need for any image encoder"
+      ],
+      "correct": 2,
+      "explanation": "Feeding a full page image at high resolution lets the VLM use layout, merged cells, equations, and figure annotations that text extraction discards."
+    }
+  ]
+}

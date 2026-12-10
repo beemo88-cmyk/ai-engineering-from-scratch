@@ -1,0 +1,64 @@
+{
+  "questions": [
+    {
+      "stage": "pre",
+      "question": "In FIPA-ACL, what does a performative describe?",
+      "options": [
+        "The transport channel used to deliver the bytes between the platforms",
+        "The intent class of the message, such as inform, request, or propose",
+        "The shared ontology that both agents agreed on before the conversation",
+        "The version of the content language used for the message payload"
+      ],
+      "correct": 1,
+      "explanation": "A performative is the intent class of a message: the action the sender is performing with the utterance, such as informing, requesting, or proposing."
+    },
+    {
+      "stage": "pre",
+      "question": "Why did FIPA-ACL fade from industry practice around 2010?",
+      "options": [
+        "It could not express requests or proposals, only plain statements of fact",
+        "It was never ratified by a standards body, so vendors ignored it",
+        "It required a proprietary commercial runtime that no team could license",
+        "Its ontology overhead was too heavy and the web stack was winning"
+      ],
+      "correct": 2,
+      "explanation": "FIPA required a shared ontology to parse content, which meant slow standards work, while the web offered HTTP and JSON. The lesson also cites formal semantics nobody used and tooling lock-in."
+    },
+    {
+      "stage": "post",
+      "question": "Which FIPA performative is the closest analog of an MCP tools/call request?",
+      "options": [
+        "subscribe",
+        "inform",
+        "cfp",
+        "request"
+      ],
+      "correct": 0,
+      "explanation": "The lesson maps MCP tools/call to request: the sender asks the receiver to do something, with an explicit intent and a correlation id."
+    },
+    {
+      "stage": "post",
+      "question": "In the Contract Net Protocol, what does the manager do after bidders respond with propose?",
+      "options": [
+        "It accepts or rejects each proposal and awards the task",
+        "It broadcasts a cancel message to every bidder in the conversation",
+        "It forwards every bid unchanged to a higher-level manager agent",
+        "It converts the proposals into a shared ontology for later reuse"
+      ],
+      "correct": 3,
+      "explanation": "The manager issues cfp, bidders reply with propose, and the manager accepts or rejects. That sequence is the canonical task-market pattern."
+    },
+    {
+      "stage": "post",
+      "question": "What documented failure mode appears when agents drop the shared ontology and infer meaning from natural language?",
+      "options": [
+        "Correlation failure, because natural language cannot carry an id",
+        "Message loss, because JSON cannot encode natural-language content",
+        "Semantic drift, where agents use the same word for different concepts",
+        "Performative collapse, where every intent becomes a plain inform"
+      ],
+      "correct": 2,
+      "explanation": "Semantic drift is the documented 2026 failure: two agents use a word like customer for subtly different concepts, and no schema validator catches it."
+    }
+  ]
+}

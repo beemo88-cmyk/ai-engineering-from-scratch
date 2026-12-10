@@ -391,6 +391,33 @@
     card(host, o.kicker, o.hint, svg, o.caption);
   }
 
+
+  // Phase 14: crews (role agents) beside flows (event handlers).
+  function crewVsFlow(host) {
+    var W = 520, H = 220;
+    var titleId = LF.uid('lf-crew-title'), descId = LF.uid('lf-crew-desc');
+    var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-labelledby': titleId + ' ' + descId });
+    svg.appendChild(svgEl('title', { id: titleId }, [document.createTextNode('A crew lane and a flow lane for the same task')]));
+    svg.appendChild(svgEl('desc', { id: descId }, [document.createTextNode('The top lane runs a task through role agents that collaborate. The bottom lane routes events through deterministic handlers. Both end at one result.')]));
+    var xs = [70, 200, 330, 460];
+    function lane(y, labels, laneLabel, colour) {
+      svg.appendChild(txt(20, y - 12, laneLabel, MUTE, 12, 'start'));
+      for (var i = 0; i < labels.length; i++) {
+        svg.appendChild(svgEl('rect', { x: xs[i] - 48, y: y, width: 96, height: 36, rx: 4, fill: SURF, stroke: RULE, 'stroke-width': 1.3 }));
+        svg.appendChild(txt(xs[i], y + 23, labels[i], INK, 11.5));
+      }
+      var dot = svgEl('circle', { r: 5, fill: colour, opacity: '0' });
+      dot.appendChild(svgEl('animateMotion', { path: 'M' + xs[0] + ' ' + (y + 46) + ' H' + xs[3], dur: '5s', repeatCount: 'indefinite', calcMode: 'linear' }));
+      dot.appendChild(svgEl('animate', { attributeName: 'opacity', values: '0;1;1;1;0', keyTimes: '0;0.05;0.9;0.95;1', dur: '5s', repeatCount: 'indefinite' }));
+      svg.appendChild(dot);
+    }
+    lane(64, ['TASK', 'ROLE AGENT', 'CREW', 'RESULT'], 'CREW · autonomous roles', BP);
+    lane(140, ['EVENT', 'HANDLER', 'FLOW', 'RESULT'], 'FLOW · event-driven edges', WARN);
+    svg.appendChild(txt(260, 206, 'start with a Flow; use a Crew only where roles must negotiate', MUTE, 12));
+    card(host, 'CREW VS FLOW', 'two shapes, one task', svg,
+      'The top lane is a Crew: role agents collaborate on a task. The bottom lane is a Flow: events travel fixed edges to handlers. The lesson recommends starting with a Flow. Blue is the crew task and amber is the event path.');
+  }
+
   var FLOWS = [
     ['tp-schema-routing', ['SCHEMA', 'VALIDATE', 'ROUTE', 'TOOL'], 'TOOL SCHEMA', 'one schema, one route',
       'schema → validate → route → tool', 'The schema names the tool and its parameters. Validation rejects a call before it reaches routing, and the route picks the handler. Blue is the call moving through the four stages.'],
@@ -428,6 +455,22 @@
       'prompt → mask → loss → update', 'The prompt tokens are masked out of the loss, so only the answer tokens produce gradients. Blue is one training example.'],
     ['cg-eval-quadrant', ['RUN', 'SCORE', 'CLASSIFY', 'DECIDE'], 'EVAL QUADRANT', 'score then decide',
       'run → score → classify → decide', 'A run is scored, each case is classified into the quadrant, and the decision follows the quadrant rather than the average. Blue is one evaluation batch.'],
+    ['n5-patch-stream', ['IMAGE', 'PATCH', 'EMBED', 'TOKENS'], 'ViT PATCHES', 'one image becomes tokens',
+      'image → patch → embed → tokens', 'The image is cut into patches, each patch is projected to an embedding, and the patch tokens enter the transformer like words. Blue is one image.'],
+    ['mask-derivation', ['TOKENS', 'MASK', 'SCORES', 'SOFTMAX'], 'CAUSAL MASK', 'only the past is visible',
+      'tokens → mask → scores → softmax', 'Query-key scores are masked so position t cannot see t+1 or later, and softmax turns the remaining scores into weights. Blue is one attention row.'],
+    ['attention-matrix', ['Q·K', 'SCALE', 'MASK', 'SOFTMAX'], 'SELF-ATTENTION', 'scores to weights',
+      'Q·K → scale → mask → softmax', 'Queries meet keys as a score matrix, the scores are scaled by the square root of d, masked, and normalized into attention weights. Blue is one attention head.'],
+    ['expert-routing', ['TOKEN', 'ROUTER', 'TOP-2', 'COMBINE'], 'MoE ROUTING', 'sparse per token',
+      'token → router → top-2 → combine', 'Each token is scored by the router, sent to its top-2 experts, and their outputs are combined by weight. Only the selected experts run. Blue is one token.'],
+    ['voice-pipeline', ['VAD', 'STT', 'LLM', 'TTS', 'SEND'], 'VOICE PIPELINE', 'speech to speech',
+      'VAD → STT → LLM → TTS → transport', 'Voice activity detection closes the turn, speech becomes text, the model answers, and text becomes audio sent over the transport. Blue is one utterance.'],
+    ['wb-feedback-loop', ['RUN', 'STDOUT', 'RECORD', 'NEXT TURN'], 'FEEDBACK LOOP', 'facts, not predictions',
+      'run → stdout → record → next turn', 'A command runs, its stdout, stderr, exit code and timing become one record, and the next turn reads that record instead of guessing. Blue is one command.'],
+    ['feedback-promotion-ladder', ['CORRECTION', 'CAUSE', 'OWNER', 'CONTROL'], 'CORRECTION → CONTROL', 'promote to a durable layer',
+      'correction → cause → owner → control', 'A correction is traced to its root cause and promoted to the earliest layer that owns it: test, policy, automation, example or decision record. Blue is one correction.'],
+    ['feedback-ratchet', ['SIGNAL', 'OWNER', 'CHANGE', 'VERIFY', 'REVIEW'], 'FEEDBACK RATCHET', 'observe to retirement',
+      'signal → owner → change → verify → review', 'A signal is routed to the owning layer, becomes a bounded change, is verified against recurrence, and is reviewed for retirement. Blue is one signal.'],
   ];
   function flowFor(key, stages, kicker, hint, note, caption, dur) {
     return function (host) {
@@ -520,7 +563,8 @@
     'cg-plan-replan': planReplan,
     'ci-chunk-boundaries': chunkBoundaries,
     'cap-multihead-attention': multiheadSplit,
-    'cc-grad-accumulation': gradAccumulation
+    'cc-grad-accumulation': gradAccumulation,
+    'ae-crew-vs-flow': crewVsFlow
   });
   LF.register(flows);
 })();

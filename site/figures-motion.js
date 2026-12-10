@@ -146,9 +146,229 @@
     state._render();
   }
 
+
+  // Phase 13: one request through the MCP dispatch loop.
+  function dispatchLoop(host) {
+    var W = 520, H = 210;
+    var titleId = LF.uid('lf-dispatch-title'), descId = LF.uid('lf-dispatch-desc');
+    var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-labelledby': titleId + ' ' + descId });
+    svg.appendChild(svgEl('title', { id: titleId }, [document.createTextNode('One request through the MCP dispatch loop')]));
+    svg.appendChild(svgEl('desc', { id: descId }, [document.createTextNode('A JSON-RPC request is parsed, routed by method to a handler, and answered. The dispatch stage and the handler light up while the request is inside them.')]));
+    function box(cx, cy, label, sub, hue) {
+      var g = svgEl('g', { transform: 'translate(' + cx + ' ' + cy + ')' });
+      g.appendChild(svgEl('rect', { x: -58, y: -28, width: 116, height: 56, rx: 4, fill: SURF, stroke: RULE, 'stroke-width': 1.3 }));
+      g.appendChild(txt(0, -8, label, INK, 12.5));
+      if (sub) g.appendChild(txt(0, 10, sub, MUTE, 11.5));
+      return g;
+    }
+    svg.appendChild(svgEl('path', { d: 'M148 92 H212', stroke: RULE, 'stroke-width': 1.4, 'stroke-dasharray': '4 3', fill: 'none' }));
+    svg.appendChild(svgEl('path', { d: 'M328 92 H392', stroke: RULE, 'stroke-width': 1.4, 'stroke-dasharray': '4 3', fill: 'none' }));
+    svg.appendChild(box(90, 92, 'REQUEST', 'tools/call'));
+    var dispatch = box(270, 92, 'DISPATCH', 'by method');
+    var handler = box(450, 92, 'HANDLER', 'run tool');
+    var lit1 = svgEl('rect', { x: -58, y: -28, width: 116, height: 56, rx: 4, fill: BP, 'fill-opacity': '0' });
+    lit1.appendChild(svgEl('animate', { attributeName: 'fill-opacity', values: '0;0;0.18;0.18;0;0', keyTimes: '0;0.2;0.28;0.5;0.58;1', dur: '4s', repeatCount: 'indefinite' }));
+    dispatch.insertBefore(lit1, dispatch.lastChild);
+    var lit2 = svgEl('rect', { x: -58, y: -28, width: 116, height: 56, rx: 4, fill: BP, 'fill-opacity': '0' });
+    lit2.appendChild(svgEl('animate', { attributeName: 'fill-opacity', values: '0;0;0.18;0.18;0;0', keyTimes: '0;0.5;0.58;0.78;0.86;1', dur: '4s', repeatCount: 'indefinite' }));
+    handler.insertBefore(lit2, handler.lastChild);
+    svg.appendChild(dispatch); svg.appendChild(handler);
+    var dot = svgEl('circle', { r: 5, fill: BP, opacity: '0' });
+    dot.appendChild(svgEl('animateMotion', { path: 'M148 116 H392', dur: '4s', repeatCount: 'indefinite', calcMode: 'linear' }));
+    dot.appendChild(svgEl('animate', { attributeName: 'opacity', values: '0;1;1;1;0;0', keyTimes: '0;0.05;0.75;0.8;0.85;1', dur: '4s', repeatCount: 'indefinite' }));
+    svg.appendChild(dot);
+    svg.appendChild(txt(260, 176, 'parse · route · call handler · serialize reply', MUTE, 12));
+    card(host, 'MCP DISPATCH', 'one request, one method', svg,
+      'Blue is the request. It is parsed, routed by its method name, and handed to the tool handler. The blue tint marks the stage that owns the request at that moment. The loop is four seconds.');
+  }
+
+  // Phase 13: progressive disclosure across three scopes.
+  function skillDiscovery(host) {
+    var W = 520, H = 210;
+    var titleId = LF.uid('lf-sd-title'), descId = LF.uid('lf-sd-desc');
+    var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-labelledby': titleId + ' ' + descId });
+    svg.appendChild(svgEl('title', { id: titleId }, [document.createTextNode('Skill discovery loads the body only after a match')]));
+    svg.appendChild(svgEl('desc', { id: descId }, [document.createTextNode('The catalog holds a name and description. A task is matched against the description, and only then is the skill body loaded and its deeper files opened.')]));
+    function stage(cx, label, sub, hue) {
+      var g = svgEl('g', { transform: 'translate(' + cx + ' 92)' });
+      g.appendChild(svgEl('rect', { x: -68, y: -30, width: 136, height: 60, rx: 4, fill: SURF, stroke: RULE, 'stroke-width': 1.3 }));
+      g.appendChild(txt(0, -5, label, INK, 12.5));
+      g.appendChild(txt(0, 13, sub, MUTE, 11.5));
+      var lit = svgEl('rect', { x: -68, y: -30, width: 136, height: 60, rx: 4, fill: hue, 'fill-opacity': '0' });
+      g.insertBefore(lit, g.lastChild);
+      return { g: g, lit: lit };
+    }
+    var cat = stage(90, 'CATALOG', 'name + description');
+    var match = stage(270, 'MATCH', 'task vs description');
+    var body = stage(450, 'BODY', 'loaded on demand');
+    cat.lit.appendChild(svgEl('animate', { attributeName: 'fill-opacity', values: '0.16;0.16;0;0', keyTimes: '0;0.2;0.3;1', dur: '5s', repeatCount: 'indefinite' }));
+    match.lit.appendChild(svgEl('animate', { attributeName: 'fill-opacity', values: '0;0;0.16;0.16;0;0', keyTimes: '0;0.25;0.32;0.5;0.58;1', dur: '5s', repeatCount: 'indefinite' }));
+    body.lit.appendChild(svgEl('animate', { attributeName: 'fill-opacity', values: '0;0;0.16;0.16;0', keyTimes: '0;0.5;0.58;0.82;0.9', dur: '5s', repeatCount: 'indefinite' }));
+    svg.appendChild(svgEl('path', { d: 'M158 92 H202', stroke: RULE, 'stroke-width': 1.4, 'stroke-dasharray': '4 3', fill: 'none' }));
+    svg.appendChild(svgEl('path', { d: 'M338 92 H382', stroke: RULE, 'stroke-width': 1.4, 'stroke-dasharray': '4 3', fill: 'none' }));
+    svg.appendChild(cat.g); svg.appendChild(match.g); svg.appendChild(body.g);
+    var dot = svgEl('circle', { r: 5, fill: BP, opacity: '0' });
+    dot.appendChild(svgEl('animateMotion', { path: 'M158 92 H402', dur: '5s', repeatCount: 'indefinite', calcMode: 'linear' }));
+    dot.appendChild(svgEl('animate', { attributeName: 'opacity', values: '0;1;1;1;0;0', keyTimes: '0;0.05;0.75;0.8;0.85;1', dur: '5s', repeatCount: 'indefinite' }));
+    svg.appendChild(dot);
+    svg.appendChild(txt(260, 172, 'discover by description, load the body only after a match', MUTE, 12));
+    card(host, 'SKILL DISCOVERY', 'catalog then body', svg,
+      'Blue marks the scope that owns the task. The catalog exposes only a name and a description. The body is loaded after the match, so unused skills never spend context. The loop is five seconds.');
+  }
+
+  // Phase 13: a request that completes before the deadline and one that is cancelled.
+  function reliabilityRace(host) {
+    var W = 520, H = 220;
+    var titleId = LF.uid('lf-race-title'), descId = LF.uid('lf-race-desc');
+    var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-labelledby': titleId + ' ' + descId });
+    svg.appendChild(svgEl('title', { id: titleId }, [document.createTextNode('One request beats the deadline, one is cancelled')]));
+    svg.appendChild(svgEl('desc', { id: descId }, [document.createTextNode('A request starts at the left. One reply arrives before the deadline line; a slow call reaches the deadline and is cancelled with an error.')]));
+    svg.appendChild(txt(60, 40, 'request', MUTE, 12, 'start'));
+    svg.appendChild(txt(430, 40, 'deadline', MUTE, 12, 'middle'));
+    svg.appendChild(svgEl('line', { x1: 430, y1: 54, x2: 430, y2: 176, stroke: WARN, 'stroke-width': 2, 'stroke-dasharray': '5 4' }));
+    svg.appendChild(svgEl('path', { d: 'M60 90 H392', stroke: RULE, 'stroke-width': 1.4, 'stroke-dasharray': '4 3', fill: 'none' }));
+    svg.appendChild(svgEl('path', { d: 'M60 140 H430', stroke: RULE, 'stroke-width': 1.4, 'stroke-dasharray': '4 3', fill: 'none' }));
+    svg.appendChild(txt(392, 78, '200 OK', MUTE, 12, 'end'));
+    svg.appendChild(txt(438, 188, 'cancel', WARN, 12, 'start'));
+    var fast = svgEl('circle', { r: 5, fill: BP, opacity: '0' });
+    fast.appendChild(svgEl('animateMotion', { path: 'M60 90 H392', dur: '2s', repeatCount: 'indefinite', calcMode: 'linear' }));
+    fast.appendChild(svgEl('animate', { attributeName: 'opacity', values: '0;1;1;0;0', keyTimes: '0;0.1;0.85;0.95;1', dur: '2s', repeatCount: 'indefinite' }));
+    svg.appendChild(fast);
+    var slow = svgEl('circle', { r: 5, fill: WARN, opacity: '0' });
+    slow.appendChild(svgEl('animateMotion', { path: 'M60 140 H430', dur: '4s', repeatCount: 'indefinite', calcMode: 'linear' }));
+    slow.appendChild(svgEl('animate', { attributeName: 'opacity', values: '0;1;1;1;0', keyTimes: '0;0.1;0.9;0.95;1', dur: '4s', repeatCount: 'indefinite' }));
+    svg.appendChild(slow);
+    svg.appendChild(svgEl('text', { x: 430, y: 160, 'text-anchor': 'middle', 'font-size': '16', fill: WARN }, [document.createTextNode('×')]));
+    card(host, 'RELIABILITY RACE', 'reply vs deadline', svg,
+      'Blue finishes before the amber deadline and returns 200. Amber reaches the deadline and is cancelled. The deadline is a wall-clock budget, not a retry count. The fast loop is two seconds and the slow one four.');
+  }
+
+  // Phase 19: latency budget across the voice pipeline.
+  function voiceLatency(host) {
+    var W = 520, H = 140, X0 = 30, BAR = 460, Y = 58;
+    var titleId = LF.uid('lf-voice-title'), descId = LF.uid('lf-voice-desc');
+    var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-labelledby': titleId + ' ' + descId });
+    svg.appendChild(svgEl('title', { id: titleId }, [document.createTextNode('Voice pipeline latency against the 800 ms budget')]));
+    svg.appendChild(svgEl('desc', { id: descId }, [document.createTextNode('ASR, LLM first token, TTS first audio and network are fixed costs. The slider changes the end-to-end budget and the verdict says whether the sum fits.')]));
+    var state = { budget: 800 };
+    var num = el('span', { class: 'lf-num' });
+    var meta = el('div', { class: 'lf-meta' });
+    var formula = el('div', { class: 'lf-formula' });
+    var parts = [['asr', 200, '#0f4bd8'], ['llm', 250, '#5b4fa3'], ['tts', 150, '#18696a'], ['net', 60, '#6f6f6a']];
+    state._render = function () {
+      var sum = 0; for (var i = 0; i < parts.length; i++) sum += parts[i][1];
+      var over = sum - state.budget;
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      svg.appendChild(svgEl('title', { id: titleId }, [document.createTextNode('Voice pipeline latency against the 800 ms budget')]));
+      var dtext = 'Fixed costs total ' + sum + ' ms against a ' + state.budget + ' ms budget. ' + (over > 0 ? 'Over by ' + over + ' ms.' : (state.budget - sum) + ' ms headroom.');
+      svg.appendChild(svgEl('desc', { id: descId }, [document.createTextNode(dtext)]));
+      var scale = Math.max(state.budget, sum) || 1;
+      var x = X0;
+      for (var k = 0; k < parts.length; k++) {
+        var w = parts[k][1] / scale * BAR;
+        svg.appendChild(svgEl('path', { d: 'M' + x.toFixed(1) + ' ' + Y + 'h' + w.toFixed(1), stroke: parts[k][2], 'stroke-width': '18', fill: 'none' }));
+        x += w;
+      }
+      svg.appendChild(svgEl('line', { x1: (X0 + state.budget / scale * BAR).toFixed(1), y1: Y - 20, x2: (X0 + state.budget / scale * BAR).toFixed(1), y2: Y + 20, stroke: INK, 'stroke-width': 2 }));
+      svg.appendChild(txt(X0, 24, 'fixed hop costs', MUTE, 12, 'start'));
+      svg.appendChild(txt(X0 + BAR, 24, state.budget + ' ms', INK, 13, 'end'));
+      svg.appendChild(txt(X0, Y + 42, 'asr 200 · llm first token 250 · tts first audio 150 · network 60', MUTE, 12, 'start'));
+      num.innerHTML = over > 0 ? 'over by ' + over + ' ms' : (state.budget - sum) + ' ms headroom';
+      meta.textContent = over > 0 ? 'the budget does not fit: cut a hop or stream earlier' : 'the sum fits inside the budget';
+      formula.textContent = 'sum = 200 + 250 + 150 + 60 = ' + sum + ' ms';
+    };
+    var grid = el('div', { class: 'lf-grid' }, [slider(state, 'budget', 'end-to-end budget (ms)', 300, 1500, 50)]);
+    host.appendChild(el('div', { class: 'lf' }, [
+      el('div', { class: 'lf-head' }, [el('span', { class: 'lf-label' }, ['VOICE LATENCY']), el('span', {}, ['drag the budget'])]),
+      el('div', { class: 'lf-body' }, [grid, el('div', { class: 'lf-out' }, [svg, el('div', { style: 'margin-top:10px' }, [num]), meta, formula])]),
+      el('div', { class: 'lf-cap' }, ['Each band is one fixed hop: ASR 200 ms, LLM first token 250 ms, TTS first audio 150 ms, network 60 ms. The line is the budget. When the sum crosses it the line marker sits inside the last band and the verdict says how far over the budget is.'])
+    ]));
+    state._render();
+  }
+
+  // Phase 19: plan, fail, replan from the cursor.
+  function planReplan(host) {
+    var W = 520, H = 220;
+    var titleId = LF.uid('lf-replan-title'), descId = LF.uid('lf-replan-desc');
+    var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-labelledby': titleId + ' ' + descId });
+    svg.appendChild(svgEl('title', { id: titleId }, [document.createTextNode('Plan, execute, fail, replan from the cursor')]));
+    svg.appendChild(svgEl('desc', { id: descId }, [document.createTextNode('A plan runs its steps. A failed step returns to the planner with the cursor, which produces a new plan for the remaining work instead of restarting.')]));
+    function box(cx, cy, label, sub) {
+      var g = svgEl('g', { transform: 'translate(' + cx + ' ' + cy + ')' });
+      g.appendChild(svgEl('rect', { x: -58, y: -28, width: 116, height: 56, rx: 4, fill: SURF, stroke: RULE, 'stroke-width': 1.3 }));
+      g.appendChild(txt(0, -8, label, INK, 12.5));
+      g.appendChild(txt(0, 10, sub, MUTE, 11.5));
+      return g;
+    }
+    svg.appendChild(svgEl('path', { d: 'M138 94 H192', stroke: RULE, 'stroke-width': 1.4, 'stroke-dasharray': '4 3', fill: 'none' }));
+    svg.appendChild(svgEl('path', { d: 'M308 94 H362', stroke: RULE, 'stroke-width': 1.4, 'stroke-dasharray': '4 3', fill: 'none' }));
+    svg.appendChild(svgEl('path', { d: 'M420 100 C420 176 120 176 120 100', stroke: WARN, 'stroke-width': 1.6, 'stroke-dasharray': '5 4', fill: 'none' }));
+    svg.appendChild(txt(270, 186, 'replan from the cursor', WARN, 12));
+    svg.appendChild(box(80, 70, 'PLAN', 'remaining work'));
+    svg.appendChild(box(250, 70, 'STEP', 'execute one'));
+    svg.appendChild(box(420, 70, 'CHECK', 'pass or fail'));
+    var dot = svgEl('circle', { r: 5, fill: BP, opacity: '0' });
+    dot.appendChild(svgEl('animateMotion', { path: 'M80 94 H420 C420 150 120 150 120 94', dur: '6s', repeatCount: 'indefinite', calcMode: 'linear', keyPoints: '0;0.35;0.6;1', keyTimes: '0;0.45;0.7;1' }));
+    dot.appendChild(svgEl('animate', { attributeName: 'opacity', values: '0;1;1;1;0', keyTimes: '0;0.05;0.9;0.95;1', dur: '6s', repeatCount: 'indefinite' }));
+    svg.appendChild(dot);
+    card(host, 'PLAN-EXECUTE', 'fail, then replan', svg,
+      'Blue is the cursor. It moves through plan, step and check. An amber dashed edge returns to the planner when a step fails, which replans the remaining work instead of restarting the finished part. The loop is six seconds.');
+  }
+
+  // Phase 19: chunk size and overlap set the number of chunks.
+  function chunkBoundaries(host) {
+    var W = 520, H = 170, X0 = 30, BAR = 460, Y = 62, N = 4096;
+    var titleId = LF.uid('lf-chunk-title'), descId = LF.uid('lf-chunk-desc');
+    var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-labelledby': titleId + ' ' + descId });
+    svg.appendChild(svgEl('title', { id: titleId }, [document.createTextNode('Chunk size and overlap set the chunk count')]));
+    svg.appendChild(svgEl('desc', { id: descId }, [document.createTextNode('A 4096-token document is cut into chunks. Each chunk starts one stride after the previous one, and the overlap is repeated at both ends.')]));
+    var state = { size: 512, overlap: 64 };
+    var num = el('span', { class: 'lf-num' });
+    var meta = el('div', { class: 'lf-meta' });
+    state._render = function () {
+      var stride = Math.max(1, state.size - state.overlap);
+      var count = Math.ceil((N - state.overlap) / stride);
+      while (svg.firstChild) svg.removeChild(svg.firstChild);
+      svg.appendChild(svgEl('title', { id: titleId }, [document.createTextNode('Chunk size and overlap set the chunk count')]));
+      svg.appendChild(svgEl('desc', { id: descId }, [document.createTextNode('Size ' + state.size + ' and overlap ' + state.overlap + ' give ' + count + ' chunks with stride ' + stride + '.')]));
+      svg.appendChild(svgEl('path', { d: 'M' + X0 + ' ' + Y + 'h' + BAR, stroke: RULE, 'stroke-width': '14', fill: 'none' }));
+      var strideW = stride / N * BAR;
+      var sizeW = state.size / N * BAR;
+      var colours = ['#0f4bd8', '#5b4fa3', '#18696a'];
+      var draw = Math.min(count, 12);
+      for (var i = 0; i < draw; i++) {
+        var x = X0 + i * strideW;
+        if (x > X0 + BAR) break;
+        svg.appendChild(svgEl('path', { d: 'M' + x.toFixed(1) + ' ' + Y + 'h' + Math.min(sizeW, X0 + BAR - x).toFixed(1), stroke: colours[i % 3], 'stroke-width': i % 2 ? '10' : '14', 'stroke-opacity': '0.55', fill: 'none' }));
+      }
+      svg.appendChild(txt(X0, 24, '4096 tokens', MUTE, 12, 'start'));
+      svg.appendChild(txt(X0 + BAR, 24, count + ' chunks', INK, 13, 'end'));
+      svg.appendChild(txt(X0, Y + 44, 'stride ' + stride + ' · overlap ' + state.overlap + ' · size ' + state.size, MUTE, 12, 'start'));
+      if (count > draw) svg.appendChild(txt(X0 + BAR, Y + 44, 'first ' + draw + ' of ' + count + ' chunks', MUTE, 12, 'end'));
+      num.innerHTML = count + ' <small>chunks</small>';
+      meta.textContent = 'stride = size - overlap = ' + stride;
+    };
+    var grid = el('div', { class: 'lf-grid' }, [
+      slider(state, 'size', 'chunk size (tokens)', 128, 1024, 64),
+      slider(state, 'overlap', 'overlap (tokens)', 0, 256, 16)
+    ]);
+    host.appendChild(el('div', { class: 'lf' }, [
+      el('div', { class: 'lf-head' }, [el('span', { class: 'lf-label' }, ['CHUNK BOUNDARIES']), el('span', {}, ['drag size and overlap'])]),
+      el('div', { class: 'lf-body' }, [grid, el('div', { class: 'lf-out' }, [svg, el('div', { style: 'margin-top:10px' }, [num]), meta])]),
+      el('div', { class: 'lf-cap' }, ['Each band is one chunk. The next chunk starts after the stride, so neighbouring chunks repeat the overlap. More overlap means more chunks and more repeated tokens to embed.'])
+    ]));
+    state._render();
+  }
+
   LF.register({
     'cap-sliding-window': slidingWindow,
     'semantic-cache-hit': semanticCacheHit,
-    'batch-lane-triage': batchLaneTriage
+    'batch-lane-triage': batchLaneTriage,
+    't3-dispatch-loop': dispatchLoop,
+    'skill-discovery-pipeline': skillDiscovery,
+    'mcp-reliability-race': reliabilityRace,
+    'ce-voice-latency': voiceLatency,
+    'cg-plan-replan': planReplan,
+    'ci-chunk-boundaries': chunkBoundaries
   });
 })();

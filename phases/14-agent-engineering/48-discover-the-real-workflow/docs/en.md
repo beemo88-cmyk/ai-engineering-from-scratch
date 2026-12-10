@@ -55,6 +55,12 @@ flowchart TD
   E3[Reported behavior] -.supports.-> A2
 ```
 
+```figure
+workflow-evidence-ladder
+```
+
+**A workflow step is only as strong as its weakest evidence label.** Read the record on the left, then the ladder on the right. Source: the step fields above.
+
 ## Search for Four Things
 
 - **Friction:** repeated effort, delay, re-entry, or recovery.

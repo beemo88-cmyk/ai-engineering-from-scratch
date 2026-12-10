@@ -46,6 +46,12 @@ Each delegated unit needs:
 2. **Ownership isolation:** contracts prevent two workers from intentionally editing the same path.
 3. **State isolation:** separate logs and outputs prevent one worker from overwriting another worker’s evidence.
 
+```figure
+delegation-isolation
+```
+
+**Three isolation layers are not enough without a merge contract.** Read top to bottom: filesystem, ownership, state, then the merge contract. Source: the isolation layers above.
+
 Filesystem isolation does not solve ownership. Two clean worktrees can still produce conflicting designs. The merge contract must resolve shared interfaces before work begins.
 
 ```mermaid

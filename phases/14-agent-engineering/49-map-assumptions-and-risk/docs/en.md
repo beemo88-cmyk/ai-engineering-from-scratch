@@ -58,6 +58,12 @@ flowchart LR
   E -->|Rejects| R[Reframe or stop]
 ```
 
+```figure
+assumption-risk-map
+```
+
+**The riskiest assumption, not the loudest feature, is tested first.** Read the five classes, then the three risk axes, then the decision. Source: the assumption classes above.
+
 ## Design an Experiment, Not a Confirmation Ritual
 
 A useful test has:

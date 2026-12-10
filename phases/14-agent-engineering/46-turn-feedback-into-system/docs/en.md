@@ -51,6 +51,12 @@ flowchart LR
   H --> N
 ```
 
+```figure
+feedback-promotion-ladder
+```
+
+**A correction becomes a control at the earliest layer that can stop it recurring.** Read left to right, then down the six destinations. Source: the promotion table above.
+
 ## The Ratchet Record
 
 Capture:

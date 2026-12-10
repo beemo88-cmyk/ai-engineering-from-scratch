@@ -46,6 +46,14 @@ flowchart LR
   A --> I[Agent implements and proves]
 ```
 
+Test caption.
+
+```figure
+decision-modes
+```
+
+**Consequence and reversibility decide what stays fixed and what stays open.** Read down from the decision into the three modes. Source: the decision-modes table above.
+
 ## Specify Behavior Through Examples
 
 Examples compress intent better than adjectives. “Helpful,” “robust,” and “production-ready” are not executable. A small set of normal, edge, failure, and forbidden examples gives both the builder and verifier something concrete.

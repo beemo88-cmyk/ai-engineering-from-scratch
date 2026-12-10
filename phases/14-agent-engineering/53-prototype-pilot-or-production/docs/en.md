@@ -70,6 +70,12 @@ flowchart LR
   C -->|Yes| D[Production]
 ```
 
+```figure
+stage-gates
+```
+
+**Prototype, pilot and production answer different questions.** Read top to bottom; each stage has its own controls and exit. Source: the three-stage table above.
+
 ## Stage Drift
 
 Prototype code becomes dangerous when it acquires users, data, or authority without acquiring ownership. Mark prototype and pilot boundaries in configuration, access control, telemetry, and documentation. A warning banner is not enough.

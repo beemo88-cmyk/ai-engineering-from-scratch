@@ -53,6 +53,12 @@ flowchart TD
   S --> B[Build one slice]
 ```
 
+```figure
+slice-eligibility-gate
+```
+
+**A slice is eligible only when it covers the required proof set.** Read top to bottom; B and C fail before scoring. Source: the proof-set gate above.
+
 ## Common False Minimums
 
 - **The UI-only minimum:** removes the data and operational uncertainty.

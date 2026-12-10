@@ -44,6 +44,12 @@ flowchart LR
   N --> E[Evidence question]
 ```
 
+```figure
+outcome-frame-six
+```
+
+**An outcome frame names six parts and no solution.** Read left to right, top to bottom. Source: the six-part frame table above.
+
 ## Find Solution Leakage
 
 Outcome statements leak solutions when they contain a product form, interface, model choice, framework, or architecture that has not been earned by evidence.

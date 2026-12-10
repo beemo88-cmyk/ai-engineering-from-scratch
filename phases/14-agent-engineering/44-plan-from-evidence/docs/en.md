@@ -46,6 +46,12 @@ flowchart LR
   D --> G
 ```
 
+```figure
+plan-dependency-graph
+```
+
+**A contract-first graph lets implementation and documentation run together.** Read top to bottom: C1 defines, I1 and D1 depend on C1, G1 waits for both proofs. Source: the work-item table above.
+
 The graph exposes safe concurrency. Implementation and documentation can proceed together after the contract is fixed. Integration waits for both.
 
 ## Evidence Changes the Plan

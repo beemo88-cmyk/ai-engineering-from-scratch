@@ -47,6 +47,12 @@ flowchart LR
   D -->|No| P[Plan the change]
 ```
 
+```figure
+task-frame-fields
+```
+
+**A task frame turns an unclear request into six checkable fields.** Read left to right, top to bottom. Facts carry receipts; unknowns are the only open field. Source: the task-frame table above.
+
 ## Reconnaissance Is a Search for Constraints
 
 Do not read the entire repository. Search for the surfaces that constrain the change:

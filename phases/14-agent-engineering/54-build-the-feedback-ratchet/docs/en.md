@@ -51,6 +51,12 @@ flowchart LR
   N --> S
 ```
 
+```figure
+feedback-ratchet
+```
+
+**A signal only improves the system when it is promoted, owned and reviewed.** Follow the loop clockwise, then the ownership bar. Source: the feedback loop above.
+
 ## Ownership Is Part of the Control
 
 Every ratchet action needs:

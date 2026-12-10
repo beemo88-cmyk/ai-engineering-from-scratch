@@ -55,6 +55,12 @@ Every metric needs:
 
 Without source and window, a number cannot be reproduced. Without a threshold, it cannot drive a decision.
 
+```figure
+goal-question-metric
+```
+
+**A goal becomes a decision rule only through questions and paired metrics.** Read top to bottom; outcome and guardrail metrics meet at one rule. Source: the goal-question-metric section above.
+
 ## Outcome, Guardrail, and Counter-Metric
 
 - **Outcome metric:** did the desired state improve?
